@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Презентация-визитка компании для партнёров и инвесторов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --canvas: #ECEEF2;
+      --slide: #FFFFFF;
+      --ink: #11151C;
+      --muted: #5A6475;
+      --line: #E1E5ED;
+      --cobalt: #1849D6;
+      --cobalt-soft: #EDF2FF;
+      --dark-slide: #11151C;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .deck-bar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .deck-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .deck-brand strong {
+      font-family: 'Manrope', sans-serif;
+      color: var(--ink);
+      font-size: 15px;
+    }
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-btn {
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .ctrl-btn:hover { background: #F4F6FA; border-color: #C3CBD9; }
+    .ctrl-btn.primary {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #fff;
+    }
+    .ctrl-btn.primary:hover { background: #123BB3; }
+    .counter {
+      font-family: 'Manrope', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 0 10px;
+      color: var(--ink);
+    }
+
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 26px 20px 32px;
+      gap: 18px;
+    }
+
+    .slide-frame {
+      width: 100%;
+      max-width: 1100px;
+      aspect-ratio: 16 / 9;
+      background: var(--slide);
+      border-radius: 16px;
+      border: 1px solid #D9DFE9;
+      box-shadow: 0 22px 54px rgba(17, 21, 28, 0.1);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 48px 56px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: fadeSlide 0.24s ease-out;
+    }
+    .slide.active { display: flex; }
+    .slide.dark {
+      background: var(--dark-slide);
+      color: #F4F6FA;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateX(10px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .s-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+    .slide.dark .s-top {
+      color: #8E99AD;
+      border-bottom-color: rgba(255,255,255,0.12);
+    }
+    .s-top strong { color: var(--ink); font-family: 'Manrope', sans-serif; }
+    .slide.dark .s-top strong { color: #FFFFFF; }
+
+    .s-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+    .slide.dark .s-foot {
+      color: #7D889C;
+      border-top-color: rgba(255,255,255,0.1);
+    }
+
+    /* Slide 1: Cover */
+    .cover-body {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 44px;
+      align-items: end;
+      my: auto;
+    }
+    .cover-body h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(32px, 3.8vw, 50px);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.035em;
+      margin-bottom: 18px;
+    }
+    .cover-body p {
+      font-size: 16.5px;
+      color: #B4BECE;
+      max-width: 44ch;
+      line-height: 1.55;
+    }
+    .cover-kpis {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .cover-kpi {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .cover-kpi strong {
+      display: block;
+      font-family: 'Manrope', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+    .cover-kpi span { font-size: 13px; color: #9DA8BC; }
+
+    /* Shared Content Slide Layout */
+    .s-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(24px, 2.7vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.14;
+      margin-bottom: 24px;
+      max-width: 28ch;
+    }
+
+    .cols-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .cols-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px 24px;
+      background: #FAFBFD;
+    }
+    .box.accent {
+      background: var(--cobalt-soft);
+      border-color: #C7D7FE;
+    }
+    .box h3 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .box p, .box li {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 8px;
+    }
+    .box li {
+      padding-left: 16px;
+      position: relative;
+      color: var(--ink);
+    }
+    .box li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cobalt);
+    }
+
+    /* SVG Chart Panel */
+    .chart-box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 24px;
+      background: #FFFFFF;
+    }
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .chart-head strong { font-family: 'Manrope', sans-serif; font-size: 15px; }
+    .chart-head span { font-size: 12.5px; color: var(--cobalt); font-weight: 600; }
+
+    .metric-big {
+      font-family: 'Manrope', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .metric-big.blue { color: var(--cobalt); }
+
+    /* Thumbnails rail */
+    .thumbs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 1100px;
+    }
+    .thumb-btn {
+      border: 1px solid #D3DAE6;
+      background: #FFFFFF;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .thumb-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 860px) {
+      .slide-frame { aspect-ratio: auto; min-height: 620px; }
+      .slide { position: static; padding: 26px 22px; }
+      .cover-body, .cols-2, .cols-3 { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .deck-bar, .thumbs { display: none; }
+      .stage { padding: 0; }
+      .slide-frame { border: none; box-shadow: none; aspect-ratio: auto; max-width: none; }
+      .slide { display: flex !important; position: static; page-break-after: always; min-height: 95vh; }
+    }
+  </style>
+</head>
+<body>
+  <header class="deck-bar">
+    <div class="deck-brand">
+      <strong>Прототип презентации-визитки</strong>
+      <span>Структура и визуальная подача для партнёров и инвесторов (6 слайдов)</span>
+    </div>
+    <div class="deck-controls">
+      <button class="ctrl-btn" onclick="move(-1)">Назад</button>
+      <span class="counter" id="counter">01 / 06</span>
+      <button class="ctrl-btn" onclick="move(1)">Далее</button>
+      <button class="ctrl-btn primary" onclick="window.print()">Экспорт в PDF</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="slide-frame">
+
+      <!-- Slide 1: Executive Cover -->
+      <section class="slide dark active" data-title="1. Титульный слайд">
+        <div class="s-top">
+          <strong>ВАША КОМПАНИЯ</strong>
+          <span>Инвестиционная и партнёрская визитка • 2026</span>
+        </div>
+        <div class="cover-body">
+          <div>
+            <h1>Системный рост на растущем B2B-рынке</h1>
+            <p>Короткий, предметный обзор бизнеса: какую задачу клиентов решаем, почему модель масштабируется без раздувания расходов и какие условия предлагаем партнёрам.</p>
+          </div>
+          <div class="cover-kpis">
+            <div class="cover-kpi">
+              <strong>+142%</strong>
+              <span>рост выручки год к году (пример метрики)</span>
+            </div>
+            <div class="cover-kpi">
+              <strong>38%</strong>
+              <span>операционная маржинальность продукта</span>
+            </div>
+            <div class="cover-kpi">
+              <strong>14 мес.</strong>
+              <span>средний срок окупаемости партнёрского входа</span>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot">
+          <span>Конфиденциально • Подготовлено для ознакомления</span>
+          <span>Слайд 01</span>
+        </div>
+      </section>
+
+      <!-- Slide 2: Problem vs Solution -->
+      <section class="slide" data-title="2. Рынок и решение">
+        <div class="s-top">
+          <strong>ВАША КОМПАНИЯ</strong>
+          <span>Проблема рынка и наше решение</span>
+        </div>
+        <div>
+          <h2 class="s-title">Мы убираем главное узкое место клиентов и превращаем его в предсказуемую выручку</h2>
+          <div class="cols-2">
+            <div class="box">
+              <h3>Как рынок работает сейчас</h3>
+              <p>Типовые игроки теряют маржу на ручных процессах и долгом цикле сделки.</p>
+              <ul>
+                <li>Высокая стоимость привлечения при низкой повторяемости заказов</li>
+                <li>Разрозненные подрядчики и срыв сроков поставки</li>
+                <li>Непрозрачная экономика на уровне каждой сделки</li>
+              </ul>
+            </div>
+            <div class="box accent">
+              <h3>Что даёт наша модель</h3>
+              <p>Стандартизированный продукт с измеримым ROI для клиента уже в первый месяц.</p>
+              <ul>
+                <li>Сокращение операционных издержек клиента на 25–40%</li>
+                <li>Быстрый запуск без сложной интеграции на стороне заказчика</li>
+                <li>Высокое удержание: 78% клиентов продлевают договор на 2-й год</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot">
+          <span>В финальной версии здесь будут ваши реальные цифры и формулировки</span>
+          <span>Слайд 02</span>
+        </div>
+      </section>
+
+      <!-- Slide 3: Traction & Financials -->
+      <section class="slide" data-title="3. Динамика и цифры">
+        <div class="s-top">
+          <strong>ВАША КОМПАНИЯ</strong>
+          <span>Ключевые финансовые показатели</span>
+        </div>
+        <div>
+          <h2 class="s-title">Подтверждённая динамика выручки за последние 4 квартала</h2>
+          <div class="cols-2" style="grid-template-columns: 1.35fr 0.65fr;">
+            <div class="chart-box">
+              <div class="chart-head">
+                <strong>Квартальная выручка (условный пример, млн ₽)</strong>
+                <span>CAGR +34% / квартал</span>
+              </div>
+              <svg viewBox="0 0 540 210" width="100%" height="200" aria-label="График роста выручки">
+                <line x1="40" y1="175" x2="510" y2="175" stroke="#E1E5ED" stroke-width="1"/>
+                <line x1="40" y1="125" x2="510" y2="125" stroke="#EEF1F6" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="40" y1="75" x2="510" y2="75" stroke="#EEF1F6" stroke-width="1" stroke-dasharray="4 4"/>
+                <line x1="40" y1="25" x2="510" y2="25" stroke="#EEF1F6" stroke-width="1" stroke-dasharray="4 4"/>
+                <!-- Bars -->
+                <rect x="75" y="128" width="66" height="47" rx="6" fill="#CBD8FA"/>
+                <rect x="190" y="102" width="66" height="73" rx="6" fill="#9BB6F7"/>
+                <rect x="305" y="66" width="66" height="109" rx="6" fill="#5B84EE"/>
+                <rect x="420" y="28" width="66" height="147" rx="6" fill="#1849D6"/>
+                <!-- Value labels -->
+                <text x="108" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#11151C">12.4</text>
+                <text x="223" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#11151C">19.1</text>
+                <text x="338" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#11151C">28.6</text>
+                <text x="453" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1849D6">39.5</text>
+                <!-- X labels -->
+                <text x="108" y="196" text-anchor="middle" font-size="12" fill="#5A6475">Q1 2026</text>
+                <text x="223" y="196" text-anchor="middle" font-size="12" fill="#5A6475">Q2 2026</text>
+                <text x="338" y="196" text-anchor="middle" font-size="12" fill="#5A6475">Q3 2026</text>
+                <text x="453" y="196" text-anchor="middle" font-size="12" font-weight="600" fill="#11151C">Q4 2026</text>
+              </svg>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="box">
+                <div class="metric-big blue">99.6 млн</div>
+                <p>Совокупный оборот за 4 квартала без привлечения внешнего долга</p>
+              </div>
+              <div class="box">
+                <div class="metric-big">4.2x</div>
+                <p>Соотношение LTV / CAC по действующим B2B-клиентам</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot">
+          <span>Инвесторы считывают этот слайд за 10 секунд — акцент только на 3 главные цифры</span>
+          <span>Слайд 03</span>
+        </div>
+      </section>
+
+      <!-- Slide 4: Business Model -->
+      <section class="slide" data-title="4. Бизнес-модель">
+        <div class="s-top">
+          <strong>ВАША КОМПАНИЯ</strong>
+          <span>Монетизация и преимущества</span>
+        </div>
+        <div>
+          <h2 class="s-title">Три опоры устойчивой юнит-экономики</h2>
+          <div class="cols-3">
+            <div class="box">
+              <h3>Регулярная выручка</h3>
+              <p>Подписная или контрактная модель даёт предсказуемый денежный поток на 6–12 месяцев вперёд и снижает сезонность.</p>
+            </div>
+            <div class="box">
+              <h3>Контроль качества</h3>
+              <p>Собственные регламенты и автоматизация позволяют подключать новых клиентов без пропорционального роста штата.</p>
+            </div>
+            <div class="box">
+              <h3>Понятный масштаб</h3>
+              <p>Готовая воронка продаж уже протестирована на основном регионе и готова к тиражированию с партнёром.</p>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot">
+          <span>Каждый блок отвечает на конкретный вопрос партнёра или инвестора</span>
+          <span>Слайд 04</span>
+        </div>
+      </section>
+
+      <!-- Slide 5: Partnership / Investment Offer -->
+      <section class="slide" data-title="5. Условия и рост">
+        <div class="s-top">
+          <strong>ВАША КОМПАНИЯ</strong>
+          <span>Предложение для партнёров и инвесторов</span>
+        </div>
+        <div>
+          <h2 class="s-title">Прозрачный формат входа и распределение капитала</h2>
+          <div class="cols-2">
+            <div class="box accent">
+              <h3>Куда направляются ресурсы</h3>
+              <ul>
+                <li>50% — масштабирование подтверждённых каналов продаж и B2B-отдела</li>
+                <li>30% — развитие продукта и ускорение исполнения заказов</li>
+                <li>20% — оборотный капитал и выход в новые регионы</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>Что получает партнёр / инвестор</h3>
+              <ul>
+                <li>Понятная юридическая структура и регулярная ежемесячная отчётность</li>
+                <li>Целевая доходность и поэтапная дорожная карта на 12–18 месяцев</li>
+                <li>Открытый доступ к финансовой модели на этапе переговоров</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot">
+          <span>Точные цифры раунда или партнёрских условий подставим после брифа</span>
+          <span>Слайд 05</span>
+        </div>
+      </section>
+
+      <!-- Slide 6: Next Step -->
+      <section class="slide dark" data-title="6. Следующий шаг">
+        <div class="s-top">
+          <strong>ВАША КОМПАНИЯ</strong>
+          <span>Контакты и следующий шаг</span>
+        </div>
+        <div class="cover-body">
+          <div>
+            <h1>Готовы обсудить детали на коротком созвоне</h1>
+            <p>Отправим детальную финансовую модель, кейсы действующих клиентов и ответим на все вопросы за 20 минут.</p>
+          </div>
+          <div class="cover-kpis">
+            <div class="cover-kpi">
+              <strong style="font-size: 20px;">Имя Основателя</strong>
+              <span>CEO / Управляющий партнёр</span>
+            </div>
+            <div class="cover-kpi">
+              <strong style="font-size: 18px;">Telegram • Email • Сайт</strong>
+              <span>Все контакты кликабельны прямо в PDF-файле</span>
+            </div>
+          </div>
+        </div>
+        <div class="s-foot">
+          <span>Демо-прототип структуры • Финал сдаётся в PDF + редактируемый формат (Figma / PPTX)</span>
+          <span>Слайд 06</span>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="thumbs" id="thumbs"></div>
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('counter');
+    const thumbs = document.getElementById('thumbs');
+    let cur = 0;
+
+    function renderThumbs() {
+      thumbs.innerHTML = slides.map((s, i) =>
+        `<button class="thumb-btn ${i === cur ? 'active' : ''}" onclick="go(${i})">${s.dataset.title}</button>`
+      ).join('');
+    }
+
+    function go(idx) {
+      cur = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+      counter.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      renderThumbs();
+    }
+
+    function move(delta) { go(cur + delta); }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === ' ') move(1);
+      if (e.key === 'ArrowLeft') move(-1);
+    });
+
+    go(0);
+  </script>
+</body>
+</html>
