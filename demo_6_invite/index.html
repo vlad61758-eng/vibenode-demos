@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Цифровое приглашение — Ежегодный корпоративный вечер</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #0E131B;
+      --night-soft: #151C28;
+      --champagne: #DFC496;
+      --champagne-dim: rgba(223, 196, 150, 0.28);
+      --ivory: #F5F1E9;
+      --muted: #9BA5B6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--night);
+      color: var(--ivory);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle architectural ambient backdrop */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 45% at 50% 0%, rgba(223, 196, 150, 0.11), transparent 70%),
+        radial-gradient(ellipse 40% 35% at 85% 80%, rgba(77, 108, 158, 0.12), transparent 70%);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Hero Invitation Card */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 64px 0 48px;
+    }
+
+    .crest {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1px solid var(--champagne-dim);
+      display: grid;
+      place-items: center;
+      margin-bottom: 28px;
+      color: var(--champagne);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-style: italic;
+      animation: floatGentle 5s ease-in-out infinite;
+    }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .date-line {
+      font-size: 13.5px;
+      color: var(--champagne);
+      letter-spacing: 0.14em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 7vw, 76px);
+      font-weight: 400;
+      line-height: 1.03;
+      letter-spacing: -0.01em;
+      margin-bottom: 22px;
+      max-width: 14ch;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 46ch;
+      margin-bottom: 36px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+
+    .btn-gold {
+      background: var(--champagne);
+      color: var(--night);
+      border: none;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 13px 28px;
+      border-radius: 99px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s, background 0.18s;
+    }
+    .btn-gold:hover { background: #EAD2A8; transform: translateY(-1px); }
+    .btn-wire {
+      background: transparent;
+      color: var(--ivory);
+      border: 1px solid var(--champagne-dim);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      padding: 13px 26px;
+      border-radius: 99px;
+      text-decoration: none;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .btn-wire:hover { border-color: var(--champagne); background: rgba(223, 196, 150, 0.07); }
+
+    /* Live Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(72px, 110px));
+      gap: 12px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 28px;
+    }
+    .cd-cell {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 14px 10px;
+    }
+    .cd-num {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      line-height: 1;
+      color: var(--champagne);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+    .cd-lbl { font-size: 11.5px; color: var(--muted); }
+
+    /* Sections */
+    section.sec {
+      padding: 68px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4.5vw, 48px);
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+    .sec-lead {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 50ch;
+      margin-bottom: 34px;
+    }
+
+    /* Interactive Program Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tl-item {
+      background: var(--night-soft);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 18px 22px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .tl-item:hover, .tl-item.open {
+      border-color: var(--champagne-dim);
+      background: #1A2331;
+    }
+    .tl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .tl-left {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+    }
+    .tl-time {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      color: var(--champagne);
+      font-variant-numeric: tabular-nums;
+      min-width: 62px;
+    }
+    .tl-name { font-size: 16px; font-weight: 500; }
+    .tl-plus {
+      color: var(--champagne);
+      font-size: 20px;
+      transition: transform 0.2s;
+    }
+    .tl-item.open .tl-plus { transform: rotate(45deg); }
+    .tl-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease, margin-top 0.28s ease;
+      color: var(--muted);
+      font-size: 14px;
+      padding-left: 82px;
+    }
+    .tl-item.open .tl-body {
+      max-height: 120px;
+      margin-top: 10px;
+    }
+
+    /* Details & Dress Code */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .detail-card {
+      background: var(--night-soft);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 26px 28px;
+    }
+    .detail-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+    .detail-card p { font-size: 14.5px; color: var(--muted); margin-bottom: 18px; }
+    .swatches {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22);
+      transition: transform 0.18s;
+      cursor: pointer;
+    }
+    .swatch:hover { transform: scale(1.14); }
+    .swatch-note { font-size: 12.5px; color: var(--champagne); margin-top: 10px; min-height: 18px; }
+
+    /* Interactive RSVP + Digital Pass */
+    .rsvp-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .rsvp-form {
+      background: var(--night-soft);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 28px;
+    }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14.5px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #0D1219;
+      color: var(--ivory);
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--champagne); }
+
+    .guest-pass {
+      background: linear-gradient(155deg, #1A2332 0%, #101620 100%);
+      border: 1px solid var(--champagne-dim);
+      border-radius: 18px;
+      padding: 28px;
+      position: relative;
+    }
+    .pass-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px dashed rgba(223, 196, 150, 0.3);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .pass-head span { font-size: 12px; color: var(--champagne); letter-spacing: 0.12em; }
+    .pass-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      margin-bottom: 6px;
+    }
+    .pass-meta { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+    .pass-badge {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: rgba(223, 196, 150, 0.14);
+      color: var(--champagne);
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 28px 0 40px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .details-grid, .rsvp-grid { grid-template-columns: 1fr; }
+      .tl-body { padding-left: 0; }
+      .countdown { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient"></div>
+
+  <main class="container">
+    <section class="hero">
+      <div class="crest">G</div>
+      <div class="date-line">24 ДЕКАБРЯ 2026 • 18:30 • GRAND ATRIUM HALL</div>
+      <h1>Вечер, который собирает команду вместе</h1>
+      <p class="hero-sub">Приглашаем вас на ежегодный корпоративный вечер: живой джаз, подведение главных побед года, авторский ужин и тёплая атмосфера вне рабочих чатов.</p>
+
+      <div class="hero-cta">
+        <a href="#rsvp" class="btn-gold">Подтвердить участие</a>
+        <a href="#program" class="btn-wire">Программа вечера</a>
+      </div>
+
+      <div class="countdown" aria-label="Таймер до начала мероприятия">
+        <div class="cd-cell"><span class="cd-num" id="cdD">19</span><span class="cd-lbl">дней</span></div>
+        <div class="cd-cell"><span class="cd-num" id="cdH">21</span><span class="cd-lbl">часов</span></div>
+        <div class="cd-cell"><span class="cd-num" id="cdM">14</span><span class="cd-lbl">минут</span></div>
+        <div class="cd-cell"><span class="cd-num" id="cdS">00</span><span class="cd-lbl">секунд</span></div>
+      </div>
+    </section>
+
+    <section class="sec" id="program">
+      <h2 class="sec-title">Программа вечера</h2>
+      <p class="sec-lead">Нажмите на любой этап, чтобы посмотреть детали — всё легко адаптируется под ваш сценарий и брендбук.</p>
+
+      <div class="timeline">
+        <div class="tl-item open" onclick="toggleTl(this)">
+          <div class="tl-head">
+            <div class="tl-left">
+              <span class="tl-time">18:30</span>
+              <span class="tl-name">Сбор гостей, welcome-игристое и фотозона</span>
+            </div>
+            <span class="tl-plus">+</span>
+          </div>
+          <div class="tl-body">Спокойное начало вечера под виниловый сет, регистрация по цифровому пропуску и портретная съёмка в мягком студийном свете.</div>
+        </div>
+
+        <div class="tl-item" onclick="toggleTl(this)">
+          <div class="tl-head">
+            <div class="tl-left">
+              <span class="tl-time">19:30</span>
+              <span class="tl-name">Открытие и награждение проектов года</span>
+            </div>
+            <span class="tl-plus">+</span>
+          </div>
+          <div class="tl-body">Короткая вдохновляющая часть без скучных докладов: главные достижения команд и персональные благодарности.</div>
+        </div>
+
+        <div class="tl-item" onclick="toggleTl(this)">
+          <div class="tl-head">
+            <div class="tl-left">
+              <span class="tl-time">20:30</span>
+              <span class="tl-name">Праздничный ужин и интерактивная программа</span>
+            </div>
+            <span class="tl-plus">+</span>
+          </div>
+          <div class="tl-body">Авторское меню с выбором мясного, рыбного или вегетарианского сета, командный интерактив и живая музыка.</div>
+        </div>
+
+        <div class="tl-item" onclick="toggleTl(this)">
+          <div class="tl-head">
+            <div class="tl-left">
+              <span class="tl-time">22:15</span>
+              <span class="tl-name">Afterparty и диджей-сет</span>
+            </div>
+            <span class="tl-plus">+</span>
+          </div>
+          <div class="tl-body">Танцпол, коктейльный бар и комфортный трансфер для гостей в завершение вечера.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="details-grid">
+        <div class="detail-card">
+          <h3>Площадка и логистика</h3>
+          <p>Grand Atrium Hall, центральный вход со стороны набережной. Для гостей предусмотрен подземный паркинг и обратный трансфер с 23:30.</p>
+          <a href="#rsvp" class="btn-wire" style="padding: 9px 18px; font-size: 13.5px;">Заказать трансфер в форме</a>
+        </div>
+
+        <div class="detail-card">
+          <h3>Дресс-код: Cocktail & Evening</h3>
+          <p>Глубокие вечерние оттенки и акценты шампань. Нажмите на цвет, чтобы увидеть подсказку по образу:</p>
+          <div class="swatches">
+            <div class="swatch" style="background:#0E131B;" onclick="showTone('Глубокий графит / тёмно-синий — классическая основа образа')"></div>
+            <div class="swatch" style="background:#DFC496;" onclick="showTone('Тёплый шампань и золото — для аксессуаров и акцентов')"></div>
+            <div class="swatch" style="background:#562430;" onclick="showTone('Благородный бордо / винный — выразительный вечерний акцент')"></div>
+            <div class="swatch" style="background:#EFEAE2;" onclick="showTone('Слоновая кость и шёлк — лёгкая альтернатива классике')"></div>
+          </div>
+          <div class="swatch-note" id="swatchNote">Нажмите на оттенок палитры выше</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="rsvp">
+      <h2 class="sec-title">Подтвердите участие</h2>
+      <p class="sec-lead">Заполните форму — справа сразу обновится ваш персональный цифровой пропуск на мероприятие.</p>
+
+      <div class="rsvp-grid">
+        <form class="rsvp-form" onsubmit="confirmRsvp(event)">
+          <div class="field">
+            <label for="gName">Имя и фамилия</label>
+            <input id="gName" type="text" placeholder="Например, Полина Коростелёва" oninput="syncPass()" required />
+          </div>
+          <div class="field">
+            <label for="gMenu">Предпочтения по ужину</label>
+            <select id="gMenu" onchange="syncPass()">
+              <option>Основное меню (мясо)</option>
+              <option>Рыбное меню</option>
+              <option>Вегетарианское меню</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="gTrans">Нужен ли трансфер после вечера?</label>
+            <select id="gTrans" onchange="syncPass()">
+              <option>Нет, доберусь самостоятельно</option>
+              <option>Да, забронировать трансфер</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-gold" style="width: 100%;">Подтвердить и получить пропуск</button>
+        </form>
+
+        <div class="guest-pass">
+          <div class="pass-head">
+            <span>DIGITAL GUEST PASS</span>
+            <span id="passNum">#2026-042</span>
+          </div>
+          <div class="pass-name" id="passName">Имя гостя</div>
+          <div class="pass-meta" id="passMeta">24 декабря • 18:30 • Основное меню (мясо)</div>
+          <span class="pass-badge" id="passStatus">Ожидает подтверждения</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Интерактивный прототип цифрового приглашения • Полная адаптация под ваш брендбук и мобильные устройства
+  </footer>
+
+  <script>
+    function toggleTl(el) {
+      el.classList.toggle('open');
+    }
+
+    function showTone(text) {
+      document.getElementById('swatchNote').textContent = text;
+    }
+
+    function syncPass() {
+      const name = document.getElementById('gName').value.trim() || 'Имя гостя';
+      const menu = document.getElementById('gMenu').value;
+      document.getElementById('passName').textContent = name;
+      document.getElementById('passMeta').textContent = `24 декабря • 18:30 • ${menu}`;
+    }
+
+    function confirmRsvp(e) {
+      e.preventDefault();
+      syncPass();
+      const st = document.getElementById('passStatus');
+      st.textContent = 'Участие подтверждено ✓';
+      st.style.background = 'rgba(46, 179, 122, 0.18)';
+      st.style.color = '#80E5B8';
+    }
+
+    // Live countdown to Dec 24, 2026 18:30
+    const target = new Date('2026-12-24T18:30:00').getTime();
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cdD').textContent = String(d).padStart(2, '0');
+      document.getElementById('cdH').textContent = String(h).padStart(2, '0');
+      document.getElementById('cdM').textContent = String(m).padStart(2, '0');
+      document.getElementById('cdS').textContent = String(s).padStart(2, '0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
