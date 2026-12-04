@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automated Listing & Price Scraper + Telegram Alerts Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0F141C;
+      --panel: #161D28;
+      --line: #273244;
+      --ink: #EDF2FA;
+      --muted: #8FA0B8;
+      --green: #22C58B;
+      --green-soft: rgba(34, 197, 139, 0.14);
+      --blue: #3B82F6;
+      --amber: #F59E0B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 26px 20px 44px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 1160px; margin: 0 auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .top h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 4px; }
+    .top p { font-size: 14px; color: var(--muted); max-width: 58ch; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: #465875; }
+    .btn.primary { background: var(--green); border-color: var(--green); color: #09130F; }
+    .btn.primary:hover { background: #1BB37D; }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .metric {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .metric span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .metric strong { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .card-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-head strong { font-size: 14.5px; }
+    .filter-row { display: flex; gap: 8px; align-items: center; font-size: 12.5px; color: var(--muted); }
+    .filter-row select {
+      background: #0E131B;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { color: var(--muted); font-size: 12px; background: rgba(255,255,255,0.02); }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; }
+    .tag-deal {
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .tg-preview {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .tg-msg {
+      background: #1C2736;
+      border-left: 3px solid var(--blue);
+      border-radius: 10px;
+      padding: 13px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .tg-msg strong { display: block; color: #93C5FD; margin-bottom: 4px; }
+    .tg-msg code { font-family: 'IBM Plex Mono', monospace; color: var(--green); }
+
+    @media (max-width: 900px) {
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>24/7 Marketplace & Price-Drop Scraper + Telegram Alerts</h1>
+        <p>Monitors classifieds, auto listings, or competitor stores on schedule, deduplicates entries, exports clean CSV/Google Sheets, and pings Telegram the second an underpriced deal appears.</p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" onclick="runScan()">Simulate Live Scan</button>
+        <button class="btn" onclick="exportCSV()">Download Real CSV</button>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><span>Scanned listings (24h)</span><strong id="mTotal">1,428</strong></div>
+      <div class="metric"><span>Duplicates filtered</span><strong>894</strong></div>
+      <div class="metric"><span>Under-market deals found</span><strong style="color:var(--green);" id="mDeals">5</strong></div>
+      <div class="metric"><span>Avg alert latency</span><strong>14 sec</strong></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-head">
+          <strong>Extracted Structured Listings (Auto / Marketplace Demo)</strong>
+          <div class="filter-row">
+            <label for="regionSel">Region:</label>
+            <select id="regionSel" onchange="renderRows()">
+              <option value="ALL">All regions</option>
+              <option value="Kyiv">Kyiv</option>
+              <option value="Lviv">Lviv</option>
+              <option value="Odesa">Odesa</option>
+            </select>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Item / Model</th>
+                <th>Year</th>
+                <th>Region</th>
+                <th>Seller Phone</th>
+                <th>Price</th>
+                <th>Signal</th>
+              </tr>
+            </thead>
+            <tbody id="rowsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <strong>Instant Telegram Alert Preview</strong>
+          <span style="font-size:12px; color:var(--green);">Bot active</span>
+        </div>
+        <div class="tg-preview" id="tgFeed"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const listings = [
+      { model: 'Volkswagen Passat B8 2.0 TDI', year: 2019, region: 'Kyiv', phone: '+380 (67) ***-41-08', price: 15900, diff: '-14% vs market' },
+      { model: 'Skoda Octavia A7 1.6 TDI', year: 2018, region: 'Lviv', phone: '+380 (93) ***-19-52', price: 11400, diff: '-11% vs market' },
+      { model: 'Toyota Camry 70 2.5 Hybrid', year: 2020, region: 'Odesa', phone: '+380 (50) ***-88-30', price: 22800, diff: '-9% vs market' },
+      { model: 'Mazda CX-5 Touring AWD', year: 2019, region: 'Kyiv', phone: '+380 (68) ***-04-77', price: 17500, diff: '-12% vs market' },
+      { model: 'BMW 320d G20 Sport Line', year: 2020, region: 'Lviv', phone: '+380 (95) ***-63-11', price: 25900, diff: '-10% vs market' },
+    ];
+
+    const extraPool = [
+      { model: 'Audi A4 B9 2.0 TFSI Quattro', year: 2019, region: 'Kyiv', phone: '+380 (67) ***-72-19', price: 18700, diff: '-15% HOT DEAL' },
+      { model: 'Honda CR-V 1.5 Turbo AWD', year: 2020, region: 'Odesa', phone: '+380 (63) ***-29-44', price: 19400, diff: '-13% HOT DEAL' },
+    ];
+    let scanned = 1428;
+
+    function renderRows() {
+      const reg = document.getElementById('regionSel').value;
+      const filtered = reg === 'ALL' ? listings : listings.filter(x => x.region === reg);
+      document.getElementById('rowsBody').innerHTML = filtered.map(r => `
+        <tr>
+          <td><strong>${r.model}</strong></td>
+          <td class="mono">${r.year}</td>
+          <td>${r.region}</td>
+          <td class="mono">${r.phone}</td>
+          <td class="mono"><strong>$${r.price.toLocaleString()}</strong></td>
+          <td><span class="tag-deal">${r.diff}</span></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('tgFeed').innerHTML = filtered.slice(0, 3).map(r => `
+        <div class="tg-msg">
+          <strong>NEW UNDER-MARKET MATCH (${r.region})</strong>
+          ${r.model} (${r.year})<br>
+          Price: <code>$${r.price.toLocaleString()}</code> (${r.diff})<br>
+          Contact: <code>${r.phone}</code>
+        </div>
+      `).join('');
+      document.getElementById('mDeals').textContent = listings.length;
+    }
+
+    function runScan() {
+      scanned += 24;
+      document.getElementById('mTotal').textContent = scanned.toLocaleString();
+      if (extraPool.length) {
+        listings.unshift(extraPool.shift());
+      }
+      renderRows();
+    }
+
+    function exportCSV() {
+      const header = ['Model', 'Year', 'Region', 'Phone', 'Price_USD', 'Signal'];
+      const lines = [header.join(',')].concat(
+        listings.map(r => [`"${r.model}"`, r.year, r.region, `"${r.phone}"`, r.price, `"${r.diff}"`].join(','))
+      );
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'scraped_listings_demo.csv';
+      a.click();
+    }
+
+    renderRows();
+  </script>
+</body>
+</html>
