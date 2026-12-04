@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Интерактивный прототип чат-бота — Лид-магнит на 3 урока</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #EEF1F6;
+      --surface: #FFFFFF;
+      --ink: #141923;
+      --muted: #5B667A;
+      --line: #DDE3EE;
+      --tg-blue: #2AABEE;
+      --tg-blue-dark: #1E96D4;
+      --tg-bg: #DCE6F2;
+      --tg-out: #EEFFDE;
+      --tg-btn: rgba(34, 158, 217, 0.12);
+      --ok: #157F4B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--tg-blue);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .brand h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-ghost {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-ghost:hover { background: #F5F7FB; border-color: #C4CEDF; }
+
+    .workspace {
+      max-width: 1220px;
+      margin: 26px auto;
+      padding: 0 24px 40px;
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Authentic Telegram Phone Simulator */
+    .phone-wrap {
+      position: sticky;
+      top: 20px;
+    }
+    .phone {
+      background: #1B2028;
+      border-radius: 38px;
+      padding: 11px;
+      box-shadow: 0 24px 60px rgba(17, 25, 40, 0.16), 0 2px 6px rgba(17, 25, 40, 0.08);
+    }
+    .screen {
+      background: var(--tg-bg);
+      background-image:
+        radial-gradient(circle at 20% 25%, rgba(255,255,255,0.42) 0, transparent 48%),
+        radial-gradient(circle at 80% 75%, rgba(42,171,238,0.14) 0, transparent 50%);
+      border-radius: 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 670px;
+    }
+    .tg-header {
+      background: #FFFFFF;
+      padding: 12px 16px;
+      border-bottom: 1px solid #E3E8F0;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .tg-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2AABEE, #1A7EC4);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .tg-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #111827;
+      line-height: 1.2;
+    }
+    .tg-sub {
+      font-size: 12px;
+      color: #6B7280;
+    }
+    .tg-sub.typing { color: var(--tg-blue-dark); font-weight: 500; }
+
+    .chat-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scroll-behavior: smooth;
+    }
+    .chat-date {
+      align-self: center;
+      font-size: 11px;
+      font-weight: 500;
+      color: #455468;
+      background: rgba(255,255,255,0.72);
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 2px;
+    }
+    .msg-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 88%;
+      animation: popIn 0.22s ease-out;
+    }
+    .msg-group.out { align-self: flex-end; }
+    .msg-group.in { align-self: flex-start; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bubble {
+      background: #FFFFFF;
+      color: #111827;
+      padding: 9px 12px 8px;
+      border-radius: 14px 14px 14px 4px;
+      font-size: 13.3px;
+      line-height: 1.45;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.07);
+      white-space: pre-line;
+    }
+    .msg-group.out .bubble {
+      background: var(--tg-out);
+      border-radius: 14px 14px 4px 14px;
+    }
+    .bubble strong { font-weight: 600; color: #0B1220; }
+    .bubble .lesson-card {
+      margin-top: 8px;
+      padding: 9px 10px;
+      border-left: 3px solid var(--tg-blue);
+      background: #F4F9FD;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #243447;
+    }
+    .msg-time {
+      display: block;
+      text-align: right;
+      font-size: 10.5px;
+      color: #8492A6;
+      margin-top: 3px;
+    }
+    .inline-kb {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 2px;
+    }
+    .inline-btn {
+      width: 100%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1677B8;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+      transition: transform 0.12s, background 0.15s;
+      text-align: center;
+    }
+    .inline-btn:hover { background: #FFFFFF; transform: translateY(-1px); }
+    .inline-btn:active { transform: translateY(0); }
+    .inline-btn.primary {
+      background: var(--tg-blue);
+      color: #FFFFFF;
+    }
+    .inline-btn.primary:hover { background: var(--tg-blue-dark); }
+    .inline-btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+      transform: none;
+    }
+
+    .tg-footer {
+      background: #FFFFFF;
+      border-top: 1px solid #E3E8F0;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tg-input-fake {
+      flex: 1;
+      background: #F2F4F8;
+      border-radius: 18px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      color: #6B7280;
+    }
+    .tg-restart {
+      border: none;
+      background: var(--tg-blue);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 18px;
+      cursor: pointer;
+    }
+
+    /* Right panel: Synchronized Scenario Architecture */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px 26px;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .panel-head h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .panel-head p {
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 540px;
+    }
+    .progress-pill {
+      background: #EAF6FD;
+      color: #146DA6;
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .flow-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .step-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px 16px;
+      background: #FAFBFD;
+      cursor: pointer;
+      transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      gap: 14px;
+      align-items: start;
+    }
+    .step-card:hover { border-color: #B7C7DF; background: #FFFFFF; }
+    .step-card.active {
+      border-color: var(--tg-blue);
+      background: #F4FAFF;
+      box-shadow: 0 0 0 3px rgba(42, 171, 238, 0.12);
+    }
+    .step-card.done .step-num {
+      background: var(--ok);
+      color: #fff;
+      border-color: var(--ok);
+    }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid #CFD8E6;
+      background: #FFFFFF;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+    .step-card.active .step-num {
+      background: var(--tg-blue);
+      color: #fff;
+      border-color: var(--tg-blue);
+    }
+    .step-title {
+      font-weight: 600;
+      font-size: 14.5px;
+      margin-bottom: 3px;
+    }
+    .step-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .btn-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .btn-tag {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #1C5F8C;
+      background: #E6F3FC;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .step-status {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      padding-top: 3px;
+    }
+    .step-card.active .step-status { color: var(--tg-blue-dark); }
+    .step-card.done .step-status { color: var(--ok); }
+
+    .deliverable-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: #F7F9FC;
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .deliv-item strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 3px;
+    }
+    .deliv-item span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; }
+      .phone-wrap { position: static; max-width: 400px; margin: 0 auto; width: 100%; }
+      .deliverable-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">TG</div>
+      <div>
+        <h1>Прототип чат-бота: лид-магнит из 3 уроков</h1>
+        <p>Интерактивная демо-версия сценария, экранов и кнопок</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-ghost" onclick="restartFlow()">Начать сценарий заново</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left: Interactive Telegram Simulator -->
+    <section class="phone-wrap" aria-label="Симулятор Telegram-бота">
+      <div class="phone">
+        <div class="screen">
+          <div class="tg-header">
+            <div class="tg-avatar">3У</div>
+            <div>
+              <div class="tg-title">Бот мини-курса (Демо)</div>
+              <div class="tg-sub" id="botStatus">бот</div>
+            </div>
+          </div>
+
+          <div class="chat-body" id="chatBody">
+            <div class="chat-date">Сегодня</div>
+          </div>
+
+          <div class="tg-footer">
+            <div class="tg-input-fake">Нажимайте кнопки прямо в чате</div>
+            <button class="tg-restart" onclick="restartFlow()">/start</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Live Synchronized Scenario Map -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Карта экранов и переходов</h2>
+          <p>Нажимайте кнопки внутри телефона слева — справа подсветится активный экран сценария, логика выдачи уроков и структура кнопок. Любой текст адаптируем под вашу нишу.</p>
+        </div>
+        <div class="progress-pill" id="progressPill">Шаг 1 из 6</div>
+      </div>
+
+      <div class="flow-list" id="flowList">
+        <div class="step-card" data-step="welcome" onclick="jumpTo('welcome')">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title">Экран приветствия (/start)</div>
+            <div class="step-desc">Сразу фиксирует ценность 3 бесплатных уроков, объясняет формат (по 3–5 мин) и даёт одну чёткую кнопку старта без перегруза.</div>
+            <div class="btn-tags">
+              <span class="btn-tag">Кнопка: Получить Урок 1</span>
+              <span class="btn-tag">Кнопка: Что внутри курса?</span>
+            </div>
+          </div>
+          <div class="step-status" id="st-welcome">Активен</div>
+        </div>
+
+        <div class="step-card" data-step="lesson1" onclick="jumpTo('lesson1')">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title">Урок 1 — Быстрый результат и диагностика</div>
+            <div class="step-desc">Выдача первого материала + короткий микро-вывод, чтобы человек получил пользу за 2 минуты и сам нажал переход дальше.</div>
+            <div class="btn-tags">
+              <span class="btn-tag">Кнопка: Посмотрел(а) — открыть Урок 2</span>
+              <span class="btn-tag">Дожим через 24ч, если не нажал</span>
+            </div>
+          </div>
+          <div class="step-status" id="st-lesson1">Ожидает</div>
+        </div>
+
+        <div class="step-card" data-step="lesson2" onclick="jumpTo('lesson2')">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title">Урок 2 — Разбор главной ошибки + микро-вопрос</div>
+            <div class="step-desc">Второй урок + интерактивный выбор своей ситуации (сегментация подписчика, чтобы финальное предложение попало точно в цель).</div>
+            <div class="btn-tags">
+              <span class="btn-tag">Кнопка: Новичок — нужен план</span>
+              <span class="btn-tag">Кнопка: Уже пробовал(а), нужен рост</span>
+            </div>
+          </div>
+          <div class="step-status" id="st-lesson2">Ожидает</div>
+        </div>
+
+        <div class="step-card" data-step="lesson3" onclick="jumpTo('lesson3')">
+          <div class="step-num">4</div>
+          <div>
+            <div class="step-title">Урок 3 — Пошаговая система + чек-лист</div>
+            <div class="step-desc">Закрывающий урок, который связывает всё воедино и мягко подводит к главному целевому действию (заявка / консультация / продукт).</div>
+            <div class="btn-tags">
+              <span class="btn-tag">Кнопка: Забрать бонус-чек-лист</span>
+              <span class="btn-tag">Кнопка: Узнать условия работы</span>
+            </div>
+          </div>
+          <div class="step-status" id="st-lesson3">Ожидает</div>
+        </div>
+
+        <div class="step-card" data-step="offer" onclick="jumpTo('offer')">
+          <div class="step-num">5</div>
+          <div>
+            <div class="step-title">Целевой экран (Заявка / Продукт)</div>
+            <div class="step-desc">Персональный оффер с учётом ответа на шаге 3, короткое снятие возражений и кнопка записи в 1 клик.</div>
+            <div class="btn-tags">
+              <span class="btn-tag">Кнопка: Оставить заявку</span>
+              <span class="btn-tag">Кнопка: Задать вопрос менеджеру</span>
+            </div>
+          </div>
+          <div class="step-status" id="st-offer">Ожидает</div>
+        </div>
+
+        <div class="step-card" data-step="done" onclick="jumpTo('done')">
+          <div class="step-num">6</div>
+          <div>
+            <div class="step-title">Подтверждение и передача лида</div>
+            <div class="step-desc">Бот благодарит подписчика, фиксирует контакт и мгновенно отправляет готовую карточку заявки вам в Telegram.</div>
+            <div class="btn-tags">
+              <span class="btn-tag">Уведомление админу в TG</span>
+              <span class="btn-tag">Перезапуск уроков по желанию</span>
+            </div>
+          </div>
+          <div class="step-status" id="st-done">Ожидает</div>
+        </div>
+      </div>
+
+      <div class="deliverable-box">
+        <div class="deliv-item">
+          <strong>1. Тексты и сценарий</strong>
+          <span>Готовые посты, приветствия, дожимы и точные формулировки кнопок под вашу нишу.</span>
+        </div>
+        <div class="deliv-item">
+          <strong>2. Схема переходов</strong>
+          <span>Понятная карта всех экранов — легко передать любому техспециалисту или собрать сразу.</span>
+        </div>
+        <div class="deliv-item">
+          <strong>3. Сборка бота под ключ</strong>
+          <span>При желании сразу перенесу этот сценарий в рабочего Telegram-бота (Python или BotHelp).</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const chatBody = document.getElementById('chatBody');
+    const botStatus = document.getElementById('botStatus');
+    const progressPill = document.getElementById('progressPill');
+
+    const stepOrder = ['welcome', 'lesson1', 'lesson2', 'lesson3', 'offer', 'done'];
+    let completed = new Set();
+    let userSegment = 'Стартую с нуля';
+
+    function nowTime() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
+    function setActiveStep(stepId) {
+      const idx = stepOrder.indexOf(stepId);
+      progressPill.textContent = `Шаг ${idx + 1} из ${stepOrder.length}`;
+      stepOrder.forEach((id, i) => {
+        const card = document.querySelector(`.step-card[data-step="${id}"]`);
+        const st = document.getElementById(`st-${id}`);
+        card.classList.remove('active', 'done');
+        if (id === stepId) {
+          card.classList.add('active');
+          st.textContent = 'Сейчас в чате';
+        } else if (completed.has(id) || i < idx) {
+          card.classList.add('done');
+          st.textContent = 'Пройден';
+        } else {
+          st.textContent = 'Ожидает';
+        }
+      });
+    }
+
+    function appendUserMsg(text) {
+      const grp = document.createElement('div');
+      grp.className = 'msg-group out';
+      grp.innerHTML = `<div class="bubble">${text}<span class="msg-time">${nowTime()} ✓✓</span></div>`;
+      chatBody.appendChild(grp);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function appendBotMsg(htmlContent, buttons = []) {
+      botStatus.textContent = 'печатает...';
+      botStatus.classList.add('typing');
+      setTimeout(() => {
+        botStatus.textContent = 'бот';
+        botStatus.classList.remove('typing');
+
+        const grp = document.createElement('div');
+        grp.className = 'msg-group in';
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.innerHTML = `${htmlContent}<span class="msg-time">${nowTime()}</span>`;
+        grp.appendChild(bubble);
+
+        if (buttons.length) {
+          const kb = document.createElement('div');
+          kb.className = 'inline-kb';
+          buttons.forEach(b => {
+            const btn = document.createElement('button');
+            btn.className = 'inline-btn' + (b.primary ? ' primary' : '');
+            btn.textContent = b.label;
+            btn.onclick = () => {
+              kb.querySelectorAll('button').forEach(x => x.disabled = true);
+              appendUserMsg(b.label);
+              b.onClick();
+            };
+            kb.appendChild(btn);
+          });
+          grp.appendChild(kb);
+        }
+
+        chatBody.appendChild(grp);
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }, 360);
+    }
+
+    const flows = {
+      welcome() {
+        setActiveStep('welcome');
+        appendBotMsg(
+          `Привет! Рад(а) видеть тебя здесь.\n\nЯ подготовил(а) <strong>3 коротких урока</strong> без воды — каждый займёт 4 минуты и сразу даст понятный план действий.\n\nУроки открываются по очереди, чтобы ничего не потерялось. Готов(а) забрать первый?`,
+          [
+            { label: 'Открыть Урок 1', primary: true, onClick: () => { completed.add('welcome'); flows.lesson1(); } },
+            { label: 'Что именно будет в 3 уроках?', onClick: () => flows.program() }
+          ]
+        );
+      },
+      program() {
+        appendBotMsg(
+          `<strong>Программа мини-курса:</strong>\n• Урок 1 — фундамент и быстрый первый шаг\n• Урок 2 — 3 частые ошибки, из-за которых теряют результат\n• Урок 3 — готовая схема + бонусный чек-лист\n\nНачинаем с первого урока?`,
+          [
+            { label: 'Да, открыть Урок 1', primary: true, onClick: () => { completed.add('welcome'); flows.lesson1(); } }
+          ]
+        );
+      },
+      lesson1() {
+        setActiveStep('lesson1');
+        appendBotMsg(
+          `<strong>Урок 1 из 3 — Фундамент и быстрый старт</strong>\n\nВ этом видео разбираем, с чего начать без лишних затрат времени.<div class="lesson-card"><strong>[Здесь ссылка или видео Урока 1]</strong><br>Длительность: 4 мин • Ключевая мысль урока в 2 строках</div>\nПосмотри урок и нажми кнопку ниже — сразу открою второй.`,
+          [
+            { label: 'Посмотрел(а) — открыть Урок 2', primary: true, onClick: () => { completed.add('lesson1'); flows.lesson2(); } }
+          ]
+        );
+      },
+      lesson2() {
+        setActiveStep('lesson2');
+        appendBotMsg(
+          `<strong>Урок 2 из 3 — Главная ошибка на старте</strong>\n\nОтлично, двигаемся дальше! Во втором уроке показываю, почему у 80% всё тормозит на полпути и как это обойти.<div class="lesson-card"><strong>[Здесь ссылка или видео Урока 2]</strong><br>Длительность: 5 мин • Разбор реального примера</div>\nЧтобы я дал(а) самый полезный вывод в 3-м уроке, выбери, что ближе к тебе сейчас:`,
+          [
+            { label: 'Только начинаю — нужен понятный план', primary: true, onClick: () => { userSegment = 'старт с нуля'; completed.add('lesson2'); flows.lesson3(); } },
+            { label: 'Уже пробовал(а) — хочу ускорить результат', onClick: () => { userSegment = 'усиление текущего результата'; completed.add('lesson2'); flows.lesson3(); } }
+          ]
+        );
+      },
+      lesson3() {
+        setActiveStep('lesson3');
+        appendBotMsg(
+          `Понял(а), учту фокус на <strong>${userSegment}</strong>!\n\n<strong>Урок 3 из 3 — Пошаговая система</strong>\nЗдесь собираем всю картину целиком, чтобы ты мог(ла) повторить результат без хаоса.<div class="lesson-card"><strong>[Здесь ссылка или видео Урока 3]</strong><br>+ PDF чек-лист «Пошаговый план на 7 дней»</div>\nВсе 3 урока пройдены. Что делаем дальше?`,
+          [
+            { label: 'Забрать бонус и узнать следующий шаг', primary: true, onClick: () => { completed.add('lesson3'); flows.offer(); } }
+          ]
+        );
+      },
+      offer() {
+        setActiveStep('offer');
+        appendBotMsg(
+          `Отличная работа — ты прошёл(ла) все 3 урока!\n\nПоскольку твоя цель — <strong>${userSegment}</strong>, предлагаю короткий разбор твоей ситуации или переход на основную программу с пошаговым сопровождением.\n\nНажми кнопку ниже — я сразу свяжусь в личных сообщениях.`,
+          [
+            { label: 'Оставить заявку на разбор', primary: true, onClick: () => { completed.add('offer'); flows.done(); } },
+            { label: 'Есть вопрос — написать лично', onClick: () => { completed.add('offer'); flows.done(); } }
+          ]
+        );
+      },
+      done() {
+        setActiveStep('done');
+        completed.add('done');
+        appendBotMsg(
+          `Заявка принята! Я уже получил(а) уведомление с твоим ответом (<strong>${userSegment}</strong>) и скоро напишу тебе лично.\n\nВсе 3 урока остаются в этом чате — можешь вернуться к ним в любой момент.`,
+          [
+            { label: 'Пройти демо сценария ещё раз', onClick: () => restartFlow() }
+          ]
+        );
+      }
+    };
+
+    function restartFlow() {
+      completed.clear();
+      chatBody.innerHTML = '<div class="chat-date">Сегодня</div>';
+      appendUserMsg('/start');
+      flows.welcome();
+    }
+
+    function jumpTo(stepId) {
+      if (flows[stepId]) {
+        flows[stepId]();
+      }
+    }
+
+    // Initial launch
+    window.addEventListener('DOMContentLoaded', () => {
+      restartFlow();
+    });
+  </script>
+</body>
+</html>
