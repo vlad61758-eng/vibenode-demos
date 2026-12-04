@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Business Consultant Bot — Strict Knowledge-Base Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F3F5F8;
+      --surface: #FFFFFF;
+      --ink: #131922;
+      --muted: #5A6577;
+      --line: #DDE3EE;
+      --teal: #0D7A6F;
+      --teal-soft: #E6F5F3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 26px 20px 44px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .head h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+    .head p { font-size: 14.5px; color: var(--muted); max-width: 58ch; }
+    .pill {
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 99px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .chat-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 610px;
+    }
+    .chat-top {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-top strong { font-family: 'Manrope', sans-serif; font-size: 15px; }
+    .chat-top span { font-size: 12px; color: var(--teal); font-weight: 600; }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #FAFBFD;
+    }
+    .msg {
+      max-width: 85%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+    .cite {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--teal);
+      background: var(--teal-soft);
+      padding: 5px 9px;
+      border-radius: 7px;
+      display: inline-block;
+      font-weight: 500;
+    }
+
+    .quick-bar {
+      padding: 10px 16px;
+      border-top: 1px solid var(--line);
+      background: #FFFFFF;
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .q-chip {
+      border: 1px solid var(--line);
+      background: #F6F8FB;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 6px 11px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+    .q-chip:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-soft); }
+
+    .input-bar {
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 10px;
+      background: #FFFFFF;
+    }
+    .input-bar input {
+      flex: 1;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .input-bar input:focus { border-color: var(--teal); }
+    .input-bar button {
+      border: none;
+      background: var(--teal);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* Right Panel: Grounded Knowledge Base + Guardrails */
+    .kb-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+    .kb-card h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .kb-card > p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+    .rule {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #FAFBFD;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .rule.hit {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+    .rule strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .rule span { font-size: 12.5px; color: var(--muted); }
+    .handoff-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #141A24;
+      color: #E2EAF6;
+      font-size: 13px;
+    }
+    .handoff-box strong { display: block; margin-bottom: 4px; color: #7BE0D4; }
+
+    @media (max-width: 880px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>AI Support & Sales Consultant (Zero-Hallucination Guardrails)</h1>
+        <p>Answers customer questions 24/7 strictly from your verified price list & FAQ, cites the matched rule in real time, and escalates custom requests directly to your Telegram.</p>
+      </div>
+      <span class="pill">Grounded RAG Architecture</span>
+    </div>
+
+    <div class="grid">
+      <section class="chat-card">
+        <div class="chat-top">
+          <strong>Clinic & Service AI Assistant (Demo)</strong>
+          <span>Online • Replies in &lt;2s</span>
+        </div>
+
+        <div class="messages" id="messages">
+          <div class="msg bot">
+            Hi! Ask me about service pricing, weekend booking slots, delivery, or warranties. Watch the Knowledge Base on the right highlight the exact verified rule used for every answer.
+          </div>
+        </div>
+
+        <div class="quick-bar">
+          <button class="q-chip" onclick="ask('How much is the full diagnostic & cleaning?')">Pricing & packages?</button>
+          <button class="q-chip" onclick="ask('Do you have slots open this Saturday?')">Weekend hours?</button>
+          <button class="q-chip" onclick="ask('Can I pay in installments or crypto?')">Payment & warranty?</button>
+          <button class="q-chip" onclick="ask('I need a custom corporate contract for 25 staff')">Custom request (Escalation)</button>
+        </div>
+
+        <form class="input-bar" onsubmit="handleForm(event)">
+          <input id="qInput" type="text" placeholder="Type any customer question..." />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
+      <aside class="kb-card">
+        <h2>Verified Company Knowledge Base</h2>
+        <p>The bot is strictly locked to these business facts. If a question falls outside them, it never guesses — it captures the lead and hands off to a human.</p>
+
+        <div class="rule" id="r-price">
+          <strong>RULE #1 — Official Price List</strong>
+          <span>Full diagnostic + cleaning: $75 (45 min). Express checkup: $35. Family bundle (2+ visits): -15%.</span>
+        </div>
+        <div class="rule" id="r-hours">
+          <strong>RULE #2 — Schedule & Weekend Slots</strong>
+          <span>Mon–Fri 09:00–20:00, Saturday 10:00–17:00. Sunday closed. Online booking confirms instantly via Telegram.</span>
+        </div>
+        <div class="rule" id="r-pay">
+          <strong>RULE #3 — Payment & 12-Month Guarantee</strong>
+          <span>Card, Apple Pay, invoice, or USDT accepted. 2-part split payment available on orders over $150. 12-month written warranty.</span>
+        </div>
+        <div class="rule" id="r-handoff">
+          <strong>RULE #4 — Safe Human Escalation</strong>
+          <span>Any B2B / custom quote / medical edge case triggers an instant Telegram manager alert with full chat summary.</span>
+        </div>
+
+        <div class="handoff-box" id="handoffBox">
+          <strong>Manager Telegram Feed</strong>
+          Waiting for a booking or custom escalation...
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const rules = [
+      {
+        id: 'r-price',
+        keys: ['price', 'cost', 'much', 'diagnostic', 'clean', 'bundle', 'цен', 'стоит', 'прайс'],
+        reply: 'Our full diagnostic + cleaning is $75 (takes 45 minutes). Express checkup is $35, and family bundles (2+ visits) get 15% off. Would you like me to reserve a slot?',
+        cite: 'Source: RULE #1 — Official Price List'
+      },
+      {
+        id: 'r-hours',
+        keys: ['saturday', 'weekend', 'slot', 'open', 'hour', 'time', 'суббот', 'график', 'окна'],
+        reply: 'Yes — we are open Saturdays from 10:00 to 17:00 (and Mon–Fri 09:00–20:00; closed Sundays). Tell me your preferred time and phone/Telegram to lock it in.',
+        cite: 'Source: RULE #2 — Schedule & Weekend Slots'
+      },
+      {
+        id: 'r-pay',
+        keys: ['pay', 'installment', 'crypto', 'usdt', 'card', 'warranty', 'оплат', 'рассроч', 'гарант'],
+        reply: 'We accept cards, Apple Pay, invoices, and USDT. Orders over $150 can be split into 2 payments, and every service includes a 12-month written guarantee.',
+        cite: 'Source: RULE #3 — Payment & 12-Month Guarantee'
+      }
+    ];
+
+    function addMsg(role, text, cite = '') {
+      const box = document.getElementById('messages');
+      const div = document.createElement('div');
+      div.className = 'msg ' + role;
+      div.innerHTML = text + (cite ? `<br><span class="cite">${cite}</span>` : '');
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function highlightRule(id) {
+      document.querySelectorAll('.rule').forEach(r => r.classList.remove('hit'));
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hit');
+    }
+
+    function ask(text) {
+      addMsg('user', text);
+      const low = text.toLowerCase();
+      const matched = rules.find(r => r.keys.some(k => low.includes(k)));
+      setTimeout(() => {
+        if (matched) {
+          highlightRule(matched.id);
+          addMsg('bot', matched.reply, matched.cite);
+        } else {
+          highlightRule('r-handoff');
+          addMsg(
+            'bot',
+            'That requires a custom quote so I will not guess the terms. I have forwarded your request directly to our manager in Telegram — they will reply within 15 minutes.',
+            'Triggered: RULE #4 — Safe Human Escalation'
+          );
+          document.getElementById('handoffBox').innerHTML =
+            `<strong>Manager Telegram Alert Sent ✓</strong>Lead question: "${text.slice(0, 90)}"<br>Action: Manager pinged with full context.`;
+        }
+      }, 280);
+    }
+
+    function handleForm(e) {
+      e.preventDefault();
+      const inp = document.getElementById('qInput');
+      const v = inp.value.trim();
+      if (!v) return;
+      inp.value = '';
+      ask(v);
+    }
+  </script>
+</body>
+</html>
