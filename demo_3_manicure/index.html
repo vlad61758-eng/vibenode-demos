@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Nude — Студия маникюра и педикюра</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --stone: #F9F7F5;
+      --stone-2: #EFEAE5;
+      --white: #FFFFFF;
+      --ink: #231C19;
+      --muted: #766862;
+      --line: #E2DBD4;
+      --plum: #5C2232;
+      --plum-hover: #471825;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--stone);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(249, 247, 245, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .btn-book {
+      background: var(--plum);
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 11px 22px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-book:hover { background: var(--plum-hover); }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 64px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .hero-open {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--plum);
+      background: #F3E5E9;
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 5.2vw, 62px);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 42ch;
+      margin-bottom: 30px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid #C9BFB6;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 11px 22px;
+      border-radius: 99px;
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn-outline:hover { border-color: var(--ink); background: var(--white); }
+
+    .hero-visual {
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--stone-2);
+      aspect-ratio: 16 / 11;
+      border: 1px solid var(--line);
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Promise Strip */
+    .strip {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 26px 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .strip-item strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .strip-item span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Services & Price Menu */
+    section.sec {
+      padding: 68px 0;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .sec-head h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 4vw, 44px);
+      font-weight: 500;
+      line-height: 1.08;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 9px 18px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .price-list {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .price-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 18px;
+      align-items: center;
+      padding: 20px 26px;
+      border-bottom: 1px solid var(--line);
+    }
+    .price-row:last-child { border-bottom: none; }
+    .svc-name {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+    .svc-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .svc-meta {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .svc-price {
+      display: block;
+      font-size: 17px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .svc-time {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .svc-pick {
+      border: 1px solid var(--line);
+      background: var(--stone);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .svc-pick:hover {
+      background: var(--plum);
+      border-color: var(--plum);
+      color: #fff;
+    }
+
+    /* Curated Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 18px;
+    }
+    .gal-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--stone-2);
+      position: relative;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .gal-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gal-card.tone-1 {
+      background: linear-gradient(155deg, #ECE4DC 0%, #DFD3C8 100%);
+      padding: 26px;
+    }
+    .gal-card.tone-2 {
+      background: linear-gradient(155deg, #E7DBDE 0%, #D9C4CA 100%);
+      padding: 26px;
+    }
+    .gal-tag {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin: 16px;
+    }
+    .gal-card.tone-1 .gal-tag, .gal-card.tone-2 .gal-tag { margin: 0; }
+    .gal-tag strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
+    .gal-tag span { font-size: 12.5px; color: var(--muted); }
+
+    /* Location & Opening */
+    .info-box {
+      background: var(--ink);
+      color: #F7F3EF;
+      border-radius: 24px;
+      padding: 38px 40px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .info-box h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 500;
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+    .info-box p {
+      font-size: 14.5px;
+      color: #C7BCB5;
+      margin-bottom: 22px;
+      max-width: 44ch;
+    }
+    .info-details {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-left: 1px solid rgba(255,255,255,0.16);
+      padding-left: 30px;
+      font-size: 14.5px;
+    }
+    .info-details span { display: block; font-size: 12.5px; color: #B1A49D; }
+
+    /* Sticky Mobile Online Booking Bar */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .mobile-bar-text strong { display: block; font-size: 14px; }
+    .mobile-bar-text span { font-size: 12px; color: var(--muted); }
+    .mobile-bar .btn-book { padding: 12px 24px; font-size: 14.5px; }
+
+    /* Online Booking Drawer Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(35, 28, 25, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    .drawer {
+      width: 100%;
+      max-width: 480px;
+      background: var(--white);
+      border-radius: 24px 24px 0 0;
+      padding: 26px 24px 30px;
+      max-height: 92vh;
+      overflow-y: auto;
+      animation: slideUp 0.22s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .drawer-head h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--stone);
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .field { margin-bottom: 15px; }
+    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14.5px;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--stone);
+      color: var(--ink);
+    }
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .slot {
+      border: 1px solid var(--line);
+      background: var(--white);
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .slot.active {
+      background: var(--plum);
+      border-color: var(--plum);
+      color: #fff;
+      font-weight: 500;
+    }
+    .book-ok {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #EDF6F0;
+      color: #1D5E3A;
+      font-size: 14px;
+    }
+    .book-ok.show { display: block; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .strip, .gallery-grid, .info-box { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .info-details { border-left: none; border-top: 1px solid rgba(255,255,255,0.16); padding-left: 0; padding-top: 20px; }
+      .price-row { grid-template-columns: 1fr auto; }
+      .svc-pick { grid-column: 1 / -1; justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Atelier Nude</a>
+      <ul class="nav-links">
+        <li><a href="#price">Прайс</a></li>
+        <li><a href="#gallery">Работы</a></li>
+        <li><a href="#studio">О студии</a></li>
+      </ul>
+      <button class="btn-book" onclick="openBooking()">Онлайн-запись</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-open">Открытие в январе • Предзапись со скидкой 15%</span>
+          <h1>Чистый маникюр и педикюр без спешки</h1>
+          <p>Камерная студия с акцентом на тонкое естественное покрытие, трёхступенчатую стерилизацию инструментов и спокойный сервис, куда хочется возвращаться.</p>
+          <div class="hero-actions">
+            <button class="btn-book" onclick="openBooking()">Записаться онлайн</button>
+            <a href="#price" class="btn-outline">Смотреть прайс</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="../assets/manicure_hero.jpg" alt="Эстетичный нюдовый маникюр на натуральном камне" />
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="strip">
+        <div class="strip-item">
+          <strong>Стерильность по СанПиН</strong>
+          <span>Крафт-пакеты вскрываются при вас, одноразовые пилочки и бафы для каждого гостя.</span>
+        </div>
+        <div class="strip-item">
+          <strong>Носка до 4 недель без сколов</strong>
+          <span>Работаем на японских и европейских базах, бережно укрепляем тонкие ногти.</span>
+        </div>
+        <div class="strip-item">
+          <strong>Запись за 30 секунд с телефона</strong>
+          <span>Выбираете услугу и удобное окно — напоминание приходит автоматически в мессенджер.</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="sec" id="price">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Услуги и прайс</h2>
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" onclick="renderPrices('manicure', this)">Маникюр</button>
+            <button class="tab-btn" onclick="renderPrices('pedicure', this)">Педикюр</button>
+            <button class="tab-btn" onclick="renderPrices('complex', this)">Комплексы в 4 руки</button>
+          </div>
+        </div>
+        <div class="price-list" id="priceList"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="gallery" style="padding-top: 10px;">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Эстетика наших работ</h2>
+        </div>
+        <div class="gallery-grid">
+          <div class="gal-card">
+            <img src="../assets/manicure_hero.jpg" alt="Молочный нюд и тонкое укрепление" />
+            <div class="gal-tag">
+              <strong>Молочный нюд + тонкое укрепление гелем</strong>
+              <span>Чистая кутикула, естественная архитектура ногтя</span>
+            </div>
+          </div>
+          <div class="gal-card tone-1">
+            <div class="gal-tag">
+              <strong>Японский эко-маникюр</strong>
+              <span>Зеркальный блеск без гель-лака — место под реальное фото мастера</span>
+            </div>
+          </div>
+          <div class="gal-card tone-2">
+            <div class="gal-tag">
+              <strong>Smart-педикюр + тонкое покрытие</strong>
+              <span>Идеальная гладкость стоп — сюда подставим ваши живые фото к открытию</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="studio" style="padding-top: 10px;">
+      <div class="container">
+        <div class="info-box">
+          <div>
+            <h2>Открываем двери в январе</h2>
+            <p>Оставьте запись на первый визит — закрепим приветственную скидку 15% и напомним за день до приёма. Кнопка записи интегрируется с YCLIENTS, DIKIDI или Telegram.</p>
+            <button class="btn-book" style="background: #fff; color: var(--ink);" onclick="openBooking()">Выбрать дату визита</button>
+          </div>
+          <div class="info-details">
+            <div><span>Режим работы</span>Ежедневно с 10:00 до 21:00</div>
+            <div><span>Онлайн-запись</span>Подключаем YCLIENTS / DIKIDI / Telegram</div>
+            <div><span>Адрес и карта</span>В финальной версии добавим ваш адрес и маршрут в 1 клик</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mobile-bar">
+    <div class="mobile-bar-text">
+      <strong>Atelier Nude • Открытие в январе</strong>
+      <span>Свободные окна и скидка 15% на первый визит</span>
+    </div>
+    <button class="btn-book" onclick="openBooking()">Записаться</button>
+  </div>
+
+  <!-- 1-tap Online Booking Drawer -->
+  <div class="modal-bg" id="bookingModal" onclick="if(event.target===this) closeBooking()">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h3>Онлайн-запись</h3>
+        <button class="close-btn" onclick="closeBooking()" aria-label="Закрыть">×</button>
+      </div>
+      <form onsubmit="confirmBooking(event)">
+        <div class="field">
+          <label for="bService">Услуга</label>
+          <select id="bService">
+            <option>Маникюр с покрытием гель-лак — 2 400 ₽</option>
+            <option>Маникюр + тонкое укрепление гелем — 2 800 ₽</option>
+            <option>Smart-педикюр с покрытием — 3 100 ₽</option>
+            <option>Комплекс в 4 руки (маникюр + педикюр) — 5 200 ₽</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="bDate">Дата визита</label>
+          <input id="bDate" type="date" value="2027-01-12" required />
+        </div>
+        <div class="field">
+          <label>Удобное время</label>
+          <div class="slots">
+            <button type="button" class="slot" onclick="pickSlot(this)">11:00</button>
+            <button type="button" class="slot active" onclick="pickSlot(this)">13:30</button>
+            <button type="button" class="slot" onclick="pickSlot(this)">16:00</button>
+            <button type="button" class="slot" onclick="pickSlot(this)">18:30</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bPhone">Телефон или Telegram для подтверждения</label>
+          <input id="bPhone" type="text" placeholder="+7 / @username" required />
+        </div>
+        <button type="submit" class="btn-book" style="width: 100%; padding: 13px;">Подтвердить запись</button>
+        <div class="book-ok" id="bookOk">Вы записаны на <strong id="okSlot">13:30</strong>! В рабочей версии заявка сразу уходит в YCLIENTS / Telegram администратора.</div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const menu = {
+      manicure: [
+        { name: 'Комбинированный маникюр без покрытия', desc: 'Бережная обработка кутикулы, форма, уходовое масло', time: '45 мин', price: '1 400 ₽' },
+        { name: 'Маникюр + покрытие гель-лак', desc: 'Снятие старого покрытия, маникюр, выравнивание и цвет', time: '1 ч 30 мин', price: '2 400 ₽' },
+        { name: 'Маникюр + тонкое укрепление гелем', desc: 'Идеальная архитектура для тонких и ломких ногтей', time: '1 ч 45 мин', price: '2 800 ₽' },
+        { name: 'Японский глянцевый маникюр', desc: 'Натуральное питание минеральной пастой и здоровый блеск', time: '50 мин', price: '1 900 ₽' },
+      ],
+      pedicure: [
+        { name: 'Smart-педикюр (обработка стоп и пальчиков)', desc: 'Деликатная шлифовка дисками без распаривания + крем-уход', time: '1 ч', price: '2 400 ₽' },
+        { name: 'Smart-педикюр с покрытием гель-лак', desc: 'Полная обработка стоп, пальчиков и тонкое покрытие', time: '1 ч 30 мин', price: '3 100 ₽' },
+        { name: 'Экспресс-педикюр (только пальчики + покрытие)', desc: 'Аккуратный уход за пальчиками и стойкое покрытие', time: '55 мин', price: '2 300 ₽' },
+      ],
+      complex: [
+        { name: 'Комплекс в 4 руки: маникюр + педикюр с покрытием', desc: 'Два мастера работают одновременно — экономия 1,5 часов времени', time: '1 ч 40 мин', price: '5 200 ₽' },
+        { name: 'Комплекс «Идеальный нюд» + SPA-уход для рук', desc: 'Укрепление гелем, молочный оттенок и тёплая парафинотерапия', time: '1 ч 50 мин', price: '3 200 ₽' },
+      ]
+    };
+
+    let selectedSlot = '13:30';
+
+    function renderPrices(cat, btn) {
+      if (btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const list = document.getElementById('priceList');
+      list.innerHTML = menu[cat].map(item => `
+        <div class="price-row">
+          <div>
+            <div class="svc-name">${item.name}</div>
+            <div class="svc-desc">${item.desc}</div>
+          </div>
+          <div class="svc-meta">
+            <span class="svc-price">${item.price}</span>
+            <span class="svc-time">${item.time}</span>
+          </div>
+          <button class="svc-pick" onclick="openBooking('${item.name} — ${item.price}')">Записаться</button>
+        </div>
+      `).join('');
+    }
+
+    function openBooking(serviceText) {
+      if (serviceText) {
+        const sel = document.getElementById('bService');
+        let found = false;
+        for (const opt of sel.options) {
+          if (opt.text === serviceText) { opt.selected = true; found = true; break; }
+        }
+        if (!found) {
+          const opt = new Option(serviceText, serviceText, true, true);
+          sel.add(opt);
+        }
+      }
+      document.getElementById('bookOk').classList.remove('show');
+      document.getElementById('bookingModal').classList.add('open');
+    }
+
+    function closeBooking() {
+      document.getElementById('bookingModal').classList.remove('open');
+    }
+
+    function pickSlot(el) {
+      document.querySelectorAll('.slot').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+      selectedSlot = el.textContent;
+    }
+
+    function confirmBooking(e) {
+      e.preventDefault();
+      document.getElementById('okSlot').textContent = selectedSlot;
+      document.getElementById('bookOk').classList.add('show');
+    }
+
+    renderPrices('manicure');
+  </script>
+</body>
+</html>
