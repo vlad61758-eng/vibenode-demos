@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telegram Mini App Store — Live Interactive Checkout Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ECEFF4;
+      --tg-bg: #F4F5F7;
+      --card: #FFFFFF;
+      --ink: #121720;
+      --muted: #667085;
+      --line: #E2E7F0;
+      --tg-blue: #2481CC;
+      --tg-blue-dark: #1B6AA8;
+      --espresso: #2D221B;
+      --amber: #B96B2B;
+      --ok: #157F4B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 24px 18px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .layout {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Native Telegram Mini App Phone Shell */
+    .phone {
+      background: #171B22;
+      border-radius: 40px;
+      padding: 11px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+      position: sticky;
+      top: 20px;
+    }
+    .webapp {
+      background: var(--tg-bg);
+      border-radius: 30px;
+      overflow: hidden;
+      height: 700px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .wa-topbar {
+      background: #FFFFFF;
+      padding: 13px 16px 11px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .wa-close { font-size: 13px; color: var(--tg-blue); font-weight: 500; cursor: pointer; border: none; background: none; }
+    .wa-head-mid { text-align: center; }
+    .wa-head-mid strong { display: block; font-size: 14.5px; line-height: 1.2; }
+    .wa-head-mid span { font-size: 11px; color: var(--muted); }
+    .wa-cart-badge {
+      background: #E8F2FC;
+      color: var(--tg-blue);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .wa-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+    }
+    .store-banner {
+      background: var(--espresso);
+      color: #FBF7F2;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .store-banner h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .store-banner p { font-size: 12.5px; color: #D7C9BE; }
+
+    .cat-row {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .cat-btn {
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 99px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cat-btn.active { background: var(--espresso); border-color: var(--espresso); color: #fff; }
+
+    .prod-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .prod {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .prod-art {
+      height: 82px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: -0.01em;
+    }
+    .prod-title { font-size: 13px; font-weight: 600; line-height: 1.25; }
+    .prod-sub { font-size: 11.5px; color: var(--muted); }
+    .prod-foot {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 4px;
+    }
+    .prod-price { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .add-btn {
+      border: none;
+      background: var(--tg-blue);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #EAF3FC;
+      border-radius: 8px;
+      padding: 2px 5px;
+    }
+    .qty-ctrl button {
+      border: none;
+      background: var(--tg-blue);
+      color: #fff;
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-ctrl span { font-size: 12.5px; font-weight: 700; min-width: 14px; text-align: center; }
+
+    /* Native Telegram MainButton Footer */
+    .wa-mainbtn-wrap {
+      background: #FFFFFF;
+      border-top: 1px solid var(--line);
+      padding: 10px 14px 14px;
+    }
+    .wa-mainbtn {
+      width: 100%;
+      border: none;
+      background: var(--tg-blue);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 13px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .wa-mainbtn:hover { background: var(--tg-blue-dark); }
+    .wa-mainbtn:disabled { background: #C2D0E0; cursor: default; }
+
+    /* Checkout Overlay Sheet inside Phone */
+    .sheet {
+      position: absolute;
+      inset: 52px 0 0 0;
+      background: var(--tg-bg);
+      z-index: 10;
+      display: none;
+      flex-direction: column;
+      padding: 16px;
+    }
+    .sheet.open { display: flex; }
+    .sheet-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .sheet-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      padding: 6px 0;
+      border-bottom: 1px solid #F1F4F8;
+    }
+    .sheet-row:last-child { border-bottom: none; }
+    .promo-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .promo-row input {
+      flex: 1;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .promo-row button {
+      border: none;
+      background: var(--espresso);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .ok-banner {
+      display: none;
+      background: #E8F6EE;
+      color: var(--ok);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .ok-banner.show { display: block; }
+
+    /* Right Side: Engineering & Business Case Panel */
+    .info {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px 32px;
+    }
+    .info h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .info > p {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 56ch;
+    }
+    .arch-flow {
+      background: #F6F8FB;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .arch-flow span { color: var(--tg-blue); font-weight: 700; margin: 0 6px; }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .spec-box {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .spec-box strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .spec-box span { font-size: 13px; color: var(--muted); }
+    .webhook-log {
+      background: #141923;
+      color: #D7E2F1;
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .webhook-head {
+      font-size: 12px;
+      color: #8EA1BD;
+      margin-bottom: 8px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .phone { position: static; max-width: 390px; margin: 0 auto; width: 100%; }
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- Left: Interactive Telegram Mini App -->
+    <div class="phone">
+      <div class="webapp">
+        <div class="wa-topbar">
+          <button class="wa-close" onclick="closeSheet()">Back</button>
+          <div class="wa-head-mid">
+            <strong>Roast & Co. Shop</strong>
+            <span>Telegram Mini App</span>
+          </div>
+          <button class="wa-cart-badge" id="cartBadge" onclick="openSheet()">Cart (0)</button>
+        </div>
+
+        <div class="wa-scroll">
+          <div class="store-banner">
+            <h2>Order in 15 seconds inside Telegram</h2>
+            <p>No app install, no passwords. Use promo <strong>WELCOME10</strong> for 10% off.</p>
+          </div>
+
+          <div class="cat-row">
+            <button class="cat-btn active" onclick="setCat('all', this)">All items</button>
+            <button class="cat-btn" onclick="setCat('beans', this)">Coffee Beans</button>
+            <button class="cat-btn" onclick="setCat('drinks', this)">Cold Brew</button>
+            <button class="cat-btn" onclick="setCat('gear', this)">Brew Gear</button>
+          </div>
+
+          <div class="prod-grid" id="prodGrid"></div>
+        </div>
+
+        <!-- Checkout Sheet -->
+        <div class="sheet" id="checkoutSheet">
+          <div class="ok-banner" id="okBanner">Order #TG-4092 sent to Telegram Bot API! Live payload updated on the right panel.</div>
+          <div class="sheet-card">
+            <strong style="display:block; margin-bottom:8px; font-size:14.5px;">Your order</strong>
+            <div id="cartItems"></div>
+            <div class="promo-row">
+              <input id="promoInput" type="text" placeholder="Promo code (try WELCOME10)" />
+              <button onclick="applyPromo()">Apply</button>
+            </div>
+          </div>
+          <div class="sheet-card">
+            <div class="sheet-row"><span>Subtotal</span><strong id="subSum">$0.00</strong></div>
+            <div class="sheet-row"><span>Discount</span><strong id="discSum" style="color:var(--ok);">-$0.00</strong></div>
+            <div class="sheet-row"><span>Total</span><strong id="totSum" style="font-size:16px;">$0.00</strong></div>
+          </div>
+          <button class="wa-mainbtn" onclick="placeOrder()">Pay & Send to Telegram Bot</button>
+          <button class="wa-close" style="margin-top:10px; text-align:center;" onclick="closeSheet()">Continue shopping</button>
+        </div>
+
+        <div class="wa-mainbtn-wrap">
+          <button class="wa-mainbtn" id="mainBtn" disabled onclick="openSheet()">Add items to order</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Architecture + Live Telegram WebApp Payload -->
+    <div class="info">
+      <h1>Telegram Mini App E-Commerce & Instant Checkout</h1>
+      <p>Customers browse your catalog, apply promo codes, and place orders directly inside Telegram without opening an external website or typing contact details twice.</p>
+
+      <div class="arch-flow">
+        Telegram Mini App UI <span>→</span> tg.sendData() / Webhook <span>→</span> Python aiogram Bot <span>→</span> Payment + CRM / Admin Alert
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-box">
+          <strong>Native Telegram UX</strong>
+          <span>Uses Telegram WebApp viewport, instant MainButton checkout, and auto-filled @username identity.</span>
+        </div>
+        <div class="spec-box">
+          <strong>Zero App Store Fees</strong>
+          <span>Runs on iOS, Android, and Desktop Telegram from one lightweight codebase hosted for $0/mo.</span>
+        </div>
+        <div class="spec-box">
+          <strong>Built for Local & Online Shops</strong>
+          <span>Ideal for coffee shops, merch drops, beauty booking, digital courses, and delivery services.</span>
+        </div>
+        <div class="spec-box">
+          <strong>Turnkey Delivery: 48–72h</strong>
+          <span>Includes Mini App frontend, aiogram 3 backend bot, admin order notifications, and Sheets sync.</span>
+        </div>
+      </div>
+
+      <div class="webhook-head">Live Telegram Bot Webhook Payload (updates as you interact on the left):</div>
+      <div class="webhook-log" id="payloadLog">{
+  "event": "webapp_ready",
+  "user": "@customer_demo",
+  "cart": [],
+  "total_usd": 0
+}</div>
+    </div>
+  </div>
+
+  <script>
+    const catalog = [
+      { id: 'eth', cat: 'beans', name: 'Ethiopia Yirgacheffe', sub: '250g • Washed light roast', price: 18, bg: '#EFE3D6', fg: '#4D331F', tag: '250G' },
+      { id: 'col', cat: 'beans', name: 'Colombia Huila', sub: '250g • Caramel & cocoa', price: 16, bg: '#E7DDD5', fg: '#3B281B', tag: '250G' },
+      { id: 'cb1', cat: 'drinks', name: 'Nitro Cold Brew 4-Pack', sub: '4 × 250ml • Ready to drink', price: 19, bg: '#DCE7F3', fg: '#1D3C5C', tag: '4-PACK' },
+      { id: 'cb2', cat: 'drinks', name: 'Oat Vanilla Draft', sub: '4 × 250ml • Low sugar', price: 21, bg: '#EDE7DC', fg: '#4B3E2B', tag: 'CHILLED' },
+      { id: 'v60', cat: 'gear', name: 'Ceramic V60 Dripper', sub: 'Size 02 • Matte stone', price: 29, bg: '#E6E9EE', fg: '#232B38', tag: 'GEAR' },
+      { id: 'flt', cat: 'gear', name: 'V60 Filters (100 pcs)', sub: 'Unbleached Japanese paper', price: 9, bg: '#F2ECE4', fg: '#4A3F35', tag: '100 PCS' },
+    ];
+
+    let activeCat = 'all';
+    const cart = {};
+    let discountPct = 0;
+
+    function setCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGrid();
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = Math.max(0, (cart[id] || 0) + delta);
+      if (cart[id] === 0) delete cart[id];
+      renderGrid();
+      syncTotals('cart_updated');
+    }
+
+    function renderGrid() {
+      const items = activeCat === 'all' ? catalog : catalog.filter(p => p.cat === activeCat);
+      document.getElementById('prodGrid').innerHTML = items.map(p => {
+        const q = cart[p.id] || 0;
+        const ctrl = q === 0
+          ? `<button class="add-btn" onclick="changeQty('${p.id}', 1)">Add</button>`
+          : `<div class="qty-ctrl"><button onclick="changeQty('${p.id}', -1)">-</button><span>${q}</span><button onclick="changeQty('${p.id}', 1)">+</button></div>`;
+        return `
+          <div class="prod">
+            <div class="prod-art" style="background:${p.bg}; color:${p.fg};">${p.tag}</div>
+            <div class="prod-title">${p.name}</div>
+            <div class="prod-sub">${p.sub}</div>
+            <div class="prod-foot">
+              <span class="prod-price">$${p.price}</span>
+              ${ctrl}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function calcSummary() {
+      let count = 0, sub = 0;
+      const list = [];
+      for (const [id, q] of Object.entries(cart)) {
+        const p = catalog.find(x => x.id === id);
+        if (!p) continue;
+        count += q;
+        sub += p.price * q;
+        list.push({ id, name: p.name, qty: q, line_total: p.price * q });
+      }
+      const disc = +(sub * discountPct).toFixed(2);
+      const tot = +(sub - disc).toFixed(2);
+      return { count, sub, disc, tot, list };
+    }
+
+    function syncTotals(evtName) {
+      const s = calcSummary();
+      document.getElementById('cartBadge').textContent = `Cart (${s.count})`;
+      const btn = document.getElementById('mainBtn');
+      btn.disabled = s.count === 0;
+      btn.textContent = s.count === 0 ? 'Add items to order' : `Checkout • $${s.tot.toFixed(2)}`;
+      document.getElementById('subSum').textContent = `$${s.sub.toFixed(2)}`;
+      document.getElementById('discSum').textContent = `-$${s.disc.toFixed(2)}`;
+      document.getElementById('totSum').textContent = `$${s.tot.toFixed(2)}`;
+      document.getElementById('cartItems').innerHTML = s.list.length
+        ? s.list.map(i => `<div class="sheet-row"><span>${i.name} × ${i.qty}</span><strong>$${i.line_total}</strong></div>`).join('')
+        : '<div class="sheet-row"><span>Cart is empty</span></div>';
+
+      document.getElementById('payloadLog').textContent = JSON.stringify({
+        event: evtName,
+        telegram_user: '@customer_demo',
+        promo_applied: discountPct > 0 ? 'WELCOME10 (-10%)' : null,
+        items: s.list,
+        total_usd: s.tot
+      }, null, 2);
+    }
+
+    function openSheet() {
+      if (calcSummary().count === 0) return;
+      document.getElementById('okBanner').classList.remove('show');
+      document.getElementById('checkoutSheet').classList.add('open');
+    }
+
+    function closeSheet() {
+      document.getElementById('checkoutSheet').classList.remove('open');
+    }
+
+    function applyPromo() {
+      const v = document.getElementById('promoInput').value.trim().toUpperCase();
+      discountPct = v === 'WELCOME10' ? 0.10 : 0;
+      syncTotals(discountPct > 0 ? 'promo_applied' : 'promo_invalid');
+    }
+
+    function placeOrder() {
+      document.getElementById('okBanner').classList.add('show');
+      syncTotals('order_confirmed_sent_to_admin');
+    }
+
+    // Pre-populate 1 item so first-time viewers immediately see the active checkout state
+    cart['eth'] = 1;
+    renderGrid();
+    syncTotals('webapp_loaded');
+  </script>
+</body>
+</html>
