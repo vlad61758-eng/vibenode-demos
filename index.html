@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vladyslav — Turnkey Web Prototypes, Telegram Bots & Automation</title>
-  <meta name="description" content="Fixed-price one-off builds in 24–72h: conversion landing pages, interactive Telegram bots & Mini Apps, investor pitch decks, and Python scrapers." />
+  <title>VibeNode Studio — Fixed-Price Telegram Bots, Mini Apps, Web & Scrapers</title>
+  <meta name="description" content="Productized solo studio: 8 live interactive demos. Telegram Mini Apps, AI business bots, conversion websites, and Python scrapers delivered in 24–72 hours." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -32,27 +32,17 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
       background: rgba(246, 247, 249, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
-    .nav {
-      height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
+    .nav { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand {
       font-family: 'Manrope', sans-serif;
       font-weight: 800;
@@ -64,283 +54,155 @@
       align-items: center;
       gap: 10px;
     }
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 0 4px var(--green-soft);
-    }
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .lang-switch {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 3px;
-    }
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px var(--green-soft); }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .lang-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 3px; }
+    .lang-btn { border: none; background: transparent; color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 6px; cursor: pointer; }
     .lang-btn.active { background: var(--ink); color: #fff; }
+
     .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      padding: 10px 18px;
-      border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: background 0.15s;
+      background: var(--accent); color: #fff; text-decoration: none; border: none;
+      font-family: inherit; font-size: 14px; font-weight: 600; padding: 10px 18px; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: background 0.15s;
     }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-secondary {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      padding: 10px 18px;
-      border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      transition: border-color 0.15s;
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line); text-decoration: none;
+      font-family: inherit; font-size: 14px; font-weight: 500; padding: 10px 18px; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color 0.15s;
     }
-    .btn-secondary:hover { border-color: #B4C0D3; }
+    .btn-secondary:hover { border-color: #B2BFD4; }
 
     /* Hero */
-    .hero {
-      padding: 64px 0 54px;
-    }
+    .hero { padding: 60px 0 50px; }
     .avail {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--green);
-      background: var(--green-soft);
-      padding: 6px 13px;
-      border-radius: 99px;
-      margin-bottom: 22px;
+      display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600;
+      color: var(--green); background: var(--green-soft); padding: 6px 14px; border-radius: 99px; margin-bottom: 20px;
     }
     .hero h1 {
-      font-family: 'Manrope', sans-serif;
-      font-size: clamp(32px, 4.6vw, 54px);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-      max-width: 20ch;
-      margin-bottom: 18px;
+      font-family: 'Manrope', sans-serif; font-size: clamp(32px, 4.5vw, 54px); font-weight: 800;
+      line-height: 1.07; letter-spacing: -0.035em; max-width: 21ch; margin-bottom: 18px;
     }
-    .hero-sub {
-      font-size: 17.5px;
-      color: var(--muted);
-      max-width: 56ch;
-      margin-bottom: 30px;
-    }
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 42px;
-    }
+    .hero-sub { font-size: 17.5px; color: var(--muted); max-width: 58ch; margin-bottom: 28px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
     .hero-cta .btn-primary, .hero-cta .btn-secondary { padding: 13px 24px; font-size: 15px; }
 
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      padding-top: 28px;
-      border-top: 1px solid var(--line);
+    .stack-strip {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 24px; border-top: 1px solid var(--line);
     }
-    .pillar strong {
-      display: block;
-      font-family: 'Manrope', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 4px;
+    .stack-lbl { font-size: 13px; color: var(--muted); margin-right: 6px; font-weight: 500; }
+    .stack-pill {
+      font-size: 12.5px; font-weight: 500; color: var(--ink); background: var(--surface);
+      border: 1px solid var(--line); padding: 4px 11px; border-radius: 7px;
     }
-    .pillar span { font-size: 13.5px; color: var(--muted); }
 
-    /* Work Grid */
-    section.sec {
-      padding: 58px 0;
-      border-top: 1px solid var(--line);
-    }
-    .sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      margin-bottom: 30px;
-      flex-wrap: wrap;
-    }
-    .sec-head h2 {
-      font-family: 'Manrope', sans-serif;
-      font-size: clamp(24px, 3vw, 34px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-    .sec-head p { font-size: 15px; color: var(--muted); max-width: 48ch; }
+    /* Sections */
+    section.sec { padding: 56px 0; border-top: 1px solid var(--line); }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 28px; flex-wrap: wrap; }
+    .sec-head h2 { font-family: 'Manrope', sans-serif; font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+    .sec-head p { font-size: 15px; color: var(--muted); max-width: 50ch; }
 
-    .work-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
+    /* Who this is for */
+    .fit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .fit-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; }
+    .fit-card strong { display: block; font-family: 'Manrope', sans-serif; font-size: 16.5px; font-weight: 700; margin-bottom: 6px; }
+    .fit-card p { font-size: 14px; color: var(--muted); }
+
+    /* Filterable 8-Project Portfolio */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .f-btn {
+      border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+      font-family: inherit; font-size: 13px; font-weight: 600; padding: 8px 15px; border-radius: 99px; cursor: pointer;
     }
+    .f-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
     .work-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.18s, transform 0.18s;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.18s, transform 0.18s;
     }
+    .work-card.hidden { display: none; }
     .work-card:hover { border-color: #B4C2D8; transform: translateY(-2px); }
-    .work-card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 0.75fr; }
     .work-thumb {
-      display: block;
-      background: #E9EDF4;
-      border-bottom: 1px solid var(--line);
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
+      display: block; background: #E9EDF4; border-bottom: 1px solid var(--line);
+      aspect-ratio: 16 / 10; overflow: hidden;
     }
-    .work-card.featured .work-thumb { border-bottom: none; border-right: 1px solid var(--line); aspect-ratio: auto; height: 100%; }
-    .work-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top;
-      display: block;
-    }
-    .work-body {
-      padding: 22px 24px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-    .work-meta {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--accent);
-    }
-    .work-body h3 {
-      font-family: 'Manrope', sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .work-body p { font-size: 14px; color: var(--muted); flex: 1; }
-    .work-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      margin-top: 8px;
-    }
+    .work-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .work-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+    .work-top-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .work-cat { font-size: 12px; font-weight: 600; color: var(--accent); }
+    .work-time { font-size: 12px; color: var(--muted); background: #F1F4F8; padding: 3px 9px; border-radius: 6px; font-weight: 500; }
+    .work-body h3 { font-family: 'Manrope', sans-serif; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+    .work-body p { font-size: 13.8px; color: var(--muted); flex: 1; }
+    .work-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .work-tech span { font-size: 11.5px; color: var(--ink); background: #F4F6FA; border: 1px solid var(--line); padding: 2px 8px; border-radius: 5px; }
+    .work-foot { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
 
-    /* Fixed-Price Menu */
-    .offers {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+    /* Before vs After Table */
+    .compare-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow-x: auto; }
+    table.cmp { width: 100%; border-collapse: collapse; min-width: 620px; }
+    table.cmp th, table.cmp td { padding: 16px 22px; border-bottom: 1px solid var(--line); text-align: left; font-size: 14px; }
+    table.cmp tr:last-child td { border-bottom: none; }
+    table.cmp thead th { background: #F2F5F9; font-size: 13px; color: var(--muted); font-weight: 600; }
+    table.cmp td.good { color: var(--green); font-weight: 600; }
+
+    /* 3-Step SOP */
+    .sop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .sop { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+    .sop-num {
+      width: 32px; height: 32px; border-radius: 9px; background: var(--accent-soft); color: var(--accent);
+      font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 14px; display: grid; place-items: center; margin-bottom: 14px;
     }
+    .sop h3 { font-family: 'Manrope', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .sop p { font-size: 14px; color: var(--muted); }
+
+    /* Fixed-Price Tiers */
+    .offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .offer {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 26px;
+      display: flex; flex-direction: column; gap: 12px;
     }
-    .offer-price {
-      font-family: 'Manrope', sans-serif;
-      font-size: 26px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
+    .offer.anchor { border-color: var(--accent); box-shadow: 0 12px 32px rgba(15, 82, 186, 0.08); }
+    .offer-badge { align-self: flex-start; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 99px; }
+    .offer-price { font-family: 'Manrope', sans-serif; font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
     .offer h3 { font-family: 'Manrope', sans-serif; font-size: 18px; font-weight: 700; }
     .offer p { font-size: 14px; color: var(--muted); }
-    .offer ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin: 4px 0 12px;
-      font-size: 13.5px;
-      flex: 1;
-    }
+    .offer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 4px 0 12px; font-size: 13.5px; flex: 1; }
     .offer li { padding-left: 18px; position: relative; }
     .offer li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 7px;
-      width: 8px;
-      height: 5px;
-      border-left: 2px solid var(--accent);
-      border-bottom: 2px solid var(--accent);
-      transform: rotate(-45deg);
+      content: ""; position: absolute; left: 0; top: 7px; width: 8px; height: 5px;
+      border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg);
     }
 
-    /* Final CTA */
-    .cta-box {
-      background: var(--ink);
-      color: #F4F6FA;
-      border-radius: 20px;
-      padding: 40px 44px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-    .cta-box h2 {
-      font-family: 'Manrope', sans-serif;
-      font-size: clamp(24px, 3vw, 32px);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 8px;
-    }
-    .cta-box p { font-size: 15px; color: #A6B2C6; max-width: 50ch; }
-    .cta-links { display: flex; gap: 12px; flex-wrap: wrap; }
-    .cta-links .btn-secondary { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); color: #fff; }
-    .cta-links .btn-secondary:hover { background: rgba(255,255,255,0.15); }
+    /* FAQ + Interactive Scope Builder */
+    .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .faq-item strong { display: block; font-size: 14.5px; margin-bottom: 5px; }
+    .faq-item p { font-size: 13.5px; color: var(--muted); }
 
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 24px 0 36px;
-      font-size: 13.5px;
-      color: var(--muted);
+    .brief-box {
+      background: var(--ink); color: #F4F6FA; border-radius: 18px; padding: 28px 30px;
     }
+    .brief-box h3 { font-family: 'Manrope', sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+    .brief-box > p { font-size: 14px; color: #A6B2C6; margin-bottom: 18px; }
+    .b-field { margin-bottom: 14px; }
+    .b-field label { display: block; font-size: 12.5px; color: #B4C0D3; margin-bottom: 6px; }
+    .b-field select, .b-field input {
+      width: 100%; background: #19212E; border: 1px solid #2D394C; color: #fff;
+      border-radius: 9px; padding: 10px 12px; font-family: inherit; font-size: 14px;
+    }
+
+    footer { border-top: 1px solid var(--line); padding: 24px 0 36px; font-size: 13.5px; color: var(--muted); }
     .foot-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     footer a { color: var(--ink); text-decoration: none; font-weight: 500; }
 
-    @media (max-width: 900px) {
-      .pillars, .work-grid, .offers { grid-template-columns: 1fr; }
-      .work-card.featured { grid-template-columns: 1fr; }
-      .work-card.featured .work-thumb { border-right: none; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 10; }
-      .cta-box { padding: 28px 24px; }
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .fit-grid, .work-grid, .sop-grid, .offers, .bottom-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -348,12 +210,18 @@
   <header>
     <div class="container nav">
       <a href="#" class="brand"><span class="dot"></span> VibeNode Studio</a>
+      <ul class="nav-links">
+        <li><a href="#work" data-i18n="n_work">8 Live Demos</a></li>
+        <li><a href="#process" data-i18n="n_proc">How It Works</a></li>
+        <li><a href="#pricing" data-i18n="n_price">Fixed Pricing</a></li>
+        <li><a href="#brief" data-i18n="n_start">Start a Build</a></li>
+      </ul>
       <div class="nav-right">
         <div class="lang-switch" role="group" aria-label="Language">
           <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
           <button class="lang-btn" id="btn-ua" onclick="setLang('ua')">UA / RU</button>
         </div>
-        <a href="https://t.me/vlad256bak" target="_blank" class="btn-primary" data-i18n="nav_cta">Message on Telegram</a>
+        <a href="https://t.me/vlad256bak" target="_blank" class="btn-primary" data-i18n="nav_cta">Telegram DM</a>
       </div>
     </div>
   </header>
@@ -361,29 +229,43 @@
   <main>
     <section class="hero">
       <div class="container">
-        <div class="avail" data-i18n="avail">Available for 2 fixed-price builds this week</div>
-        <h1 data-i18n="hero_h1">Live interactive websites, Telegram bots & pitch decks shipped in 48 hours</h1>
-        <p class="hero-sub" data-i18n="hero_sub">No month-long agencies or static Figma screenshots. I build clean, fast, clickable products — and show you a working prototype before final payment.</p>
+        <div class="avail" data-i18n="avail">2 fixed-price slots open this week • Turnaround 24–72h</div>
+        <h1 data-i18n="hero_h1">Production-ready Telegram bots, Mini Apps, websites & scrapers — fixed price, zero bloat</h1>
+        <p class="hero-sub" data-i18n="hero_sub">Independent solo studio operating direct-to-founder. No slow agencies, no hourly billing surprises, and no blind trust — you test a working clickable preview before final payment.</p>
         <div class="hero-cta">
-          <a href="https://t.me/vlad256bak" target="_blank" class="btn-primary" data-i18n="hero_btn1">Discuss a fixed-price build</a>
-          <a href="#work" class="btn-secondary" data-i18n="hero_btn2">Explore 5 live demos</a>
+          <a href="#work" class="btn-primary" data-i18n="hero_btn1">Test 8 live interactive demos</a>
+          <a href="#brief" class="btn-secondary" data-i18n="hero_btn2">Get a fixed quote in 10 min</a>
         </div>
-        <div class="pillars">
-          <div class="pillar">
-            <strong data-i18n="p1_t">One-off turnkey delivery</strong>
-            <span data-i18n="p1_d">Fixed scope, fixed price, clean handoff — no retainers or bloated subscriptions.</span>
+        <div class="stack-strip">
+          <span class="stack-lbl" data-i18n="stack_lbl">Core stack:</span>
+          <span class="stack-pill">Python / aiogram 3</span>
+          <span class="stack-pill">Telegram Mini Apps</span>
+          <span class="stack-pill">HTML / CSS / JS</span>
+          <span class="stack-pill">OpenAI / RAG Guardrails</span>
+          <span class="stack-pill">Playwright & Scrapers</span>
+          <span class="stack-pill">Railway 24/7 Cloud</span>
+          <span class="stack-pill">Google Sheets / CRM Webhooks</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="container">
+        <div class="sec-head">
+          <h2 data-i18n="fit_h2">Built for founders & small businesses who need results this week</h2>
+        </div>
+        <div class="fit-grid">
+          <div class="fit-card">
+            <strong data-i18n="f1_t">Losing leads after working hours</strong>
+            <p data-i18n="f1_d">Need a Telegram bot, Mini App, or AI consultant that answers from your real price list 24/7 and pings your phone the moment a buyer is ready.</p>
           </div>
-          <div class="pillar">
-            <strong data-i18n="p2_t">Prototype before payment</strong>
-            <span data-i18n="p2_d">You test the real clickable UI on your phone first so there is zero guesswork.</span>
+          <div class="fit-card">
+            <strong data-i18n="f2_t">Tired of paying monthly site-builder fees</strong>
+            <p data-i18n="f2_d">Want a clean, fast mobile landing page, interactive calculator, or investor pitch deck you own 100% with $0/mo static hosting.</p>
           </div>
-          <div class="pillar">
-            <strong data-i18n="p3_t">Zero builder monthly fees</strong>
-            <span data-i18n="p3_d">Lightweight code hosted for $0/mo, faster and cleaner than template builders.</span>
-          </div>
-          <div class="pillar">
-            <strong data-i18n="p4_t">Telegram & AI native</strong>
-            <span data-i18n="p4_d">Leads go straight to your Telegram, bots run 24/7, scrapers feed live tables.</span>
+          <div class="fit-card">
+            <strong data-i18n="f3_t">Wasting hours copying listings or prices manually</strong>
+            <p data-i18n="f3_d">Need an automated Python monitor that scrapes new listings or competitor prices 24/7, removes duplicates, and sends instant Telegram deal alerts.</p>
           </div>
         </div>
       </div>
@@ -393,81 +275,216 @@
       <div class="container">
         <div class="sec-head">
           <div>
-            <h2 data-i18n="work_h2">5 live interactive demos you can click right now</h2>
-            <p data-i18n="work_sub">Every project below is live in production — test calculators, booking drawers, bot buttons, and slide decks directly in your browser.</p>
+            <h2 data-i18n="work_h2">8 live interactive case studies (click & test)</h2>
+            <p data-i18n="work_sub">Don't judge by screenshots. Every card below opens a live interactive build — test the cart, bot buttons, RAG rules, CSV export, and calculators yourself.</p>
+          </div>
+          <div class="filters">
+            <button class="f-btn active" onclick="filterWork('all', this)" data-i18n="flt_all">All (8)</button>
+            <button class="f-btn" onclick="filterWork('tg', this)" data-i18n="flt_tg">Telegram & Mini Apps</button>
+            <button class="f-btn" onclick="filterWork('web', this)" data-i18n="flt_web">Websites & Pitch</button>
+            <button class="f-btn" onclick="filterWork('ai', this)" data-i18n="flt_ai">AI & Scrapers</button>
           </div>
         </div>
 
-        <div class="work-grid">
-          <article class="work-card featured">
-            <a class="work-thumb" href="demo_2_chatbot/" target="_blank">
-              <img src="assets/preview_2_chatbot.png" alt="Interactive Telegram Lead-Magnet Bot Simulator" />
+        <div class="work-grid" id="workGrid">
+          <!-- 1: Telegram Mini App Store -->
+          <article class="work-card" data-cat="tg">
+            <a class="work-thumb" href="demo_7_miniapp/" target="_blank">
+              <img src="assets/preview_7_miniapp.png" alt="Telegram Mini App Store" />
             </a>
             <div class="work-body">
-              <span class="work-meta" data-i18n="w2_meta">Telegram Bot + Interactive Web Simulator</span>
-              <h3 data-i18n="w2_t">3-Lesson Lead-Magnet Chatbot Funnel</h3>
-              <p data-i18n="w2_d">A synchronized phone simulator paired with a 6-screen flow architecture map — plus ready-to-deploy Python (aiogram 3) bot code that segments users and forwards warm leads straight to Telegram.</p>
-              <div class="work-actions">
-                <a class="btn-primary" href="demo_2_chatbot/" target="_blank" data-i18n="open_demo">Open live demo</a>
+              <div class="work-top-meta">
+                <span class="work-cat" data-i18n="c7_cat">Telegram Mini App • E-Commerce</span>
+                <span class="work-time">48–72h build</span>
               </div>
+              <h3 data-i18n="c7_t">Native Telegram Shop + Instant Checkout</h3>
+              <p data-i18n="c7_d">In-app catalog, live cart, promo code validation (WELCOME10), MainButton checkout, and live JSON webhook payload ready for aiogram 3 & CRM sync.</p>
+              <div class="work-tech"><span>Telegram WebApp</span><span>aiogram 3</span><span>Webhook API</span></div>
+              <div class="work-foot"><a class="btn-primary" href="demo_7_miniapp/" target="_blank" data-i18n="open_demo">Open live demo</a></div>
             </div>
           </article>
 
-          <article class="work-card">
+          <!-- 2: AI Support Bot -->
+          <article class="work-card" data-cat="ai">
+            <a class="work-thumb" href="demo_8_ai_agent/" target="_blank">
+              <img src="assets/preview_8_ai_agent.png" alt="AI Support Consultant with Knowledge Base Guardrails" />
+            </a>
+            <div class="work-body">
+              <div class="work-top-meta">
+                <span class="work-cat" data-i18n="c8_cat">AI Consultant • Zero-Hallucination RAG</span>
+                <span class="work-time">48h build</span>
+              </div>
+              <h3 data-i18n="c8_t">Price-Grounded 24/7 AI Sales Assistant</h3>
+              <p data-i18n="c8_d">Answers customer questions strictly from verified company rules, highlights the exact matched source rule, and escalates custom quotes to your Telegram manager chat.</p>
+              <div class="work-tech"><span>LLM Guardrails</span><span>RAG / FAQ</span><span>Telegram Handoff</span></div>
+              <div class="work-foot"><a class="btn-primary" href="demo_8_ai_agent/" target="_blank" data-i18n="open_demo">Open live demo</a></div>
+            </div>
+          </article>
+
+          <!-- 3: Live Scraper & Monitor -->
+          <article class="work-card" data-cat="ai">
+            <a class="work-thumb" href="demo_9_scraper/" target="_blank">
+              <img src="assets/preview_9_scraper.png" alt="Marketplace Listing & Price Monitor Dashboard" />
+            </a>
+            <div class="work-body">
+              <div class="work-top-meta">
+                <span class="work-cat" data-i18n="c9_cat">Python Scraper • Deal Alerts</span>
+                <span class="work-time">24–48h build</span>
+              </div>
+              <h3 data-i18n="c9_t">24/7 Listing & Price-Drop Monitor + CSV</h3>
+              <p data-i18n="c9_d">Tracks classifieds/auto listings or competitor stores, filters duplicates, detects under-market deals, previews Telegram alerts, and downloads real CSV files.</p>
+              <div class="work-tech"><span>Python</span><span>Playwright / API</span><span>CSV / Sheets</span><span>TG Alerts</span></div>
+              <div class="work-foot"><a class="btn-primary" href="demo_9_scraper/" target="_blank" data-i18n="open_demo">Open live demo</a></div>
+            </div>
+          </article>
+
+          <!-- 4: 3-Lesson Telegram Bot Simulator -->
+          <article class="work-card" data-cat="tg">
+            <a class="work-thumb" href="demo_2_chatbot/" target="_blank">
+              <img src="assets/preview_2_chatbot.png" alt="3-Lesson Lead Magnet Chatbot Simulator" />
+            </a>
+            <div class="work-body">
+              <div class="work-top-meta">
+                <span class="work-cat" data-i18n="c2_cat">Telegram Funnel • Interactive Simulator</span>
+                <span class="work-time">24–48h build</span>
+              </div>
+              <h3 data-i18n="c2_t">3-Lesson Lead-Magnet Bot + Flow Map</h3>
+              <p data-i18n="c2_d">Clickable Telegram phone UI synchronized with a 6-screen flow architecture map — backed by ready-to-run Python aiogram 3 code with user segmentation.</p>
+              <div class="work-tech"><span>aiogram 3</span><span>Lead Funnel</span><span>Segmentation</span></div>
+              <div class="work-foot"><a class="btn-primary" href="demo_2_chatbot/" target="_blank" data-i18n="open_demo">Open live demo</a></div>
+            </div>
+          </article>
+
+          <!-- 5: Corporate Accounting Website -->
+          <article class="work-card" data-cat="web">
             <a class="work-thumb" href="demo_1_accounting/" target="_blank">
               <img src="assets/preview_1_accounting.png" alt="Corporate Accounting Firm Website" />
             </a>
             <div class="work-body">
-              <span class="work-meta" data-i18n="w1_meta">B2B Corporate Website + Live Calculator</span>
-              <h3 data-i18n="w1_t">FinBalance — Accounting Firm</h3>
-              <p data-i18n="w1_d">Scandinavian financial layout with entity tariff switcher (Sole Proprietor vs. LLC), real-time monthly cost estimator, and instant lead form.</p>
-              <div class="work-actions">
-                <a class="btn-primary" href="demo_1_accounting/" target="_blank" data-i18n="open_demo">Open live demo</a>
+              <div class="work-top-meta">
+                <span class="work-cat" data-i18n="c1_cat">B2B Website • Interactive Calculator</span>
+                <span class="work-time">48h build</span>
               </div>
+              <h3 data-i18n="c1_t">FinBalance — Accounting Firm & Estimator</h3>
+              <p data-i18n="c1_d">Scandinavian financial layout with entity tariff switcher (Sole Proprietor vs. LLC), live monthly cost sliders, and instant Telegram-ready lead capture form.</p>
+              <div class="work-tech"><span>Responsive UI</span><span>Live Calculator</span><span>$0/mo Hosting</span></div>
+              <div class="work-foot"><a class="btn-primary" href="demo_1_accounting/" target="_blank" data-i18n="open_demo">Open live demo</a></div>
             </div>
           </article>
 
-          <article class="work-card">
+          <!-- 6: Beauty Studio Booking -->
+          <article class="work-card" data-cat="web">
             <a class="work-thumb" href="demo_3_manicure/" target="_blank">
               <img src="assets/preview_3_manicure.png" alt="Boutique Manicure Studio Website" />
             </a>
             <div class="work-body">
-              <span class="work-meta" data-i18n="w3_meta">Local Business Landing + 1-Tap Booking</span>
-              <h3 data-i18n="w3_t">Atelier Nude — Beauty Studio</h3>
-              <p data-i18n="w3_d">Editorial beauty landing page with categorized service menu, curated gallery, and a mobile-first bottom booking drawer for 30-second appointments.</p>
-              <div class="work-actions">
-                <a class="btn-primary" href="demo_3_manicure/" target="_blank" data-i18n="open_demo">Open live demo</a>
+              <div class="work-top-meta">
+                <span class="work-cat" data-i18n="c3_cat">Local Service Landing • 1-Tap Booking</span>
+                <span class="work-time">24–48h build</span>
               </div>
+              <h3 data-i18n="c3_t">Atelier Nude — Beauty Studio & Booking</h3>
+              <p data-i18n="c3_d">Editorial beauty landing page with categorized price menu, curated gallery, and a mobile-first bottom slot-picker drawer for 30-second appointments.</p>
+              <div class="work-tech"><span>Mobile-First</span><span>Booking Drawer</span><span>Zero Builder Fees</span></div>
+              <div class="work-foot"><a class="btn-primary" href="demo_3_manicure/" target="_blank" data-i18n="open_demo">Open live demo</a></div>
             </div>
           </article>
 
-          <article class="work-card">
+          <!-- 7: Investor Pitch Deck -->
+          <article class="work-card" data-cat="web">
             <a class="work-thumb" href="demo_5_pitch/" target="_blank">
-              <img src="assets/preview_5_pitch.png" alt="Investor Pitch Deck" />
+              <img src="assets/preview_5_pitch.png" alt="Executive Partner & Investor Pitch Deck" />
             </a>
             <div class="work-body">
-              <span class="work-meta" data-i18n="w5_meta">Interactive Pitch Deck + PDF Export</span>
-              <h3 data-i18n="w5_t">Executive Partner & Investor Deck</h3>
-              <p data-i18n="w5_d">Six-slide institutional narrative with keyboard navigation, crisp SVG revenue traction chart, and one-click print-to-PDF export for email outreach.</p>
-              <div class="work-actions">
-                <a class="btn-primary" href="demo_5_pitch/" target="_blank" data-i18n="open_demo">Open live demo</a>
+              <div class="work-top-meta">
+                <span class="work-cat" data-i18n="c5_cat">Pitch Deck • 1-Click PDF Export</span>
+                <span class="work-time">24–48h build</span>
               </div>
+              <h3 data-i18n="c5_t">Executive Partner & Investor Deck</h3>
+              <p data-i18n="c5_d">Six-slide institutional narrative with keyboard navigation, crisp SVG quarterly traction chart, and print-ready PDF export for investor outreach.</p>
+              <div class="work-tech"><span>Interactive Deck</span><span>SVG Charts</span><span>PDF Export</span></div>
+              <div class="work-foot"><a class="btn-primary" href="demo_5_pitch/" target="_blank" data-i18n="open_demo">Open live demo</a></div>
             </div>
           </article>
 
-          <article class="work-card">
+          <!-- 8: Gala Digital Invitation -->
+          <article class="work-card" data-cat="web">
             <a class="work-thumb" href="demo_6_invite/" target="_blank">
-              <img src="assets/preview_6_invite.png" alt="Animated Corporate Digital Invitation" />
+              <img src="assets/preview_6_invite.png" alt="Corporate Evening Gala Invitation" />
             </a>
             <div class="work-body">
-              <span class="work-meta" data-i18n="w6_meta">Event Microsite + Digital Guest Pass</span>
-              <h3 data-i18n="w6_t">Corporate Evening Gala Invitation</h3>
-              <p data-i18n="w6_d">Smooth animated dark-champagne invite with live countdown, expandable evening program, interactive dress-code palette, and instant RSVP guest pass.</p>
-              <div class="work-actions">
-                <a class="btn-primary" href="demo_6_invite/" target="_blank" data-i18n="open_demo">Open live demo</a>
+              <div class="work-top-meta">
+                <span class="work-cat" data-i18n="c6_cat">Event Microsite • Digital Guest Pass</span>
+                <span class="work-time">24–48h build</span>
               </div>
+              <h3 data-i18n="c6_t">Corporate Evening Gala Invitation + RSVP</h3>
+              <p data-i18n="c6_d">Refined dark-champagne microsite with live countdown, expandable evening program, interactive dress-code swatches, and instant personalized guest pass.</p>
+              <div class="work-tech"><span>Micro-Animations</span><span>Live RSVP Pass</span><span>Mobile Smooth</span></div>
+              <div class="work-foot"><a class="btn-primary" href="demo_6_invite/" target="_blank" data-i18n="open_demo">Open live demo</a></div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="process">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2 data-i18n="proc_h2">How a 48-hour fixed-price build works</h2>
+            <p data-i18n="proc_sub">Designed to eliminate risk when hiring an independent developer for the first time.</p>
+          </div>
+        </div>
+
+        <div class="sop-grid" style="margin-bottom: 28px;">
+          <div class="sop">
+            <div class="sop-num">1</div>
+            <h3 data-i18n="s1_t">5-minute Telegram brief</h3>
+            <p data-i18n="s1_d">You send 3–4 bullet points or an example of what you need. Within 1 hour I reply with a firm fixed price and exact delivery date.</p>
+          </div>
+          <div class="sop">
+            <div class="sop-num">2</div>
+            <h3 data-i18n="s2_t">Working demo before final payment</h3>
+            <p data-i18n="s2_d">You click through a real live preview (website, bot, or sample scraped CSV) on your phone/PC to verify quality before settling up.</p>
+          </div>
+          <div class="sop">
+            <div class="sop-num">3</div>
+            <h3 data-i18n="s3_t">Full source code & cloud handoff</h3>
+            <p data-i18n="s3_d">You receive 100% ownership of clean source files, live deployment, and 7 days of free bug fixes after launch.</p>
+          </div>
+        </div>
+
+        <div class="compare-wrap">
+          <table class="cmp">
+            <thead>
+              <tr>
+                <th data-i18n="cm_h1">Criteria</th>
+                <th data-i18n="cm_h2">Traditional Agency / Site Builders</th>
+                <th data-i18n="cm_h3">VibeNode Studio (Direct Solo Build)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong data-i18n="cm_r1">Delivery time</strong></td>
+                <td data-i18n="cm_r1b">2–4 weeks of calls & mockups</td>
+                <td class="good" data-i18n="cm_r1g">24–72 hours to live production</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="cm_r2">Ongoing monthly cost</strong></td>
+                <td data-i18n="cm_r2b">$20–$80/mo constructor or retainer fees</td>
+                <td class="good" data-i18n="cm_r2g">$0/mo static hosting • low-cost cloud for bots</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="cm_r3">Upfront risk</strong></td>
+                <td data-i18n="cm_r3b">50–100% paid before seeing working code</td>
+                <td class="good" data-i18n="cm_r3g">Clickable prototype / sample output first</td>
+              </tr>
+              <tr>
+                <td><strong data-i18n="cm_r4">Ownership</strong></td>
+                <td data-i18n="cm_r4b">Locked inside closed SaaS builders</td>
+                <td class="good" data-i18n="cm_r4g">100% yours — clean code handed over</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -476,62 +493,100 @@
       <div class="container">
         <div class="sec-head">
           <div>
-            <h2 data-i18n="pr_h2">Fixed-price one-off builds</h2>
-            <p data-i18n="pr_sub">Clear scope, fast delivery, direct communication. Payment via USDT or card after you review the working demo.</p>
+            <h2 data-i18n="pr_h2">Transparent fixed-price packages</h2>
+            <p data-i18n="pr_sub">One-off turnkey work. Payment via USDT or card. No hidden retainers.</p>
           </div>
         </div>
         <div class="offers">
           <div class="offer">
-            <div class="offer-price">$80 – $180</div>
-            <h3 data-i18n="o1_t">Landing Page or Interactive Pitch Deck</h3>
-            <p data-i18n="o1_d">Bespoke design, responsive mobile UI, calculator or booking drawer, hosted free with instant Telegram lead alerts.</p>
-            <ul>
-              <li data-i18n="o1_l1">Delivered in 24–72 hours</li>
-              <li data-i18n="o1_l2">No monthly site-builder fees</li>
-              <li data-i18n="o1_l3">Clean HTML/CSS/JS source files included</li>
-            </ul>
-            <a href="https://t.me/vlad256bak" target="_blank" class="btn-secondary" style="justify-content:center;" data-i18n="order_btn">Request this build</a>
-          </div>
-
-          <div class="offer">
-            <div class="offer-price">$90 – $250</div>
-            <h3 data-i18n="o2_t">Telegram Bot or Mini App</h3>
-            <p data-i18n="o2_d">Lead-magnet funnels, AI FAQ/price assistants, booking & catalog Mini Apps running 24/7 in the cloud.</p>
-            <ul>
-              <li data-i18n="o2_l1">Python (aiogram 3) + Mini App UI</li>
-              <li data-i18n="o2_l2">Admin notifications & CRM/Sheets sync</li>
-              <li data-i18n="o2_l3">Full cloud deployment & handoff</li>
-            </ul>
-            <a href="https://t.me/vlad256bak" target="_blank" class="btn-primary" style="justify-content:center;" data-i18n="order_btn">Request this build</a>
-          </div>
-
-          <div class="offer">
             <div class="offer-price">$60 – $150</div>
             <h3 data-i18n="o3_t">Python Scraper or Automation Script</h3>
-            <p data-i18n="o3_d">Automated listing/price monitors, data extraction to Excel/Google Sheets, and instant Telegram alert bots.</p>
+            <p data-i18n="o3_d">Listing monitors, price-drop trackers, clean CSV/Google Sheets exports, and instant Telegram alert bots.</p>
             <ul>
-              <li data-i18n="o3_l1">Works on dynamic sites & APIs</li>
-              <li data-i18n="o3_l2">Deduplication & clean structured exports</li>
-              <li data-i18n="o3_l3">Sample output shown before payment</li>
+              <li data-i18n="o3_l1">Dynamic sites, APIs & anti-duplicate filters</li>
+              <li data-i18n="o3_l2">Sample CSV output before final payment</li>
+              <li data-i18n="o3_l3">Ready to run locally or 24/7 in cloud</li>
             </ul>
-            <a href="https://t.me/vlad256bak" target="_blank" class="btn-secondary" style="justify-content:center;" data-i18n="order_btn">Request this build</a>
+            <a href="#brief" onclick="pickBrief('Python Scraper / Automation ($60–$150)')" class="btn-secondary" data-i18n="order_btn">Select package</a>
+          </div>
+
+          <div class="offer anchor">
+            <span class="offer-badge" data-i18n="o2_badge">Most Requested</span>
+            <div class="offer-price">$90 – $250</div>
+            <h3 data-i18n="o2_t">Telegram Bot, Mini App or AI Agent</h3>
+            <p data-i18n="o2_d">E-commerce Mini Apps, 3-lesson lead funnels, or price-grounded 24/7 AI support bots connected to your Telegram.</p>
+            <ul>
+              <li data-i18n="o2_l1">Python (aiogram 3) + interactive Mini App UI</li>
+              <li data-i18n="o2_l2">Zero-hallucination price/FAQ guardrails</li>
+              <li data-i18n="o2_l3">Full 24/7 cloud setup + 7 days free support</li>
+            </ul>
+            <a href="#brief" onclick="pickBrief('Telegram Bot / Mini App / AI Agent ($90–$250)')" class="btn-primary" data-i18n="order_btn">Select package</a>
+          </div>
+
+          <div class="offer">
+            <div class="offer-price">$80 – $180</div>
+            <h3 data-i18n="o1_t">Conversion Website or Pitch Deck</h3>
+            <p data-i18n="o1_d">Editorial landing pages with calculators/booking drawers, event microsites, or PDF-ready investor pitch decks.</p>
+            <ul>
+              <li data-i18n="o1_l1">Delivered in 24–72 hours</li>
+              <li data-i18n="o1_l2">Mobile-first UI + Telegram lead notifications</li>
+              <li data-i18n="o1_l3">$0/mo hosting + full HTML/CSS/JS source</li>
+            </ul>
+            <a href="#brief" onclick="pickBrief('Website / Landing / Pitch Deck ($80–$180)')" class="btn-secondary" data-i18n="order_btn">Select package</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="sec" style="padding-top: 20px; border-top: none;">
-      <div class="container">
-        <div class="cta-box">
-          <div>
-            <h2 data-i18n="cta_h2">Need something shipped this week?</h2>
-            <p data-i18n="cta_p">Send 2–3 sentences describing what you need. I will reply with a clear estimate and can build a quick working preview first.</p>
+    <section class="sec" id="brief">
+      <div class="container bottom-grid">
+        <div>
+          <h2 style="font-family:'Manrope',sans-serif; font-size:28px; font-weight:800; letter-spacing:-0.03em; margin-bottom:18px;" data-i18n="faq_h2">Common questions</h2>
+          <div class="faq-list">
+            <div class="faq-item">
+              <strong data-i18n="q1">How do I know the quality before paying?</strong>
+              <p data-i18n="a1">You can click all 8 live demos above right now, and for your own project I show a working preview (or sample scraped output) before final payment.</p>
+            </div>
+            <div class="faq-item">
+              <strong data-i18n="q2">Do I get full ownership of the code and bot?</strong>
+              <p data-i18n="a2">Yes, 100%. You receive the clean repository/archive and everything runs on your own accounts or server — zero vendor lock-in.</p>
+            </div>
+            <div class="faq-item">
+              <strong data-i18n="q3">What payment methods do you accept?</strong>
+              <p data-i18n="a3">USDT (TRC20/TON/ERC20) or bank card transfer. Fixed price agreed upfront before work starts.</p>
+            </div>
+            <div class="faq-item">
+              <strong data-i18n="q4">What if I need small adjustments after delivery?</strong>
+              <p data-i18n="a4">Every turnkey build includes 7 days of free fixes and minor tweaks so everything runs smoothly in production.</p>
+            </div>
           </div>
-          <div class="cta-links">
-            <a href="https://t.me/vlad256bak" target="_blank" class="btn-primary" data-i18n="cta_dm">DM on Telegram (@vlad256bak)</a>
-            <a href="https://t.me/vibenode_ai" target="_blank" class="btn-secondary">Telegram Channel</a>
-            <a href="https://bsky.app/profile/vlad61758.bsky.social" target="_blank" class="btn-secondary">Bluesky</a>
+        </div>
+
+        <div class="brief-box">
+          <h3 data-i18n="br_h3">Quick 1-click project brief</h3>
+          <p data-i18n="br_p">Pick what you need — it opens a pre-filled Telegram chat with me so we can skip the small talk.</p>
+          <div class="b-field">
+            <label for="bType" data-i18n="br_l1">What do you want built?</label>
+            <select id="bType" onchange="updateTgLink()">
+              <option>Telegram Bot / Mini App / AI Agent ($90–$250)</option>
+              <option>Website / Landing / Pitch Deck ($80–$180)</option>
+              <option>Python Scraper / Automation ($60–$150)</option>
+              <option>Custom fixed-price task</option>
+            </select>
           </div>
+          <div class="b-field">
+            <label for="bTime" data-i18n="br_l2">Target timeline</label>
+            <select id="bTime" onchange="updateTgLink()">
+              <option>ASAP (24–72 hours)</option>
+              <option>Within 1 week</option>
+              <option>Flexible / exploring options</option>
+            </select>
+          </div>
+          <div class="b-field">
+            <label for="bNote" data-i18n="br_l3">Short note (optional)</label>
+            <input id="bNote" type="text" placeholder="e.g. booking bot for studio or AUTO.RIA parser" oninput="updateTgLink()" />
+          </div>
+          <a id="tgBriefBtn" href="https://t.me/vlad256bak" target="_blank" class="btn-primary" style="width:100%; padding:13px;" data-i18n="br_btn">Send brief in Telegram (@vlad256bak)</a>
         </div>
       </div>
     </section>
@@ -539,122 +594,87 @@
 
   <footer>
     <div class="container foot-inner">
-      <span>VibeNode Studio — Fixed-price Web, Telegram Bots & Automation</span>
-      <span><a href="https://t.me/vibenode_ai" target="_blank">@vibenode_ai</a> · <a href="https://dev.to/vlad61758eng" target="_blank">Dev.to</a> · <a href="https://github.com/vlad61758-eng" target="_blank">GitHub</a></span>
+      <span>VibeNode Studio — Independent Turnkey Web, Telegram Bots & Automation</span>
+      <span><a href="https://t.me/vibenode_ai" target="_blank">@vibenode_ai</a> · <a href="https://bsky.app/profile/vlad61758.bsky.social" target="_blank">Bluesky</a> · <a href="https://dev.to/vlad61758eng" target="_blank">Dev.to</a> · <a href="https://github.com/vlad61758-eng" target="_blank">GitHub</a></span>
     </div>
   </footer>
 
   <script>
+    function filterWork(cat, btn) {
+      document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.work-card').forEach(c => {
+        c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
+      });
+    }
+
+    function pickBrief(val) {
+      document.getElementById('bType').value = val;
+      updateTgLink();
+    }
+
+    function updateTgLink() {
+      const t = document.getElementById('bType').value;
+      const dl = document.getElementById('bTime').value;
+      const note = document.getElementById('bNote').value.trim();
+      const msg = `Hi Vlad! Saw your portfolio (vibenode-demos).\nNeed: ${t}\nTimeline: ${dl}${note ? '\nDetails: ' + note : ''}`;
+      document.getElementById('tgBriefBtn').href = `https://t.me/vlad256bak?text=${encodeURIComponent(msg)}`;
+    }
+
     const dict = {
       en: {
-        nav_cta: 'Message on Telegram',
-        avail: 'Available for 2 fixed-price builds this week',
-        hero_h1: 'Live interactive websites, Telegram bots & pitch decks shipped in 48 hours',
-        hero_sub: 'No month-long agencies or static Figma screenshots. I build clean, fast, clickable products — and show you a working prototype before final payment.',
-        hero_btn1: 'Discuss a fixed-price build',
-        hero_btn2: 'Explore 5 live demos',
-        p1_t: 'One-off turnkey delivery',
-        p1_d: 'Fixed scope, fixed price, clean handoff — no retainers or bloated subscriptions.',
-        p2_t: 'Prototype before payment',
-        p2_d: 'You test the real clickable UI on your phone first so there is zero guesswork.',
-        p3_t: 'Zero builder monthly fees',
-        p3_d: 'Lightweight code hosted for $0/mo, faster and cleaner than template builders.',
-        p4_t: 'Telegram & AI native',
-        p4_d: 'Leads go straight to your Telegram, bots run 24/7, scrapers feed live tables.',
-        work_h2: '5 live interactive demos you can click right now',
-        work_sub: 'Every project below is live in production — test calculators, booking drawers, bot buttons, and slide decks directly in your browser.',
-        w2_meta: 'Telegram Bot + Interactive Web Simulator',
-        w2_t: '3-Lesson Lead-Magnet Chatbot Funnel',
-        w2_d: 'A synchronized phone simulator paired with a 6-screen flow architecture map — plus ready-to-deploy Python (aiogram 3) bot code that segments users and forwards warm leads straight to Telegram.',
-        w1_meta: 'B2B Corporate Website + Live Calculator',
-        w1_t: 'FinBalance — Accounting Firm',
-        w1_d: 'Scandinavian financial layout with entity tariff switcher (Sole Proprietor vs. LLC), real-time monthly cost estimator, and instant lead form.',
-        w3_meta: 'Local Business Landing + 1-Tap Booking',
-        w3_t: 'Atelier Nude — Beauty Studio',
-        w3_d: 'Editorial beauty landing page with categorized service menu, curated gallery, and a mobile-first bottom booking drawer for 30-second appointments.',
-        w5_meta: 'Interactive Pitch Deck + PDF Export',
-        w5_t: 'Executive Partner & Investor Deck',
-        w5_d: 'Six-slide institutional narrative with keyboard navigation, crisp SVG revenue traction chart, and one-click print-to-PDF export for email outreach.',
-        w6_meta: 'Event Microsite + Digital Guest Pass',
-        w6_t: 'Corporate Evening Gala Invitation',
-        w6_d: 'Smooth animated dark-champagne invite with live countdown, expandable evening program, interactive dress-code palette, and instant RSVP guest pass.',
-        open_demo: 'Open live demo',
-        pr_h2: 'Fixed-price one-off builds',
-        pr_sub: 'Clear scope, fast delivery, direct communication. Payment via USDT or card after you review the working demo.',
-        o1_t: 'Landing Page or Interactive Pitch Deck',
-        o1_d: 'Bespoke design, responsive mobile UI, calculator or booking drawer, hosted free with instant Telegram lead alerts.',
-        o1_l1: 'Delivered in 24–72 hours',
-        o1_l2: 'No monthly site-builder fees',
-        o1_l3: 'Clean HTML/CSS/JS source files included',
-        o2_t: 'Telegram Bot or Mini App',
-        o2_d: 'Lead-magnet funnels, AI FAQ/price assistants, booking & catalog Mini Apps running 24/7 in the cloud.',
-        o2_l1: 'Python (aiogram 3) + Mini App UI',
-        o2_l2: 'Admin notifications & CRM/Sheets sync',
-        o2_l3: 'Full cloud deployment & handoff',
-        o3_t: 'Python Scraper or Automation Script',
-        o3_d: 'Automated listing/price monitors, data extraction to Excel/Google Sheets, and instant Telegram alert bots.',
-        o3_l1: 'Works on dynamic sites & APIs',
-        o3_l2: 'Deduplication & clean structured exports',
-        o3_l3: 'Sample output shown before payment',
-        order_btn: 'Request this build',
-        cta_h2: 'Need something shipped this week?',
-        cta_p: 'Send 2–3 sentences describing what you need. I will reply with a clear estimate and can build a quick working preview first.',
-        cta_dm: 'DM on Telegram (@vlad256bak)'
+        n_work: '8 Live Demos', n_proc: 'How It Works', n_price: 'Fixed Pricing', n_start: 'Start a Build', nav_cta: 'Telegram DM',
+        avail: '2 fixed-price slots open this week • Turnaround 24–72h',
+        hero_h1: 'Production-ready Telegram bots, Mini Apps, websites & scrapers — fixed price, zero bloat',
+        hero_sub: 'Independent solo studio operating direct-to-founder. No slow agencies, no hourly billing surprises, and no blind trust — you test a working clickable preview before final payment.',
+        hero_btn1: 'Test 8 live interactive demos', hero_btn2: 'Get a fixed quote in 10 min', stack_lbl: 'Core stack:',
+        fit_h2: 'Built for founders & small businesses who need results this week',
+        f1_t: 'Losing leads after working hours', f1_d: 'Need a Telegram bot, Mini App, or AI consultant that answers from your real price list 24/7 and pings your phone the moment a buyer is ready.',
+        f2_t: 'Tired of paying monthly site-builder fees', f2_d: 'Want a clean, fast mobile landing page, interactive calculator, or investor pitch deck you own 100% with $0/mo static hosting.',
+        f3_t: 'Wasting hours copying listings or prices manually', f3_d: 'Need an automated Python monitor that scrapes new listings or competitor prices 24/7, removes duplicates, and sends instant Telegram deal alerts.',
+        work_h2: '8 live interactive case studies (click & test)',
+        work_sub: "Don't judge by screenshots. Every card below opens a live interactive build — test the cart, bot buttons, RAG rules, CSV export, and calculators yourself.",
+        flt_all: 'All (8)', flt_tg: 'Telegram & Mini Apps', flt_web: 'Websites & Pitch', flt_ai: 'AI & Scrapers', open_demo: 'Open live demo',
+        proc_h2: 'How a 48-hour fixed-price build works', proc_sub: 'Designed to eliminate risk when hiring an independent developer for the first time.',
+        s1_t: '5-minute Telegram brief', s1_d: 'You send 3–4 bullet points or an example of what you need. Within 1 hour I reply with a firm fixed price and exact delivery date.',
+        s2_t: 'Working demo before final payment', s2_d: 'You click through a real live preview (website, bot, or sample scraped CSV) on your phone/PC to verify quality before settling up.',
+        s3_t: 'Full source code & cloud handoff', s3_d: 'You receive 100% ownership of clean source files, live deployment, and 7 days of free bug fixes after launch.',
+        cm_h1: 'Criteria', cm_h2: 'Traditional Agency / Site Builders', cm_h3: 'VibeNode Studio (Direct Solo Build)',
+        cm_r1: 'Delivery time', cm_r1b: '2–4 weeks of calls & mockups', cm_r1g: '24–72 hours to live production',
+        cm_r2: 'Ongoing monthly cost', cm_r2b: '$20–$80/mo constructor or retainer fees', cm_r2g: '$0/mo static hosting • low-cost cloud for bots',
+        cm_r3: 'Upfront risk', cm_r3b: '50–100% paid before seeing working code', cm_r3g: 'Clickable prototype / sample output first',
+        cm_r4: 'Ownership', cm_r4b: 'Locked inside closed SaaS builders', cm_r4g: '100% yours — clean code handed over',
+        pr_h2: 'Transparent fixed-price packages', pr_sub: 'One-off turnkey work. Payment via USDT or card. No hidden retainers.',
+        o2_badge: 'Most Requested', order_btn: 'Select package', faq_h2: 'Common questions',
+        br_h3: 'Quick 1-click project brief', br_p: 'Pick what you need — it opens a pre-filled Telegram chat with me so we can skip the small talk.',
+        br_l1: 'What do you want built?', br_l2: 'Target timeline', br_l3: 'Short note (optional)', br_btn: 'Send brief in Telegram (@vlad256bak)'
       },
       ua: {
-        nav_cta: 'Написати в Telegram',
-        avail: 'Вільно 2 слоти під разові проєкти цього тижня',
-        hero_h1: 'Сайти під ключ, Telegram-боти та інтерактивні презентації за 48 годин',
-        hero_sub: 'Без місячних агентств і статичних картинок. Збираю швидкі клікабельні продукти під ключ — спочатку тестуєте живий прототип із телефону, потім фінальна оплата.',
-        hero_btn1: 'Обговорити задачу в Telegram',
-        hero_btn2: 'Дивитись 5 живих демо',
-        p1_t: 'Разова робота під ключ',
-        p1_d: 'Фіксована ціна, чіткий строк, здав готовий проєкт без нав’язаної підтримки.',
-        p2_t: 'Живе демо до оплати',
-        p2_d: 'Перевіряєте дизайн, кнопки і форми прямо на своєму телефоні ще до старту.',
-        p3_t: 'Без абонплати конструкторів',
-        p3_d: 'Чистий швидкий код із безкоштовним хостингом — без щомісячних платежів Tilda.',
-        p4_t: 'Інтеграція з Telegram та ШІ',
-        p4_d: 'Заявки летять одразу в Telegram, боти працюють 24/7, парсери оновлюють таблиці.',
-        work_h2: '5 живих інтерактивних робіт, які можна поклацати зараз',
-        work_sub: 'Кожен прототип нижче працює онлайн — протестуйте калькулятор тарифів, онлайн-запис, симулятор чат-бота та презентацію.',
-        w2_meta: 'Telegram-бот + Інтерактивний симулятор',
-        w2_t: 'Чат-бот із лід-магнітом на 3 уроки',
-        w2_d: 'Клікабельний симулятор Telegram-чату із синхронізованою картою 6 екранів + готовий Python-бот (aiogram 3) із сегментацією і передачею заявок.',
-        w1_meta: 'Корпоративний сайт + Калькулятор',
-        w1_t: 'ФинБаланс — Бухгалтерська компанія',
-        w1_d: 'Стриманий діловий стиль, перемикач тарифів ІП / ТОВ, інтерактивний калькулятор вартості та форма заявки.',
-        w3_meta: 'Одностраничник + Мобільний запис',
-        w3_t: 'Atelier Nude — Студія манікюру',
-        w3_d: 'Журнальна beauty-естетика, прайс по категоріях, галерея та швидка кнопка онлайн-запису з телефону в 1 клік.',
-        w5_meta: 'Інтерактивна презентація + PDF',
-        w5_t: 'Презентація-візитка для інвесторів',
-        w5_d: '6 слайдів із діловою структурою, SVG-графікою динаміки виручки та експортом у готовий PDF для розсилки.',
-        w6_meta: 'Анімований лендінг-запрошення + RSVP',
-        w6_t: 'Цифрове запрошення на корпоратив',
-        w6_d: 'Вечірнє оформлення, живий таймер, розкладна програма, інтерактивна палітра дресс-коду та іменний цифровий пропуск.',
-        open_demo: 'Відкрити живе демо',
-        pr_h2: 'Разові формати під ключ',
-        pr_sub: 'Чіткий обсяг, швидкий запуск, пряма комунікація. Оплата в USDT або на картку після перевірки демо.',
-        o1_t: 'Сайт-одностраничник або Пітч-дек',
-        o1_d: 'Індивідуальний стиль, адаптив під телефон, калькулятор або онлайн-запис, заявки прямо в Telegram.',
-        o1_l1: 'Готовність за 24–72 години',
-        o1_l2: 'Без щомісячної оплати за конструктор',
-        o1_l3: 'Передаю чисті вихідні файли',
-        o2_t: 'Telegram-бот або Mini App',
-        o2_d: 'Воронки з лід-магнітом, ШІ-консультанти по прайсу бізнесу, каталоги й запис прямо всередині Telegram.',
-        o2_l1: 'Python (aiogram 3) + Mini App інтерфейс',
-        o2_l2: 'Миттєві заявки в адмінку або таблицю',
-        o2_l3: 'Повний запуск у хмарі 24/7',
-        o3_t: 'Python-парсер або Автоматизація',
-        o3_d: 'Моніторинг оголошень і цін конкурентів, вигрузка в Excel / Google Sheets та алерти в Telegram.',
-        o3_l1: 'Працює з динамічними сайтами й API',
-        o3_l2: 'Очистка дублікатів і зручний формат',
-        o3_l3: 'Тестова вигрузка даних до оплати',
-        order_btn: 'Замовити під ключ',
-        cta_h2: 'Потрібно швидко запустити проєкт?',
-        cta_p: 'Напишіть у 2–3 реченнях, що саме потрібно — відповім із чіткою оцінкою і зможу спочатку показати робоче демо.',
-        cta_dm: 'Написати в Telegram (@vlad256bak)'
+        n_work: '8 живих демо', n_proc: 'Як працюю', n_price: 'Фіксовані ціни', n_start: 'Замовити', nav_cta: 'Написати в TG',
+        avail: 'Вільно 2 слоти цього тижня • Запуск за 24–72 год',
+        hero_h1: 'Telegram-боти, Mini Apps, сайти та парсери під ключ — фіксована ціна без води',
+        hero_sub: 'Пряма робота без посередників і місячних агентств. Жодного ризику наосліп — спочатку тестуєте живий клікабельний прототип на своєму телефоні, потім фінальна оплата.',
+        hero_btn1: 'Протестувати 8 живих демо', hero_btn2: 'Отримати точну оцінку за 10 хв', stack_lbl: 'Основний стек:',
+        fit_h2: 'Для бізнесу й підприємців, яким результат потрібен вже цього тижня',
+        f1_t: 'Втрачаєте заявки ввечері та у вихідні', f1_d: 'Потрібен Telegram-бот, Mini App або ШІ-консультант, який відповідає строго по вашому прайсу 24/7 і миттєво передає клієнта вам.',
+        f2_t: 'Набридло щомісяця платити за конструктори', f2_d: 'Потрібен швидкий адаптивний сайт, калькулятор послуг або презентація для інвесторів із безкоштовним хостингом і повним правом власності.',
+        f3_t: 'Витрачаєте години на ручний моніторинг цін/оголошень', f3_d: 'Потрібен Python-парсер 24/7, який відсіює дублі, вивантажує чистий CSV/Google Sheets і шле миттєві алерти в Telegram.',
+        work_h2: '8 живих інтерактивних кейсів (натискайте й тестуйте)',
+        work_sub: 'Не вірте скріншотам — кожна картка відкриває робочий інтерактивний продукт: кошик, кнопки бота, базу знань ШІ, CSV-експорт і калькулятори.',
+        flt_all: 'Усі (8)', flt_tg: 'Telegram і Mini Apps', flt_web: 'Сайти й презентації', flt_ai: 'ШІ та парсери', open_demo: 'Відкрити живе демо',
+        proc_h2: 'Як проходить робота під ключ за 48 годин', proc_sub: 'Прозора схема, яка знімає ризики при першому замовленні.',
+        s1_t: 'Короткий бриф у Telegram (5 хв)', s1_d: 'Пишете 3–4 пункти або приклад того, що потрібно. За годину даю фіксовану ціну і точну дату здачі.',
+        s2_t: 'Живе демо до фінальної оплати', s2_d: 'Клацаєте реальний прототип (сайт, бота або тестову вигрузку CSV) прямо з телефону, щоб перевірити якість.',
+        s3_t: 'Передача коду та запуск у хмарі', s3_d: 'Отримуєте 100% чистих вихідних файлів, працюючий деплой і 7 днів безкоштовних правок після запуску.',
+        cm_h1: 'Критерій', cm_h2: 'Звичайні агентства / Конструктори', cm_h3: 'VibeNode Studio (пряма розробка)',
+        cm_r1: 'Строки запуску', cm_r1b: '2–4 тижні дзвінків і макетів', cm_r1g: '24–72 години до готового продукту',
+        cm_r2: 'Щомісячні витрати', cm_r2b: '$20–$80/міс абонплата конструкторів', cm_r2g: '$0/міс хостинг сайтів • мінімум за хмару бота',
+        cm_r3: 'Ризик на старті', cm_r3b: '50–100% передоплата до результату', cm_r3g: 'Спочатку живий прототип / тестові дані',
+        cm_r4: 'Право власності', cm_r4b: 'Прив’язка до чужого конструктора', cm_r4g: '100% ваш код без прив’язки',
+        pr_h2: 'Прозорі фіксовані пакети', pr_sub: 'Разова робота «зробив — здав під ключ». Оплата USDT або карткою.',
+        o2_badge: 'Найпопулярніше', order_btn: 'Обрати пакет', faq_h2: 'Часті питання',
+        br_h3: 'Швидкий бриф в 1 клік', br_p: 'Оберіть задачу — одразу відкриється чат зі мною в Telegram із готовим повідомленням.',
+        br_l1: 'Що потрібно створити?', br_l2: 'Бажані строки', br_l3: 'Коротко про задачу (необов’язково)', br_btn: 'Надіслати бриф у Telegram (@vlad256bak)'
       }
     };
 
@@ -663,10 +683,12 @@
       document.getElementById('btn-en').classList.toggle('active', lang === 'en');
       document.getElementById('btn-ua').classList.toggle('active', lang === 'ua');
       document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[lang][key]) el.textContent = dict[lang][key];
+        const k = el.getAttribute('data-i18n');
+        if (dict[lang] && dict[lang][k]) el.textContent = dict[lang][k];
       });
     }
+
+    updateTgLink();
   </script>
 </body>
 </html>
