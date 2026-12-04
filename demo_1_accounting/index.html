@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ФинБаланс — Бухгалтерское сопровождение для ИП и ООО</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F7F8FA;
+      --white: #FFFFFF;
+      --navy: #0F223D;
+      --slate: #506077;
+      --border: #DCE2EC;
+      --pine: #14533C;
+      --pine-hover: #0E3E2C;
+      --pine-soft: #E9F3EE;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--navy);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 248, 250, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--pine);
+      display: grid;
+      place-items: center;
+    }
+    .logo-mark svg { width: 15px; height: 15px; stroke: #fff; fill: none; stroke-width: 2.2; }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--slate);
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-cta {
+      background: var(--navy);
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 9px;
+      transition: background 0.15s;
+    }
+    .nav-cta:hover { background: #1B355B; }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 64px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(32px, 4.1vw, 48px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      margin-bottom: 20px;
+      max-width: 17ch;
+    }
+    .hero-lead {
+      font-size: 17px;
+      color: var(--slate);
+      max-width: 48ch;
+      margin-bottom: 30px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .btn-primary {
+      background: var(--pine);
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 13px 24px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--pine-hover); }
+    .btn-secondary {
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 13px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn-secondary:hover { border-color: #B4C0D3; background: #FAFBFD; }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .fact strong {
+      display: block;
+      font-family: 'Manrope', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .fact span {
+      font-size: 13px;
+      color: var(--slate);
+    }
+
+    .hero-photo {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #E7ECF3;
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 11;
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-caption {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 14px 18px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(15, 34, 61, 0.08);
+    }
+    .hero-caption strong {
+      font-size: 13.5px;
+      display: block;
+    }
+    .hero-caption span {
+      font-size: 12.5px;
+      color: var(--slate);
+    }
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--pine);
+      background: var(--pine-soft);
+      padding: 5px 11px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    /* Services Split: ИП vs ООО */
+    section.block {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .section-head p {
+      font-size: 15.5px;
+      color: var(--slate);
+      max-width: 46ch;
+    }
+
+    .entity-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .entity-panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px 32px;
+    }
+    .entity-panel h3 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .entity-panel > p {
+      font-size: 14.5px;
+      color: var(--slate);
+      margin-bottom: 22px;
+    }
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .check-list li {
+      font-size: 14.5px;
+      padding-left: 24px;
+      position: relative;
+      color: var(--navy);
+    }
+    .check-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 10px;
+      height: 6px;
+      border-left: 2px solid var(--pine);
+      border-bottom: 2px solid var(--pine);
+      transform: rotate(-45deg);
+    }
+
+    /* Interactive Tariff Table + Calculator */
+    .segment-bar {
+      display: inline-flex;
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 11px;
+      gap: 4px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .seg-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .table-wrap {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+      margin-bottom: 28px;
+    }
+    table.tariffs {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 680px;
+    }
+    table.tariffs th, table.tariffs td {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    table.tariffs tr:last-child td { border-bottom: none; }
+    table.tariffs thead th {
+      background: #F2F5F9;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+    table.tariffs tbody tr {
+      transition: background 0.15s;
+    }
+    table.tariffs tbody tr:hover { background: #FAFBFD; }
+    .tariff-name {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      display: block;
+    }
+    .tariff-note {
+      font-size: 13px;
+      color: var(--slate);
+    }
+    .price-cell {
+      font-family: 'Manrope', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .price-cell small {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--slate);
+    }
+    .table-pick {
+      border: 1px solid var(--pine);
+      background: transparent;
+      color: var(--pine);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .table-pick:hover { background: var(--pine); color: #fff; }
+
+    /* Interactive Cost Estimator */
+    .calc-panel {
+      background: var(--navy);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 32px 36px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .calc-panel h3 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .calc-panel > div > p {
+      font-size: 14px;
+      color: #B4C3D9;
+      margin-bottom: 22px;
+    }
+    .calc-row {
+      margin-bottom: 18px;
+    }
+    .calc-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #E2E9F4;
+    }
+    .calc-label strong { font-variant-numeric: tabular-nums; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #46B88D;
+      cursor: pointer;
+    }
+    .calc-result {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .calc-result-label {
+      font-size: 13px;
+      color: #B4C3D9;
+      margin-bottom: 4px;
+    }
+    .calc-result-sum {
+      font-family: 'Manrope', sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .calc-result-note {
+      font-size: 13px;
+      color: #CBD6E7;
+      margin-bottom: 18px;
+    }
+    .calc-result .btn-primary {
+      width: 100%;
+      background: #228B65;
+    }
+    .calc-result .btn-primary:hover { background: #1B7253; }
+
+    /* Contact Form */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .contact-info h2 {
+      font-family: 'Manrope', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    .contact-info p {
+      font-size: 15px;
+      color: var(--slate);
+      margin-bottom: 24px;
+      max-width: 42ch;
+    }
+    .contact-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 14.5px;
+    }
+    .contact-meta div strong { display: block; font-size: 13px; color: var(--slate); font-weight: 500; }
+
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px 32px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .form-grid .field { margin-bottom: 0; }
+    .field label {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--navy);
+    }
+    .field input, .field select, .field textarea {
+      font-family: inherit;
+      font-size: 14.5px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #FCFDFE;
+      color: var(--navy);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--pine);
+      background: #fff;
+    }
+    .form-status {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: var(--pine-soft);
+      color: var(--pine);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .form-status.show { display: block; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      font-size: 13.5px;
+      color: var(--slate);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .entity-grid, .calc-panel, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+      .hero-facts { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24"><path d="M4 18V6h16M8 14l4-4 3 3 5-5"/></svg>
+        </span>
+        ФинБаланс
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Для ИП и ООО</a></li>
+        <li><a href="#tariffs">Тарифы</a></li>
+        <li><a href="#calculator">Калькулятор</a></li>
+        <li><a href="#contact">Связаться</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Получить расчёт</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Бухгалтерия для ИП и ООО без штрафов и суеты</h1>
+          <p class="hero-lead">Берём на себя налоговый учёт, зарплату, отчётность и ответы на требования ФНС. Вы видите понятные цифры по налогам заранее, а не за день до срока оплаты.</p>
+          <div class="hero-actions">
+            <a href="#tariffs" class="btn-primary">Посмотреть тарифы</a>
+            <a href="#contact" class="btn-secondary">Бесплатный экспресс-аудит</a>
+          </div>
+          <div class="hero-facts">
+            <div class="fact">
+              <strong>100%</strong>
+              <span>материальная ответственность по договору</span>
+            </div>
+            <div class="fact">
+              <strong>15 мин</strong>
+              <span>среднее время ответа бухгалтера в чате</span>
+            </div>
+            <div class="fact">
+              <strong>УСН / ОСНО</strong>
+              <span>полное ведение ИП, ООО и ВЭД</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-photo">
+          <img src="../assets/accounting_hero.jpg" alt="Современный офис бухгалтерской компании" />
+          <div class="hero-caption">
+            <div>
+              <strong>Закреплённый главный бухгалтер</strong>
+              <span>Ежемесячный отчёт по налогам и рискам</span>
+            </div>
+            <span class="status-dot">Сдаём отчёты в срок</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Чёткое разделение услуг для ИП и ООО</h2>
+          <p>Не навязываем лишние опции — собираем обслуживание строго под вашу форму бизнеса и систему налогообложения.</p>
+        </div>
+
+        <div class="entity-grid">
+          <div class="entity-panel">
+            <h3>Сопровождение ИП</h3>
+            <p>Для предпринимателей на УСН 6%, УСН 15%, патенте и совмещении режимов. Минимум рутины для собственника.</p>
+            <ul class="check-list">
+              <li>Расчёт налогов, страховых взносов и уведомлений ЕНС заранее</li>
+              <li>Подготовка и сдача деклараций в ФНС без вашего участия</li>
+              <li>Учёт сотрудников, кадровые документы и расчёт зарплаты</li>
+              <li>Проверка контрагентов, помощь с банковским комплаенсом (115-ФЗ)</li>
+              <li>Консультации по снижению налоговой нагрузки законными способами</li>
+            </ul>
+          </div>
+
+          <div class="entity-panel">
+            <h3>Сопровождение ООО</h3>
+            <p>Для компаний с НДС (ОСНО) и без НДС (УСН), штатом сотрудников, маркетплейсами и импортом/экспортом.</p>
+            <ul class="check-list">
+              <li>Полный бухгалтерский и налоговый учёт в 1С с доступом 24/7</li>
+              <li>Подготовка и сдача всей квартальной и годовой отчётности (ФНС, СФР, Росстат)</li>
+              <li>Ответы на требования налоговой и сопровождение камеральных проверок</li>
+              <li>Учёт первичных документов, акты сверок, ЭДО и банк-клиент</li>
+              <li>Восстановление учёта прошлых периодов перед закрытием года</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tariffs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Прозрачная таблица тарифов</h2>
+            <p>Фиксированная цена в договоре без скрытых доплат за «лишний вопрос» бухгалтеру.</p>
+          </div>
+          <div class="segment-bar" role="tablist" aria-label="Выбор формы бизнеса">
+            <button class="seg-btn active" data-entity="ip" onclick="switchEntity('ip')">Для ИП</button>
+            <button class="seg-btn" data-entity="ooo" onclick="switchEntity('ooo')">Для ООО</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="tariffs">
+            <thead>
+              <tr>
+                <th>Тариф и режим</th>
+                <th>Объём операций</th>
+                <th>Что входит</th>
+                <th>Стоимость</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tariffBody"></tbody>
+          </table>
+        </div>
+
+        <div class="calc-panel" id="calculator">
+          <div>
+            <h3>Быстрый расчёт под ваш бизнес</h3>
+            <p>Подвиньте ползунки — увидите ориентировочную стоимость сопровождения в месяц.</p>
+
+            <div class="calc-row">
+              <div class="calc-label">
+                <span>Количество операций / документов в месяц</span>
+                <strong id="opsVal">40 операций</strong>
+              </div>
+              <input type="range" id="opsRange" min="10" max="250" step="10" value="40" oninput="recalc()" />
+            </div>
+
+            <div class="calc-row">
+              <div class="calc-label">
+                <span>Сотрудников в штате</span>
+                <strong id="empVal">2 сотрудника</strong>
+              </div>
+              <input type="range" id="empRange" min="0" max="30" step="1" value="2" oninput="recalc()" />
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div class="calc-result-label">Ориентировочная стоимость (<span id="calcEntityLabel">ИП</span>)</div>
+            <div class="calc-result-sum" id="calcPrice">12 500 ₽ / мес</div>
+            <div class="calc-result-note">Точную цену закрепим после 10-минутного разбора вашей базы 1С.</div>
+            <button class="btn-primary" onclick="selectCalcPlan()">Закрепить расчёт и получить КП</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h2>Обсудить задачи и получить точный расчёт</h2>
+          <p>Оставьте контакты — главный бухгалтер свяжется в течение рабочего дня, проверит текущую систему налогообложения и пришлёт понятное предложение.</p>
+          <div class="contact-meta">
+            <div>
+              <strong>Время работы</strong>
+              Пн–Пт с 9:00 до 19:00, оперативный чат с клиентами
+            </div>
+            <div>
+              <strong>Удобный канал связи</strong>
+              Telegram, WhatsApp, телефон или электронная почта
+            </div>
+            <div>
+              <strong>Запуск после Нового года</strong>
+              Можем принять дела мягко и без остановки работы уже с января
+            </div>
+          </div>
+        </div>
+
+        <form class="form-card" id="leadForm" onsubmit="submitLead(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label for="fname">Ваше имя</label>
+              <input id="fname" type="text" placeholder="Например, Наталья" required />
+            </div>
+            <div class="field">
+              <label for="fcontact">Телефон или Telegram</label>
+              <input id="fcontact" type="text" placeholder="+7 / @username" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fentity">Форма бизнеса и режим</label>
+            <select id="fentity">
+              <option value="ИП на УСН / Патенте">ИП на УСН / Патенте</option>
+              <option value="ООО на УСН">ООО на УСН</option>
+              <option value="ООО на ОСНО (с НДС)">ООО на ОСНО (с НДС)</option>
+              <option value="Нужно восстановление учёта / аудит">Нужно восстановление учёта / аудит</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fmsg">Коротко о задаче (необязательно)</label>
+            <textarea id="fmsg" rows="3" placeholder="Сколько сотрудников, какая система налогообложения или с чего начать"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%;">Отправить заявку на расчёт</button>
+          <div class="form-status" id="formStatus">Заявка принята! В рабочей версии сайта данные мгновенно приходят вам в Telegram и на почту.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>ФинБаланс — демонстрационный прототип корпоративного сайта бухгалтерской компании</span>
+      <span>Адаптивная вёрстка • Быстрая загрузка • Готово к интеграции с Telegram и CRM</span>
+    </div>
+  </footer>
+
+  <script>
+    const tariffData = {
+      ip: [
+        { name: 'ИП Старт', note: 'УСН 6% или Патент без сотрудников', ops: 'До 20 операций / мес', inc: 'Расчёт налогов и взносов, книга учёта, сдача годовой декларации, чат с бухгалтером', price: '7 900 ₽' },
+        { name: 'ИП Бизнес', note: 'УСН 6% / 15% + до 5 сотрудников', ops: 'До 60 операций / мес', inc: 'Полный учёт первички, зарплата и кадры, уведомления ЕНС, ответы на требования ФНС', price: '14 900 ₽' },
+        { name: 'ИП Максимум', note: 'Маркетплейсы, совмещение режимов, НДС', ops: 'До 150 операций / мес', inc: 'Учёт комиссий площадок, кадровый учёт, оптимизация налогов, персональный главбух', price: '24 500 ₽' },
+      ],
+      ooo: [
+        { name: 'ООО Нулевая / Старт', note: 'УСН без штата или 1 директор', ops: 'До 25 операций / мес', inc: 'Ведение 1С, сдача всех отчётов (ФНС, СФР, Росстат), расчёт зарплаты директора', price: '13 900 ₽' },
+        { name: 'ООО Стандарт', note: 'УСН 6% / 15% с командой до 10 чел.', ops: 'До 80 операций / мес', inc: 'Первичные документы, ЭДО, кадры и зарплата, акты сверок, сопровождение проверок', price: '25 900 ₽' },
+        { name: 'ООО с НДС (ОСНО)', note: 'Полный учёт с НДС и ВЭД', ops: 'До 150 операций / мес', inc: 'Книги покупок и продаж, контроль вычетов НДС, камеральные проверки, финконтроль', price: '38 000 ₽' },
+      ]
+    };
+
+    let currentEntity = 'ip';
+
+    function switchEntity(entity) {
+      currentEntity = entity;
+      document.querySelectorAll('.seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.entity === entity);
+      });
+      const tbody = document.getElementById('tariffBody');
+      tbody.innerHTML = tariffData[entity].map(row => `
+        <tr>
+          <td><span class="tariff-name">${row.name}</span><span class="tariff-note">${row.note}</span></td>
+          <td>${row.ops}</td>
+          <td style="max-width: 340px; color: var(--slate); font-size: 13.5px;">${row.inc}</td>
+          <td class="price-cell">${row.price} <small>/ мес</small></td>
+          <td><button class="table-pick" onclick="pickTariff('${row.name}')">Выбрать</button></td>
+        </tr>
+      `).join('');
+      document.getElementById('calcEntityLabel').textContent = entity === 'ip' ? 'ИП' : 'ООО';
+      recalc();
+    }
+
+    function recalc() {
+      const ops = Number(document.getElementById('opsRange').value);
+      const emp = Number(document.getElementById('empRange').value);
+      document.getElementById('opsVal').textContent = `${ops} операций`;
+      document.getElementById('empVal').textContent = emp === 0 ? 'Без сотрудников' : `${emp} сотр.`;
+      const base = currentEntity === 'ip' ? 6900 : 12900;
+      const total = base + Math.round((ops - 10) * (currentEntity === 'ip' ? 95 : 135)) + emp * 1200;
+      const rounded = Math.round(total / 500) * 500;
+      document.getElementById('calcPrice').textContent = rounded.toLocaleString('ru-RU') + ' ₽ / мес';
+    }
+
+    function pickTariff(name) {
+      document.getElementById('fmsg').value = `Интересует тариф «${name}». Подскажите детали перехода.`;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('fname').focus();
+    }
+
+    function selectCalcPlan() {
+      const price = document.getElementById('calcPrice').textContent;
+      const ops = document.getElementById('opsVal').textContent;
+      const emp = document.getElementById('empVal').textContent;
+      const ent = currentEntity === 'ip' ? 'ИП' : 'ООО';
+      document.getElementById('fmsg').value = `Расчёт по калькулятору: ${ent}, ${ops}, ${emp} (${price}).`;
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('fname').focus();
+    }
+
+    function submitLead(e) {
+      e.preventDefault();
+      document.getElementById('formStatus').classList.add('show');
+    }
+
+    switchEntity('ip');
+  </script>
+</body>
+</html>
