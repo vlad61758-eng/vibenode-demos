@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>ORBIT RUSH — Telegram Serverless Arcade</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #06070d;
+    --panel: rgba(16, 19, 32, 0.88);
+    --panel-solid: #101320;
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #f3f6ff;
+    --muted: #8b95b3;
+    --cyan: #22e6ff;
+    --gold: #ffca4b;
+    --crimson: #ff3b6b;
+    --violet: #a855f7;
+    --emerald: #10f5a0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+  .app {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle at 50% 42%, rgba(34, 230, 255, 0.08), transparent 62%), var(--bg);
+  }
+  /* Top HUD */
+  .topbar {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px 8px;
+    gap: 8px;
+  }
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 700;
+    backdrop-filter: blur(12px);
+  }
+  .stat-pill .num { font-family: 'Orbitron', monospace; font-size: 13px; }
+  .pill-shield { color: var(--cyan); border-color: rgba(34, 230, 255, 0.28); }
+  .pill-shard { color: var(--gold); border-color: rgba(255, 202, 75, 0.28); }
+  .pill-boost { color: var(--emerald); border-color: rgba(16, 245, 160, 0.4); display: none; }
+  .icon-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--panel); border: 1px solid var(--border);
+    color: var(--text); font-size: 15px; cursor: pointer;
+    display: grid; place-items: center;
+  }
+
+  /* Main viewport */
+  .stage {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+  }
+  canvas#game {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+  .score-hud {
+    position: absolute;
+    top: 10px;
+    left: 0; right: 0;
+    text-align: center;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .duel-banner {
+    display: none;
+    margin: 0 auto 6px;
+    width: fit-content;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 59, 107, 0.18);
+    border: 1px solid rgba(255, 59, 107, 0.45);
+    color: #ff9bb3;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .score-main {
+    font-family: 'Orbitron', monospace;
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    text-shadow: 0 0 24px rgba(34, 230, 255, 0.45);
+    line-height: 1;
+  }
+  .score-sub {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .combo-chip {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 202, 75, 0.18);
+    border: 1px solid rgba(255, 202, 75, 0.5);
+    color: var(--gold);
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    font-weight: 800;
+    opacity: 0;
+    transform: scale(0.85);
+    transition: all 0.15s ease;
+  }
+  .combo-chip.show { opacity: 1; transform: scale(1); }
+
+  /* Start & Crash overlays */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    background: radial-gradient(circle at center, rgba(6, 7, 13, 0.55), rgba(6, 7, 13, 0.86));
+    backdrop-filter: blur(5px);
+  }
+  .overlay.hidden { display: none; }
+  .logo-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    background: linear-gradient(120deg, #fff 15%, var(--cyan) 55%, var(--violet) 95%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .tagline {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 290px;
+    margin-bottom: 24px;
+    line-height: 1.45;
+  }
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 14px 26px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+    width: 100%;
+    max-width: 290px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-play {
+    background: linear-gradient(135deg, var(--cyan), #4f8cff);
+    color: #04070f;
+    box-shadow: 0 10px 30px rgba(34, 230, 255, 0.32);
+    font-size: 17px;
+  }
+  .btn-stars {
+    background: linear-gradient(135deg, #ffd45c, #ff9922);
+    color: #160c00;
+    box-shadow: 0 10px 28px rgba(255, 180, 40, 0.3);
+    margin-bottom: 10px;
+  }
+  .btn-shield {
+    background: linear-gradient(135deg, var(--emerald), var(--cyan));
+    color: #031510;
+    margin-bottom: 10px;
+  }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    color: var(--text);
+    margin-top: 8px;
+  }
+  .crash-card {
+    width: 100%;
+    max-width: 320px;
+    background: var(--panel-solid);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 22px 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  }
+  .crash-score {
+    font-family: 'Orbitron', monospace;
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--cyan);
+    margin: 4px 0;
+  }
+  .crash-meta {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .premium-tag {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #c4b5fd;
+    background: rgba(168, 85, 247, 0.16);
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  /* Drawer Views (Shop / Ranks / Duel) */
+  .view-panel {
+    position: absolute;
+    inset: 0;
+    z-index: 18;
+    background: rgba(6, 7, 13, 0.96);
+    padding: 12px 14px 20px;
+    overflow-y: auto;
+    display: none;
+  }
+  .view-panel.active { display: block; }
+  .view-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .view-head h2 {
+    font-family: 'Orbitron', monospace;
+    font-size: 18px;
+    letter-spacing: 0.04em;
+  }
+  .item-card {
+    background: var(--panel-solid);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .item-card.owned { border-color: rgba(16, 245, 160, 0.35); }
+  .item-title { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+  .badge {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255, 202, 75, 0.18);
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .item-desc { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+  .buy-btn {
+    flex-shrink: 0;
+    border: none;
+    border-radius: 11px;
+    padding: 9px 13px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ffd45c, #ff9b26);
+    color: #160c00;
+    font-family: 'Orbitron', monospace;
+  }
+  .buy-btn.equip {
+    background: rgba(34, 230, 255, 0.18);
+    color: var(--cyan);
+    border: 1px solid rgba(34, 230, 255, 0.4);
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .buy-btn.equipped {
+    background: rgba(16, 245, 160, 0.16);
+    color: var(--emerald);
+    border: 1px solid rgba(16, 245, 160, 0.4);
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .lb-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: var(--panel-solid);
+    border: 1px solid var(--border);
+    margin-bottom: 7px;
+    font-size: 14px;
+  }
+  .lb-row.me { border-color: var(--cyan); background: rgba(34, 230, 255, 0.08); }
+  .lb-rank {
+    width: 30px;
+    font-family: 'Orbitron', monospace;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .lb-row:nth-child(1) .lb-rank { color: var(--gold); }
+  .lb-row:nth-child(2) .lb-rank { color: #d8e2ff; }
+  .lb-row:nth-child(3) .lb-rank { color: #e2955e; }
+  .lb-score { font-family: 'Orbitron', monospace; font-weight: 800; color: var(--cyan); }
+  .duel-box {
+    background: linear-gradient(155deg, rgba(168, 85, 247, 0.14), rgba(34, 230, 255, 0.08));
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 12px;
+  }
+  .duel-box h3 { font-size: 16px; margin-bottom: 6px; }
+  .duel-box p { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.45; }
+
+  /* Bottom Navigation */
+  .navbar {
+    position: relative;
+    z-index: 25;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: rgba(10, 12, 22, 0.95);
+    border-top: 1px solid var(--border);
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 4px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+  }
+  .nav-btn span.ic { font-size: 18px; line-height: 1; }
+  .nav-btn.active { color: var(--cyan); background: rgba(34, 230, 255, 0.1); }
+  .toast {
+    position: fixed;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: #14192b;
+    border: 1px solid var(--cyan);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <div class="stat-pill pill-shield">🛡️ <span class="num" id="hudShields">2</span></div>
+      <div class="stat-pill pill-shard">✦ <span class="num" id="hudShards">0</span></div>
+      <div class="stat-pill pill-boost" id="hudBoost">2X</div>
+    </div>
+    <button class="icon-btn" id="btnMute" title="Sound">🔊</button>
+  </div>
+
+  <div class="stage">
+    <canvas id="game"></canvas>
+
+    <div class="score-hud">
+      <div class="duel-banner" id="duelBanner">⚔️ Beat Rival: 0</div>
+      <div class="score-main" id="hudScore">0</div>
+      <div class="score-sub" id="hudBestLine">BEST 0 • RANK #1</div>
+      <div class="combo-chip" id="hudCombo">x1 COMBO</div>
+    </div>
+
+    <!-- Start Overlay -->
+    <div class="overlay" id="ovStart">
+      <div class="logo-title">ORBIT RUSH</div>
+      <p class="tagline" id="txtTagline">Tap anywhere to flip orbit direction. Collect Star Shards, stack x5 combos, and dodge plasma gates.</p>
+      <button class="btn btn-play" id="btnStart">▶ PLAY NOW</button>
+      <div class="premium-tag" id="premiumHint" style="display:none;">💎 Telegram Premium Active: +1 Daily Shield</div>
+    </div>
+
+    <!-- Crash Overlay -->
+    <div class="overlay hidden" id="ovCrash">
+      <div class="crash-card">
+        <div style="font-size:12px;color:var(--crimson);font-weight:800;letter-spacing:0.12em;" id="txtCrashHead">CORE SHATTERED</div>
+        <div class="crash-score" id="crashScore">0</div>
+        <div class="crash-meta">
+          <span id="crashBest">Best: 0</span>
+          <span id="crashShards">+0 ✦</span>
+        </div>
+        <button class="btn btn-shield" id="btnUseShield" style="display:none;">🛡️ REVIVE (1 Shield)</button>
+        <button class="btn btn-stars" id="btnBuyRevive">⭐ INSTANT REVIVE (10 ⭐)</button>
+        <button class="btn btn-play" id="btnRetry">↻ PLAY AGAIN</button>
+        <button class="btn btn-ghost" id="btnShareScore">⚔️ Challenge Friend</button>
+      </div>
+    </div>
+
+    <!-- Stars Shop Panel -->
+    <div class="view-panel" id="viewShop">
+      <div class="view-head">
+        <h2 id="txtShopTitle">⭐ STARS SHOP</h2>
+        <span style="font-size:12px;color:var(--gold);font-weight:700;">Instant Delivery</span>
+      </div>
+      <div id="shopList"></div>
+    </div>
+
+    <!-- Leaderboard Panel -->
+    <div class="view-panel" id="viewRanks">
+      <div class="view-head">
+        <h2 id="txtRanksTitle">🏆 GLOBAL TOP 25</h2>
+        <span style="font-size:12px;color:var(--cyan);font-weight:700;" id="txtMyRank">Rank #—</span>
+      </div>
+      <div id="lbList"></div>
+    </div>
+
+    <!-- Duel & Viral Referrals Panel -->
+    <div class="view-panel" id="viewDuel">
+      <div class="view-head">
+        <h2 id="txtDuelTitle">⚔️ DUELS & REWARDS</h2>
+      </div>
+      <div class="duel-box">
+        <h3 id="txtDuelCardH">⚔️ 1v1 Friend Duel</h3>
+        <p id="txtDuelCardP">Send your best score to a friend or group chat. If they beat you, you get an instant alert — beat a friend's duel for +200 bonus Shards!</p>
+        <button class="btn btn-play" id="btnSendDuel">⚔️ Send Score Challenge</button>
+      </div>
+      <div class="duel-box" style="border-color:rgba(16,245,160,0.35);background:linear-gradient(155deg,rgba(16,245,160,0.12),rgba(34,230,255,0.06));">
+        <h3 id="txtRefCardH">🎁 Invite Friends (+2 Free Shields)</h3>
+        <p id="txtRefCardP">Every friend who joins via your link unlocks +2 Free Revive Shields and +150 Shards for BOTH of you instantly.</p>
+        <div style="font-size:13px;color:var(--emerald);font-weight:700;margin-bottom:12px;" id="txtRefCount">Friends invited: 0 • Duel wins: 0</div>
+        <button class="btn btn-shield" id="btnInviteFriend" style="margin-bottom:0;">📨 Share Invite Link</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <button class="nav-btn active" data-tab="play"><span class="ic">⚡</span><span id="navPlay">Play</span></button>
+    <button class="nav-btn" data-tab="shop"><span class="ic">⭐</span><span id="navShop">Shop</span></button>
+    <button class="nav-btn" data-tab="ranks"><span class="ic">🏆</span><span id="navRanks">Top</span></button>
+    <button class="nav-btn" data-tab="duel"><span class="ic">⚔️</span><span id="navDuel">Duel</span></button>
+  </nav>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const tg = window.Telegram?.WebApp;
+  const hasServerless = Boolean(tg && tg.Serverless && typeof tg.Serverless.call === 'function');
+  if (tg) {
+    try { tg.ready(); tg.expand(); tg.setHeaderColor('#06070d'); tg.setBackgroundColor('#06070d'); } catch {}
+  }
+
+  const rawLang = (tg?.initDataUnsafe?.user?.language_code || navigator.language || 'en').toLowerCase();
+  const LANG = rawLang.startsWith('uk') ? 'ua' : rawLang.startsWith('ru') ? 'ru' : 'en';
+  const I18N = {
+    en: {
+      tagline: 'Tap anywhere to flip orbit direction. Collect Star Shards, stack x5 combos, and dodge plasma gates.',
+      play: '▶ PLAY NOW', retry: '↻ PLAY AGAIN', reviveShield: '🛡️ REVIVE (1 Shield)',
+      reviveStars: '⭐ INSTANT REVIVE (10 ⭐)', challenge: '⚔️ Challenge Friend',
+      shopTitle: '⭐ STARS SHOP', ranksTitle: '🏆 GLOBAL TOP 25', duelTitle: '⚔️ DUELS & REWARDS',
+      navPlay: 'Play', navShop: 'Shop', navRanks: 'Top', navDuel: 'Duel',
+      duelH: '⚔️ 1v1 Friend Duel', duelP: 'Send your best score to a friend or group chat. Beat a rival duel to earn +200 bonus Shards!',
+      sendDuel: '⚔️ Send Score Challenge', refH: '🎁 Invite Friends (+2 Free Shields)',
+      refP: 'Every friend who joins unlocks +2 Free Shields & +150 Shards for BOTH of you.',
+      sendInvite: '📨 Share Invite Link', dailyBonus: '🎁 Daily Free Shield claimed!',
+      newBest: '🔥 NEW PERSONAL BEST!', duelWon: '⚔️ DUEL WON! +200 Shards!',
+    },
+    ua: {
+      tagline: 'Торкайся екрана, щоб змінити напрямок орбіти. Збирай Star Shards, лови комбо x5 і ухиляйся від плазми.',
+      play: '▶ ГРАТИ', retry: '↻ ЩЕ РАЗ', reviveShield: '🛡️ ВІДНОВИТИСЬ (1 Щит)',
+      reviveStars: '⭐ МИТТЄВЕ ВІДНОВЛЕННЯ (10 ⭐)', challenge: '⚔️ Викликати друга',
+      shopTitle: '⭐ МАГАЗИН ЗІРОК', ranksTitle: '🏆 ГЛОБАЛЬНИЙ ТОП-25', duelTitle: '⚔️ ДУЕЛІ Й БОНУСИ',
+      navPlay: 'Грати', navShop: 'Магазин', navRanks: 'Топ', navDuel: 'Дуель',
+      duelH: '⚔️ 1v1 Дуель із другом', duelP: 'Надішли свій рекорд другу або в чат. Перемога в дуелі дає +200 бонусних Shards!',
+      sendDuel: '⚔️ Кинути виклик', refH: '🎁 Запроси друзів (+2 Щити)',
+      refP: 'За кожного друга ви ОБОЄ миттєво отримаєте +2 безкоштовні Щити та +150 Shards.',
+      sendInvite: '📨 Поділитись посиланням', dailyBonus: '🎁 Щоденний Щит нараховано!',
+      newBest: '🔥 НОВИЙ РЕКОРД!', duelWon: '⚔️ ПЕРЕМОГА В ДУЕЛІ! +200 Shards!',
+    },
+    ru: {
+      tagline: 'Нажимай на экран, чтобы менять направление орбиты. Собирай Star Shards, лови комбо x5 и уклоняйся от плазмы.',
+      play: '▶ ИГРАТЬ', retry: '↻ ЕЩЁ РАЗ', reviveShield: '🛡️ ПРОДОЛЖИТЬ (1 Щит)',
+      reviveStars: '⭐ МГНОВЕННЫЙ РЕВАЙВ (10 ⭐)', challenge: '⚔️ Вызвать друга',
+      shopTitle: '⭐ МАГАЗИН ЗВЁЗД', ranksTitle: '🏆 ГЛОБАЛЬНЫЙ ТОП-25', duelTitle: '⚔️ ДУЭЛИ И БОНУСЫ',
+      navPlay: 'Играть', navShop: 'Магазин', navRanks: 'Топ', navDuel: 'Дуэль',
+      duelH: '⚔️ 1v1 Дуэль с другом', duelP: 'Отправь свой рекорд другу или в чат. Победа в дуэли даёт +200 бонусных Shards!',
+      sendDuel: '⚔️ Бросить вызов', refH: '🎁 Пригласи друзей (+2 Щита)',
+      refP: 'За каждого друга вы ОБА мгновенно получите +2 бесплатных Щита и +150 Shards.',
+      sendInvite: '📨 Поделиться ссылкой', dailyBonus: '🎁 Ежедневный Щит получен!',
+      newBest: '🔥 НОВЫЙ РЕКОРД!', duelWon: '⚔️ ПОБЕДА В ДУЭЛИ! +200 Shards!',
+    },
+  }[LANG];
+
+  // Apply i18n
+  document.getElementById('txtTagline').textContent = I18N.tagline;
+  document.getElementById('btnStart').textContent = I18N.play;
+  document.getElementById('btnRetry').textContent = I18N.retry;
+  document.getElementById('btnUseShield').textContent = I18N.reviveShield;
+  document.getElementById('btnBuyRevive').textContent = I18N.reviveStars;
+  document.getElementById('btnShareScore').textContent = I18N.challenge;
+  document.getElementById('txtShopTitle').textContent = I18N.shopTitle;
+  document.getElementById('txtRanksTitle').textContent = I18N.ranksTitle;
+  document.getElementById('txtDuelTitle').textContent = I18N.duelTitle;
+  document.getElementById('navPlay').textContent = I18N.navPlay;
+  document.getElementById('navShop').textContent = I18N.navShop;
+  document.getElementById('navRanks').textContent = I18N.navRanks;
+  document.getElementById('navDuel').textContent = I18N.navDuel;
+  document.getElementById('txtDuelCardH').textContent = I18N.duelH;
+  document.getElementById('txtDuelCardP').textContent = I18N.duelP;
+  document.getElementById('btnSendDuel').textContent = I18N.sendDuel;
+  document.getElementById('txtRefCardH').textContent = I18N.refH;
+  document.getElementById('txtRefCardP').textContent = I18N.refP;
+  document.getElementById('btnInviteFriend').textContent = I18N.sendInvite;
+
+  // Skin visual palettes
+  const SKINS = {
+    neon_cyan:     { core: '#ffffff', glow: '#22e6ff', trail: 'rgba(34,230,255,', ring: 'rgba(34,230,255,0.22)', badge: '' },
+    emerald_pulse: { core: '#eafff6', glow: '#10f5a0', trail: 'rgba(16,245,160,', ring: 'rgba(16,245,160,0.22)', badge: '🟢' },
+    solar_gold:    { core: '#fff9e6', glow: '#ffca4b', trail: 'rgba(255,202,75,', ring: 'rgba(255,202,75,0.28)', badge: '👑' },
+    cyber_crimson: { core: '#ffe8ee', glow: '#ff3b6b', trail: 'rgba(255,59,107,', ring: 'rgba(255,59,107,0.26)', badge: '🔥' },
+    void_prism:    { core: '#f8eaff', glow: '#c084fc', trail: 'rgba(192,132,252,', ring: 'rgba(168,85,247,0.32)', badge: '⚡' },
+  };
+
+  // App state (graceful fallback when previewed outside Telegram)
+  const appState = {
+    botUsername: 'orbit_rush_bot',
+    rank: 1,
+    duel: null,
+    player: {
+      userId: 1, firstName: 'Pilot', isPremium: false, bestScore: 0, totalRuns: 0,
+      shards: 250, shields: 2, equippedSkin: 'neon_cyan', ownedSkins: ['neon_cyan'],
+      boostUntil: 0, referralsCount: 0, duelWins: 0,
+    },
+    leaderboard: [
+      { userId: 101, firstName: 'Nova', bestScore: 4820, equippedSkin: 'void_prism', isPremium: true },
+      { userId: 102, firstName: 'Kaito', bestScore: 3410, equippedSkin: 'solar_gold', isPremium: false },
+      { userId: 103, firstName: 'Mira', bestScore: 2150, equippedSkin: 'cyber_crimson', isPremium: true },
+    ],
+    catalog: [
+      { id: 'revive_1', stars: 10, title: 'Instant Revive Shield', desc: '+1 Shield to revive right where you crashed & save your combo!', badge: 'SAVE RUN' },
+      { id: 'shields_5', stars: 35, title: '5x Revive Shield Pack', desc: 'Best value: 5 Revive Shields (-30% off) for leaderboard pushes.', badge: 'POPULAR' },
+      { id: 'boost_24h', stars: 25, title: '2x Score & Shards (24h)', desc: 'Double every point & Star Shard earned for the next 24 hours.', badge: '2X BOOST' },
+      { id: 'skin_solar', stars: 45, title: 'Solar Gold VIP Skin', desc: 'Molten gold orb, comet trail & permanent Crown badge.', badge: 'VIP CROWN', skinId: 'solar_gold' },
+      { id: 'skin_crimson', stars: 45, title: 'Cyber Crimson Skin', desc: 'Plasma red overdrive core, shockwave trail & Leaderboard flair.', badge: 'RARE', skinId: 'cyber_crimson' },
+      { id: 'skin_void', stars: 75, title: 'Void Prism Mythic Pack', desc: 'Prismatic dual-halo core + 3 Bonus Shields + Mythic badge.', badge: 'MYTHIC', skinId: 'void_prism' },
+    ],
+    shardSkins: [{ id: 'emerald_pulse', costShards: 1200, title: 'Emerald Pulse' }],
+  };
+
+  function callEndpoint(name, input = {}) {
+    return new Promise((resolve, reject) => {
+      if (!hasServerless) return resolve(null);
+      tg.Serverless.call(name, input, (err, data) => {
+        if (err) reject(err);
+        else resolve(data);
+      });
+    });
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+  }
+
+  function haptic(type = 'light') {
+    try { tg?.HapticFeedback?.impactOccurred(type); } catch {}
+  }
+
+  // Procedural WebAudio synth (zero external audio downloads!)
+  let audioCtx = null;
+  let muted = false;
+  function playTone(freq, dur = 0.09, type = 'sine', vol = 0.08) {
+    if (muted) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      g.gain.setValueAtTime(vol, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + dur);
+    } catch {}
+  }
+  document.getElementById('btnMute').addEventListener('click', () => {
+    muted = !muted;
+    document.getElementById('btnMute').textContent = muted ? '🔇' : '🔊';
+  });
+
+  function syncHud() {
+    const p = appState.player;
+    document.getElementById('hudShields').textContent = p.shields;
+    document.getElementById('hudShards').textContent = p.shards;
+    document.getElementById('hudBestLine').textContent = `BEST ${Number(p.bestScore).toLocaleString()} • RANK #${appState.rank}`;
+    document.getElementById('txtMyRank').textContent = `Rank #${appState.rank}`;
+    document.getElementById('txtRefCount').textContent = `Friends invited: ${p.referralsCount || 0} • Duel wins: ${p.duelWins || 0}`;
+    const hasBoost = Number(p.boostUntil || 0) > Math.floor(Date.now() / 1000);
+    document.getElementById('hudBoost').style.display = hasBoost ? 'inline-flex' : 'none';
+    if (p.isPremium) document.getElementById('premiumHint').style.display = 'inline-block';
+    if (appState.duel) {
+      const b = document.getElementById('duelBanner');
+      b.style.display = 'block';
+      b.textContent = `⚔️ Beat ${appState.duel.challengerName}: ${Number(appState.duel.targetScore).toLocaleString()}`;
+    }
+    renderShop();
+    renderLeaderboard();
+  }
+
+  function renderShop() {
+    const p = appState.player;
+    const owned = Array.isArray(p.ownedSkins) ? p.ownedSkins : ['neon_cyan'];
+    const host = document.getElementById('shopList');
+    host.innerHTML = '';
+
+    // Free grindable skin card
+    appState.shardSkins.forEach(sk => {
+      const isOwned = owned.includes(sk.id);
+      const isEq = p.equippedSkin === sk.id;
+      const card = document.createElement('div');
+      card.className = 'item-card' + (isOwned ? ' owned' : '');
+      card.innerHTML = `
+        <div>
+          <div class="item-title">🟢 ${sk.title} <span class="badge">FREE GRIND</span></div>
+          <div class="item-desc">Unlock with earned Star Shards — no Stars required!</div>
+        </div>
+        <button class="buy-btn ${isEq ? 'equipped' : 'equip'}">${isEq ? 'EQUIPPED' : isOwned ? 'EQUIP' : `${sk.costShards} ✦`}</button>
+      `;
+      card.querySelector('button').addEventListener('click', () => equipOrUnlockSkin(sk.id));
+      host.appendChild(card);
+    });
+
+    // Default Cyan equip option if wearing another skin
+    if (p.equippedSkin !== 'neon_cyan') {
+      const c0 = document.createElement('div');
+      c0.className = 'item-card owned';
+      c0.innerHTML = `<div><div class="item-title">⚡ Neon Cyan</div><div class="item-desc">Classic core skin.</div></div><button class="buy-btn equip">EQUIP</button>`;
+      c0.querySelector('button').addEventListener('click', () => equipOrUnlockSkin('neon_cyan'));
+      host.appendChild(c0);
+    }
+
+    // Telegram Stars catalog
+    appState.catalog.forEach(item => {
+      const isSkinOwned = item.skinId && owned.includes(item.skinId);
+      const isEq = item.skinId && p.equippedSkin === item.skinId;
+      const card = document.createElement('div');
+      card.className = 'item-card' + (isSkinOwned ? ' owned' : '');
+      const btnText = isEq ? 'EQUIPPED' : isSkinOwned ? 'EQUIP' : `${item.stars} ⭐`;
+      const btnClass = isEq ? 'buy-btn equipped' : isSkinOwned ? 'buy-btn equip' : 'buy-btn';
+      card.innerHTML = `
+        <div>
+          <div class="item-title">${item.title} <span class="badge">${item.badge}</span></div>
+          <div class="item-desc">${item.desc}</div>
+        </div>
+        <button class="${btnClass}">${btnText}</button>
+      `;
+      card.querySelector('button').addEventListener('click', () => {
+        if (isSkinOwned) equipOrUnlockSkin(item.skinId);
+        else buyStarsItem(item.id);
+      });
+      host.appendChild(card);
+    });
+  }
+
+  function renderLeaderboard() {
+    const host = document.getElementById('lbList');
+    host.innerHTML = '';
+    const meId = appState.player.userId;
+    appState.leaderboard.forEach((row, i) => {
+      const sk = SKINS[row.equippedSkin] || SKINS.neon_cyan;
+      const div = document.createElement('div');
+      div.className = 'lb-row' + (row.userId === meId ? ' me' : '');
+      div.innerHTML = `
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="lb-rank">#${i + 1}</span>
+          <span>${sk.badge}${row.isPremium ? '💎' : ''} ${String(row.firstName || 'Player').replace(/</g, '&lt;')}</span>
+        </div>
+        <span class="lb-score">${Number(row.bestScore || 0).toLocaleString()}</span>
+      `;
+      host.appendChild(div);
+    });
+  }
+
+  async function refreshBootstrap() {
+    try {
+      const res = await callEndpoint('bootstrap', {});
+      if (res && res.ok) {
+        appState.player = res.player;
+        appState.rank = res.rank;
+        appState.leaderboard = res.leaderboard || appState.leaderboard;
+        appState.catalog = res.catalog || appState.catalog;
+        appState.shardSkins = res.shardSkins || appState.shardSkins;
+        appState.botUsername = res.botUsername || appState.botUsername;
+        appState.duel = res.duel || null;
+        if (res.dailyClaimed && res.player.totalRuns > 0) showToast(I18N.dailyBonus);
+      }
+    } catch {}
+    syncHud();
+  }
+
+  async function equipOrUnlockSkin(skinId) {
+    haptic('light');
+    if (!hasServerless) {
+      appState.player.equippedSkin = skinId;
+      if (!appState.player.ownedSkins.includes(skinId)) appState.player.ownedSkins.push(skinId);
+      syncHud(); showToast('Skin equipped (Demo)');
+      return;
+    }
+    try {
+      const res = await callEndpoint('equipSkin', { skinId });
+      if (res?.ok) {
+        appState.player = res.player;
+        syncHud();
+        showToast('✨ Skin activated!');
+      }
+    } catch (e) {
+      showToast(e?.message || 'Locked');
+    }
+  }
+
+  async function buyStarsItem(itemId, onPaidCallback = null) {
+    haptic('medium');
+    if (!hasServerless || !tg?.openInvoice) {
+      showToast('Stars checkout opens live inside Telegram!');
+      if (onPaidCallback) onPaidCallback();
+      return;
+    }
+    try {
+      const res = await callEndpoint('createStarsInvoice', { itemId });
+      if (!res?.invoiceUrl) return;
+      tg.openInvoice(res.invoiceUrl, async (status) => {
+        if (status === 'paid') {
+          haptic('heavy');
+          playTone(880, 0.14, 'triangle', 0.1);
+          setTimeout(() => playTone(1174, 0.18, 'triangle', 0.1), 90);
+          showToast('⭐ Stars payment confirmed!');
+          // Brief pause for Telegram successful_payment webhook to update SQLite
+          setTimeout(async () => {
+            await refreshBootstrap();
+            if (onPaidCallback) onPaidCallback();
+          }, 900);
+        }
+      });
+    } catch (e) {
+      showToast(e?.message || 'Invoice error');
+    }
+  }
+
+  function shareTelegramLink(param, text) {
+    const url = `https://t.me/${appState.botUsername}?startapp=${param}`;
+    const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+    if (tg?.openTelegramLink) tg.openTelegramLink(shareUrl);
+    else window.open(shareUrl, '_blank');
+  }
+
+  document.getElementById('btnSendDuel').addEventListener('click', () => {
+    const score = Math.max(appState.player.bestScore, Math.floor(game.score));
+    shareTelegramLink(`duel_${appState.player.userId}_${score}`, `⚔️ Bet you can't beat my ORBIT RUSH score of ${score.toLocaleString()}! Play right inside Telegram:`);
+  });
+  document.getElementById('btnShareScore').addEventListener('click', () => {
+    const score = Math.max(appState.player.bestScore, Math.floor(game.score));
+    shareTelegramLink(`duel_${appState.player.userId}_${score}`, `⚔️ I just scored ${score.toLocaleString()} in ORBIT RUSH! Can you beat me?`);
+  });
+  document.getElementById('btnInviteFriend').addEventListener('click', () => {
+    shareTelegramLink(`ref_${appState.player.userId}`, `⚡ Join me in ORBIT RUSH and get +2 Free Shields & +150 Star Shards!`);
+  });
+
+  // Tab navigation
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      haptic('light');
+      const tab = btn.dataset.tab;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.getElementById('viewShop').classList.toggle('active', tab === 'shop');
+      document.getElementById('viewRanks').classList.toggle('active', tab === 'ranks');
+      document.getElementById('viewDuel').classList.toggle('active', tab === 'duel');
+    });
+  });
+
+  // ==================== 60FPS ORBIT RUSH CANVAS ENGINE ====================
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  let W = 390, H = 640, CX = 195, CY = 320, ORBIT_R = 96;
+
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = rect.width; H = rect.height;
+    canvas.width = Math.floor(W * dpr);
+    canvas.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    CX = W / 2;
+    CY = H * 0.53;
+    ORBIT_R = Math.min(W, H) * 0.255;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const game = {
+    state: 'idle', // idle | playing | crashed
+    angle: -Math.PI / 2,
+    dir: 1,
+    speed: 2.35,
+    score: 0,
+    combo: 1,
+    comboTimer: 0,
+    shardsPicked: 0,
+    startedAt: 0,
+    invuln: 0,
+    shake: 0,
+    spawnTimer: 0,
+    shardTimer: 0,
+    hazards: [],
+    pickups: [],
+    particles: [],
+    floaters: [],
+    trail: [],
+    stars: Array.from({ length: 55 }, () => ({
+      x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + 0.4, a: Math.random() * 0.6 + 0.2,
+    })),
+  };
+
+  function spawnParticles(x, y, color, count = 14) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = 55 + Math.random() * 180;
+      game.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.45 + Math.random() * 0.3, max: 0.75, color, r: 2 + Math.random() * 2.5 });
+    }
+  }
+
+  function addFloater(x, y, text, color) {
+    game.floaters.push({ x, y, text, color, life: 0.85 });
+  }
+
+  function startRun() {
+    haptic('medium');
+    playTone(440, 0.08, 'triangle', 0.07);
+    setTimeout(() => playTone(660, 0.1, 'triangle', 0.07), 65);
+    game.state = 'playing';
+    game.angle = -Math.PI / 2;
+    game.dir = 1;
+    game.speed = 2.35;
+    game.score = 0;
+    game.combo = 1;
+    game.comboTimer = 0;
+    game.shardsPicked = 0;
+    game.startedAt = performance.now();
+    game.invuln = 1.1;
+    game.shake = 0;
+    game.spawnTimer = 0.6;
+    game.shardTimer = 0.3;
+    game.hazards = [];
+    game.pickups = [];
+    game.trail = [];
+    document.getElementById('ovStart').classList.add('hidden');
+    document.getElementById('ovCrash').classList.add('hidden');
+  }
+
+  function reviveRun() {
+    game.state = 'playing';
+    game.invuln = 2.6;
+    game.hazards = [];
+    game.shake = 6;
+    document.getElementById('ovCrash').classList.add('hidden');
+    playTone(587, 0.1, 'triangle', 0.09);
+    setTimeout(() => playTone(880, 0.15, 'triangle', 0.09), 80);
+    const px = CX + Math.cos(game.angle) * ORBIT_R;
+    const py = CY + Math.sin(game.angle) * ORBIT_R;
+    spawnParticles(px, py, '#10f5a0', 24);
+    addFloater(px, py - 24, '🛡️ SHIELD REVIVE!', '#10f5a0');
+  }
+
+  async function onCrash() {
+    game.state = 'crashed';
+    game.shake = 14;
+    haptic('heavy');
+    playTone(150, 0.24, 'sawtooth', 0.09);
+    const px = CX + Math.cos(game.angle) * ORBIT_R;
+    const py = CY + Math.sin(game.angle) * ORBIT_R;
+    spawnParticles(px, py, '#ff3b6b', 32);
+
+    const durSec = Math.max(1, Math.round((performance.now() - game.startedAt) / 1000));
+    const runScore = Math.floor(game.score);
+    document.getElementById('crashScore').textContent = runScore.toLocaleString();
+    document.getElementById('crashShards').textContent = `+${game.shardsPicked} ✦`;
+    document.getElementById('btnUseShield').style.display = appState.player.shields > 0 ? 'block' : 'none';
+    document.getElementById('ovCrash').classList.remove('hidden');
+
+    if (hasServerless) {
+      try {
+        const res = await callEndpoint('submitRun', {
+          score: runScore,
+          durationSec: durSec,
+          shards: game.shardsPicked,
+          duelChallengerId: appState.duel?.challengerId || 0,
+          duelTarget: appState.duel?.targetScore || 0,
+        });
+        if (res?.ok) {
+          appState.player = res.player;
+          appState.rank = res.rank;
+          appState.leaderboard = res.leaderboard || appState.leaderboard;
+          document.getElementById('crashScore').textContent = Number(res.finalScore).toLocaleString();
+          document.getElementById('crashBest').textContent = `Best: ${Number(res.player.bestScore).toLocaleString()}`;
+          document.getElementById('crashShards').textContent = `+${res.earnedShards} ✦`;
+          if (res.duelWon) showToast(I18N.duelWon);
+          else if (res.isNewBest) showToast(I18N.newBest);
+          syncHud();
+        }
+      } catch {}
+    } else {
+      if (runScore > appState.player.bestScore) appState.player.bestScore = runScore;
+      appState.player.shards += game.shardsPicked;
+      document.getElementById('crashBest').textContent = `Best: ${appState.player.bestScore.toLocaleString()}`;
+      syncHud();
+    }
+  }
+
+  function flipOrbit() {
+    if (game.state !== 'playing') return;
+    game.dir *= -1;
+    haptic('light');
+    playTone(game.dir > 0 ? 520 : 420, 0.05, 'sine', 0.05);
+  }
+
+  canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); flipOrbit(); });
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' || e.code === 'ArrowLeft' || e.code === 'ArrowRight') {
+      if (game.state === 'playing') { e.preventDefault(); flipOrbit(); }
+      else if (game.state === 'idle' && e.code === 'Space') startRun();
+    }
+  });
+
+  document.getElementById('btnStart').addEventListener('click', startRun);
+  document.getElementById('btnRetry').addEventListener('click', startRun);
+
+  document.getElementById('btnUseShield').addEventListener('click', async () => {
+    if (appState.player.shields <= 0) return;
+    if (hasServerless) {
+      try {
+        const res = await callEndpoint('useShield', {});
+        if (res?.ok) {
+          appState.player.shields = res.shieldsLeft;
+          syncHud();
+          reviveRun();
+        }
+      } catch { showToast('No shields left'); }
+    } else {
+      appState.player.shields = Math.max(0, appState.player.shields - 1);
+      syncHud();
+      reviveRun();
+    }
+  });
+
+  document.getElementById('btnBuyRevive').addEventListener('click', () => {
+    buyStarsItem('revive_1', async () => {
+      if (appState.player.shields > 0 && hasServerless) {
+        try {
+          const r = await callEndpoint('useShield', {});
+          if (r?.ok) appState.player.shields = r.shieldsLeft;
+        } catch {}
+      }
+      syncHud();
+      reviveRun();
+    });
+  });
+
+  let lastTs = performance.now();
+  function frame(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    const sk = SKINS[appState.player.equippedSkin] || SKINS.neon_cyan;
+
+    if (game.state === 'playing') {
+      const elapsed = (ts - game.startedAt) / 1000;
+      const diff = Math.min(2.4, 1 + elapsed * 0.022);
+      game.speed = 2.35 * Math.min(1.85, 1 + elapsed * 0.012);
+      game.angle += game.dir * game.speed * dt;
+      game.score += dt * 42 * game.combo;
+      if (game.invuln > 0) game.invuln -= dt;
+      if (game.comboTimer > 0) {
+        game.comboTimer -= dt;
+        if (game.comboTimer <= 0) game.combo = 1;
+      }
+
+      const px = CX + Math.cos(game.angle) * ORBIT_R;
+      const py = CY + Math.sin(game.angle) * ORBIT_R;
+      game.trail.push({ x: px, y: py, a: 1 });
+      if (game.trail.length > 22) game.trail.shift();
+
+      // Spawn plasma hazards sweeping outward from core or inward from rim
+      game.spawnTimer -= dt;
+      if (game.spawnTimer <= 0) {
+        game.spawnTimer = Math.max(0.42, 1.18 / diff);
+        const inward = Math.random() < 0.55;
+        const ang = Math.random() * Math.PI * 2;
+        game.hazards.push({
+          ang,
+          r: inward ? Math.max(W, H) * 0.58 : 14,
+          vr: (inward ? -1 : 1) * (125 + Math.random() * 55) * Math.min(1.65, diff),
+          size: 11 + Math.random() * 5,
+          nearMissed: false,
+        });
+      }
+
+      // Spawn golden Star Shards along the orbit
+      game.shardTimer -= dt;
+      if (game.shardTimer <= 0 && game.pickups.length < 3) {
+        game.shardTimer = 1.35;
+        const offset = (Math.random() * 1.8 + 0.9) * game.dir;
+        game.pickups.push({ ang: game.angle + offset, life: 7.5 });
+      }
+
+      // Update pickups
+      for (let i = game.pickups.length - 1; i >= 0; i--) {
+        const pk = game.pickups[i];
+        pk.life -= dt;
+        const sx = CX + Math.cos(pk.ang) * ORBIT_R;
+        const sy = CY + Math.sin(pk.ang) * ORBIT_R;
+        if (Math.hypot(px - sx, py - sy) < 25) {
+          game.pickups.splice(i, 1);
+          game.shardsPicked += 1;
+          game.combo = Math.min(5, game.combo + 1);
+          game.comboTimer = 4.2;
+          const pts = 60 * game.combo;
+          game.score += pts;
+          haptic('light');
+          playTone(520 + game.combo * 110, 0.08, 'triangle', 0.08);
+          spawnParticles(sx, sy, '#ffca4b', 12);
+          addFloater(sx, sy - 14, `+${pts}`, '#ffca4b');
+        } else if (pk.life <= 0) {
+          game.pickups.splice(i, 1);
+        }
+      }
+
+      // Update hazards & collision / near-miss
+      for (let i = game.hazards.length - 1; i >= 0; i--) {
+        const hz = game.hazards[i];
+        hz.r += hz.vr * dt;
+        const hx = CX + Math.cos(hz.ang) * hz.r;
+        const hy = CY + Math.sin(hz.ang) * hz.r;
+        const dist = Math.hypot(px - hx, py - hy);
+        if (dist < hz.size + 9 && game.invuln <= 0) {
+          onCrash();
+          break;
+        }
+        if (!hz.nearMissed && dist < hz.size + 28 && Math.abs(hz.r - ORBIT_R) < 16) {
+          hz.nearMissed = true;
+          const bonus = 75 * game.combo;
+          game.score += bonus;
+          addFloater(px, py - 20, `⚡ +${bonus} CLOSE!`, '#22e6ff');
+          playTone(740, 0.05, 'sine', 0.05);
+        }
+        if (hz.r < 6 || hz.r > Math.max(W, H) * 0.65) game.hazards.splice(i, 1);
+      }
+
+      document.getElementById('hudScore').textContent = Math.floor(game.score).toLocaleString();
+      const cc = document.getElementById('hudCombo');
+      cc.textContent = `x${game.combo} FEVER COMBO`;
+      cc.classList.toggle('show', game.combo > 1);
+    } else if (game.state === 'idle') {
+      game.angle += 0.9 * dt;
+    }
+
+    if (game.shake > 0) game.shake = Math.max(0, game.shake - dt * 36);
+
+    // Draw background
+    ctx.save();
+    if (game.shake > 0) ctx.translate((Math.random() - 0.5) * game.shake, (Math.random() - 0.5) * game.shake);
+    ctx.clearRect(-20, -20, W + 40, H + 40);
+
+    // Starfield
+    game.stars.forEach(s => {
+      ctx.fillStyle = `rgba(210, 225, 255, ${s.a})`;
+      ctx.beginPath();
+      ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Orbit ring
+    ctx.strokeStyle = sk.ring;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(CX, CY, ORBIT_R, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Central pulsing sun core
+    const pulse = 20 + Math.sin(ts * 0.005) * 3;
+    const grad = ctx.createRadialGradient(CX, CY, 3, CX, CY, pulse * 2.2);
+    grad.addColorStop(0, '#ffffff');
+    grad.addColorStop(0.35, sk.glow);
+    grad.addColorStop(1, 'transparent');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(CX, CY, pulse * 2.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Pickups (golden diamonds)
+    game.pickups.forEach(pk => {
+      const sx = CX + Math.cos(pk.ang) * ORBIT_R;
+      const sy = CY + Math.sin(pk.ang) * ORBIT_R;
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(ts * 0.004);
+      ctx.fillStyle = '#ffca4b';
+      ctx.shadowColor = '#ffca4b';
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.moveTo(0, -9); ctx.lineTo(8, 0); ctx.lineTo(0, 9); ctx.lineTo(-8, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Hazards (crimson plasma orbs)
+    game.hazards.forEach(hz => {
+      const hx = CX + Math.cos(hz.ang) * hz.r;
+      const hy = CY + Math.sin(hz.ang) * hz.r;
+      ctx.save();
+      ctx.fillStyle = '#ff3b6b';
+      ctx.shadowColor = '#ff3b6b';
+      ctx.shadowBlur = 16;
+      ctx.beginPath();
+      ctx.arc(hx, hy, hz.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffd0dc';
+      ctx.beginPath();
+      ctx.arc(hx, hy, hz.size * 0.42, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Player trail
+    for (let i = 0; i < game.trail.length; i++) {
+      const tr = game.trail[i];
+      const frac = i / game.trail.length;
+      ctx.fillStyle = `${sk.trail}${(frac * 0.5).toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(tr.x, tr.y, 4 + frac * 7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Player orb
+    const px = CX + Math.cos(game.angle) * ORBIT_R;
+    const py = CY + Math.sin(game.angle) * ORBIT_R;
+    ctx.save();
+    ctx.shadowColor = sk.glow;
+    ctx.shadowBlur = 22;
+    ctx.fillStyle = sk.core;
+    ctx.beginPath();
+    ctx.arc(px, py, 11, 0, Math.PI * 2);
+    ctx.fill();
+    if (game.invuln > 0) {
+      ctx.strokeStyle = '#10f5a0';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(px, py, 19, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Particles
+    for (let i = game.particles.length - 1; i >= 0; i--) {
+      const pt = game.particles[i];
+      pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt;
+      if (pt.life <= 0) { game.particles.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(0, pt.life / pt.max);
+      ctx.fillStyle = pt.color;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // Floating combat text
+    ctx.font = '800 13px Orbitron, sans-serif';
+    ctx.textAlign = 'center';
+    for (let i = game.floaters.length - 1; i >= 0; i--) {
+      const f = game.floaters[i];
+      f.y -= 36 * dt; f.life -= dt;
+      if (f.life <= 0) { game.floaters.splice(i, 1); continue; }
+      ctx.globalAlpha = Math.max(0, f.life);
+      ctx.fillStyle = f.color;
+      ctx.fillText(f.text, f.x, f.y);
+    }
+    ctx.globalAlpha = 1;
+    ctx.restore();
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // Initialize from Telegram Serverless SQLite backend
+  refreshBootstrap();
+})();
+</script>
+</body>
+</html>
