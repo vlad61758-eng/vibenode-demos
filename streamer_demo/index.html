@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Hub & Interactive OBS Overlay — Personalized Streamer Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0D1017;
+      --surface: #151A24;
+      --surface-2: #1C2331;
+      --line: #283246;
+      --ink: #F2F5FA;
+      --muted: #94A3B8;
+      --twitch: #9146FF;
+      --twitch-soft: rgba(145, 70, 255, 0.16);
+      --live: #EF4444;
+      --mint: #10B981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .banner {
+      background: #131824;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .banner strong { color: var(--ink); }
+    .banner a { color: #B98BFF; text-decoration: none; font-weight: 600; margin-left: 8px; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 22px 60px;
+    }
+
+    /* Streamer Hero Profile */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 34px 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 88% 15%, rgba(145, 70, 255, 0.18), transparent 45%);
+      pointer-events: none;
+    }
+    .creator-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #9146FF, #5B21B6);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      border: 2px solid rgba(255,255,255,0.16);
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #FCA5A5;
+      background: rgba(239, 68, 68, 0.15);
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--live);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .hero h1 {
+      font-size: clamp(28px, 3.8vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 22px;
+      max-width: 48ch;
+      position: relative;
+    }
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: relative;
+    }
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 11px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: #4A5A78; }
+    .btn.twitch { background: var(--twitch); border-color: var(--twitch); color: #fff; }
+    .btn.twitch:hover { background: #7D33EB; }
+
+    /* Live Interactive OBS Widget Simulator */
+    .obs-card {
+      background: #0A0D13;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      position: relative;
+    }
+    .obs-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+    .obs-head span { color: var(--mint); font-weight: 600; }
+    .goal-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .bar-bg {
+      height: 12px;
+      background: #1B2333;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 68%;
+      background: linear-gradient(90deg, #9146FF, #38BDF8);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+    .alert-toast {
+      background: #171E2E;
+      border-left: 3px solid var(--twitch);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      min-height: 54px;
+    }
+    .alert-toast strong { color: #C4A2FF; display: block; font-size: 12.5px; }
+    .obs-sim-btns {
+      display: flex;
+      gap: 8px;
+    }
+    .sim-btn {
+      flex: 1;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .sim-btn:hover { border-color: var(--twitch); color: #C4A2FF; }
+
+    /* Bottom Grid: Schedule + Sponsor Media Kit + Stream Alerts Bot */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .panel h2 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .sched-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 13.5px;
+    }
+    .sched-row:last-child { border-bottom: none; }
+    .sched-row span { color: var(--muted); }
+    .stat-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 12px;
+      background: var(--surface-2);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+    }
+    .stat-line strong { font-family: 'IBM Plex Mono', monospace; color: #C4A2FF; }
+
+    .cta-strip {
+      background: linear-gradient(135deg, #1B1530 0%, #141B29 100%);
+      border: 1px solid rgba(145, 70, 255, 0.35);
+      border-radius: 18px;
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .cta-strip h3 { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
+    .cta-strip p { font-size: 14px; color: var(--muted); max-width: 54ch; }
+
+    @media (max-width: 860px) {
+      .hero, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    Live interactive preview built for <strong id="bannerName">Streamer</strong> • Hosted for $0/mo (replaces paid Linktree + includes custom OBS widget & Discord/TG alerts)
+    <a href="https://vlad61758-eng.github.io/vibenode-demos/" target="_blank">See 8 more builds →</a>
+  </div>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="creator-row">
+          <div class="avatar" id="avatarInitial">S</div>
+          <div>
+            <div class="live-pill"><span class="live-dot"></span> LIVE STREAMER HUB</div>
+            <h1 id="creatorName">YourChannel</h1>
+          </div>
+        </div>
+        <p class="hero-sub" id="creatorBio">Streaming live gameplay, community nights, and tournament runs. Catch the schedule below, grab stream alerts on Discord/Telegram, or reach out for sponsorships.</p>
+        <div class="links-row">
+          <a id="twitchLink" href="https://twitch.tv" target="_blank" class="btn twitch">Watch on Twitch</a>
+          <a href="#sponsor" class="btn">Sponsor Media Kit</a>
+          <button class="btn" onclick="triggerAlert('tip')">Test Tip Alert</button>
+        </div>
+      </div>
+
+      <!-- Interactive OBS Browser-Source Overlay Preview -->
+      <div class="obs-card">
+        <div class="obs-head">
+          <div>OBS BROWSER SOURCE (1080p)</div>
+          <span>60 FPS READY</span>
+        </div>
+        <div class="goal-label">
+          <span>Monthly Stream Goal</span>
+          <span id="goalPct">34 / 50 Subs</span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" id="goalBar"></div></div>
+        <div class="alert-toast" id="alertToast">
+          <strong>Live Overlay Active</strong>
+          Click a button below to preview instant animated sub / tip alerts for OBS.
+        </div>
+        <div class="obs-sim-btns">
+          <button class="sim-btn" onclick="triggerAlert('sub')">+ New Sub</button>
+          <button class="sim-btn" onclick="triggerAlert('tip')">+ $10 Tip</button>
+          <button class="sim-btn" onclick="triggerAlert('raid')">+ Raid</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3" id="sponsor">
+      <div class="panel">
+        <h2>Weekly Stream Schedule</h2>
+        <div class="sched-row"><strong>Mon / Wed</strong><span>19:00 – 23:00 • Ranked</span></div>
+        <div class="sched-row"><strong>Friday</strong><span>20:00 – 01:00 • Community Games</span></div>
+        <div class="sched-row"><strong>Sunday</strong><span>17:00 – 21:00 • Variety / Co-op</span></div>
+      </div>
+
+      <div class="panel">
+        <h2>Sponsor & Brand Snapshot</h2>
+        <div class="stat-line"><span>Main Category</span><strong id="mainGame">Variety / FPS</strong></div>
+        <div class="stat-line"><span>Integration Slots</span><strong>Overlays + Shoutouts</strong></div>
+        <div class="stat-line"><span>Hosting Cost</span><strong>$0 / month</strong></div>
+      </div>
+
+      <div class="panel">
+        <h2>Auto Stream-Live Bot</h2>
+        <p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">Automatically pings your Discord & Telegram community the second you go live on Twitch — with custom thumbnail, game tag, and clickable watch button.</p>
+        <div class="stat-line"><span>Setup Time</span><strong>24–48 hours</strong></div>
+      </div>
+    </section>
+
+    <section class="cta-strip">
+      <div>
+        <h3>Want this customized with your real branding, OBS alerts & Discord bot?</h3>
+        <p>Fixed-price one-off build ($49–$120) — zero monthly subscriptions, 100% yours, delivered in 24–48h. Want something else instead (AI chat co-host, clips automation, custom tool)? Just reply!</p>
+      </div>
+      <a href="https://t.me/vlad256bak" target="_blank" class="btn twitch">Message Vlad on Telegram (@vlad256bak)</a>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = (params.get('name') || 'KairoPlays').replace(/[<>]/g, '').slice(0, 32);
+    const game = (params.get('game') || 'Valorant / FPS').replace(/[<>]/g, '').slice(0, 40);
+
+    document.title = `${name} — Creator Hub & Interactive OBS Overlay Demo`;
+    document.getElementById('bannerName').textContent = name;
+    document.getElementById('creatorName').textContent = name;
+    document.getElementById('avatarInitial').textContent = name.charAt(0).toUpperCase();
+    document.getElementById('mainGame').textContent = game;
+    document.getElementById('twitchLink').href = `https://www.twitch.tv/${encodeURIComponent(name.toLowerCase())}`;
+    document.getElementById('creatorBio').textContent =
+      `Official stream hub for ${name} (${game}). Live schedule, sponsor snapshot, custom OBS alerts, and instant Discord/Telegram go-live notifications.`;
+
+    let subs = 34;
+    function triggerAlert(kind) {
+      const toast = document.getElementById('alertToast');
+      if (kind === 'sub') {
+        subs = Math.min(50, subs + 1);
+        document.getElementById('goalPct').textContent = `${subs} / 50 Subs`;
+        document.getElementById('goalBar').style.width = `${Math.round((subs / 50) * 100)}%`;
+        toast.innerHTML = `<strong>NEW SUBSCRIBER • ${name}</strong>Alex_GG just subscribed (Tier 1)! Welcome to the squad!`;
+      } else if (kind === 'tip') {
+        toast.innerHTML = `<strong>NEW $10.00 TIP • ${name}</strong>"Love the ${game} streams — keep crushing it!"`;
+      } else {
+        toast.innerHTML = `<strong>INCOMING RAID (42 VIEWERS)</strong>Welcome raiders! Live chat celebration triggered in OBS.`;
+      }
+    }
+  </script>
+</body>
+</html>
