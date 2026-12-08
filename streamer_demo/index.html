@@ -357,15 +357,41 @@
     const params = new URLSearchParams(window.location.search);
     const name = (params.get('name') || 'KairoPlays').replace(/[<>]/g, '').slice(0, 32);
     const game = (params.get('game') || 'Valorant / FPS').replace(/[<>]/g, '').slice(0, 40);
+    const isKick = (params.get('platform') || '').toLowerCase() === 'kick';
 
-    document.title = `${name} — Creator Hub & Interactive OBS Overlay Demo`;
+    if (isKick) {
+      document.documentElement.style.setProperty('--twitch', '#53FC18');
+      document.documentElement.style.setProperty('--twitch-soft', 'rgba(83, 252, 24, 0.16)');
+      document.querySelectorAll('.btn.twitch').forEach(el => {
+        el.style.background = '#53FC18';
+        el.style.color = '#051503';
+        el.style.fontWeight = '800';
+      });
+      const av = document.querySelector('.avatar');
+      if (av) {
+        av.style.background = 'linear-gradient(135deg, #53FC18, #16A34A)';
+        av.style.color = '#041203';
+      }
+      const bLink = document.querySelector('.banner a');
+      if (bLink) bLink.style.color = '#53FC18';
+      const botP = document.querySelector('#sponsor .panel:last-child p');
+      if (botP) {
+        botP.textContent = 'Native Kick API bot that pings your Discord & Telegram community the second you go live on Kick.com — with custom thumbnail, category tag, and clickable watch button (no broken Twitch plugins).';
+      }
+    }
+
+    document.title = `${name} — ${isKick ? 'Kick ' : ''}Creator Hub & Interactive OBS Overlay Demo`;
     document.getElementById('bannerName').textContent = name;
     document.getElementById('creatorName').textContent = name;
     document.getElementById('avatarInitial').textContent = name.charAt(0).toUpperCase();
     document.getElementById('mainGame').textContent = game;
-    document.getElementById('twitchLink').href = `https://www.twitch.tv/${encodeURIComponent(name.toLowerCase())}`;
+    const profLink = document.getElementById('twitchLink');
+    profLink.href = isKick
+      ? `https://kick.com/${encodeURIComponent(name.toLowerCase())}`
+      : `https://www.twitch.tv/${encodeURIComponent(name.toLowerCase())}`;
+    if (isKick) profLink.textContent = `Watch ${name} on Kick.com ↗`;
     document.getElementById('creatorBio').textContent =
-      `Official stream hub for ${name} (${game}). Live schedule, sponsor snapshot, custom OBS alerts, and instant Discord/Telegram go-live notifications.`;
+      `Official ${isKick ? 'Kick.com ' : ''}stream hub for ${name} (${game}). Live schedule, sponsor snapshot, custom ${isKick ? 'Kick-native ' : ''}OBS alerts, and instant Discord/Telegram go-live notifications.`;
 
     let subs = 34;
     function triggerAlert(kind) {
