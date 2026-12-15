@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iРемонт Черкаси — Миттєвий розрахунок ремонту iPhone</title>
+  <style>
+    :root { --bg:#090d16; --card:#111827; --line:#1e293b; --acc:#3b82f6; --acc2:#10b981; --txt:#f8fafc; --mut:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:radial-gradient(circle at 80% 0%,#172554 0%,var(--bg) 55%); color:var(--txt); min-height:100vh; padding:24px 16px 64px; }
+    .wrap { max-width:880px; margin:0 auto; }
+    .pill { display:inline-flex; gap:8px; background:rgba(59,130,246,.16); border:1px solid rgba(59,130,246,.4); color:#93c5fd; padding:6px 14px; border-radius:999px; font-size:13px; font-weight:600; margin-bottom:16px; }
+    h1 { font-size:clamp(30px,5vw,46px); font-weight:800; letter-spacing:-.02em; margin-bottom:10px; }
+    h1 span { color:#60a5fa; }
+    .sub { color:var(--mut); font-size:16px; margin-bottom:22px; max-width:600px; line-height:1.55; }
+    .meta { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:26px; }
+    .chip { background:var(--card); border:1px solid var(--line); padding:10px 14px; border-radius:12px; font-size:14px; }
+    .card { background:rgba(17,24,39,.92); border:1px solid var(--line); border-radius:18px; padding:22px; margin-bottom:16px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    @media(max-width:680px){ .grid{ grid-template-columns:1fr; } }
+    label { display:block; font-size:13px; color:var(--mut); margin-bottom:6px; font-weight:600; }
+    select, input { width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:#0b1120; color:#fff; font-size:15px; margin-bottom:12px; }
+    .result { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:18px; border-radius:14px; background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.35); margin:10px 0 16px; }
+    .result strong { font-size:28px; color:#34d399; }
+    .btn { width:100%; padding:14px; border:none; border-radius:14px; background:linear-gradient(135deg,#3b82f6,#2563eb); color:#fff; font-weight:800; font-size:16px; cursor:pointer; }
+    .ok { display:none; margin-top:12px; padding:12px; border-radius:12px; background:rgba(59,130,246,.16); border:1px solid rgba(59,130,246,.45); color:#bfdbfe; font-size:14px; }
+    .foot { text-align:center; color:#64748b; font-size:12px; margin-top:18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="pill">★ 4.8 Google Maps (100 відгуків) · Центр Черкас · Демо онлайн-калькулятора</div>
+    <h1><span>iРемонт</span> — швидкий ремонт iPhone</h1>
+    <p class="sub">Оберіть модель і поломку — дізнайтеся орієнтовну ціну та час ремонту за 10 секунд і зафіксуйте знижку 10% через онлайн-запис.</p>
+    <div class="meta">
+      <div class="chip">📍 вул. Остафія Дашковича, 19, Черкаси</div>
+      <div class="chip">📞 073 155 1133</div>
+      <div class="chip">⚡ Ремонт від 30 хв + гарантія</div>
+    </div>
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label>Модель пристрою</label>
+          <select id="model" onchange="calc()">
+            <option value="1.0">iPhone 11 / 12</option>
+            <option value="1.25" selected>iPhone 13 / 13 Pro</option>
+            <option value="1.45">iPhone 14 / 14 Pro</option>
+            <option value="1.7">iPhone 15 / 15 Pro / 16</option>
+          </select>
+        </div>
+        <div>
+          <label>Що потрібно зробити?</label>
+          <select id="issue" onchange="calc()">
+            <option value="2400|40 хв">Заміна екрану / скла</option>
+            <option value="1200|30 хв">Заміна акумулятора (100%)</option>
+            <option value="1400|45 хв">Ремонт роз'єму зарядки</option>
+            <option value="1800|2 год">Чистка після потрапляння води</option>
+            <option value="0|15 хв">Безкоштовна діагностика</option>
+          </select>
+        </div>
+      </div>
+      <div class="result">
+        <div><div style="font-size:13px;color:#94a3b8">Орієнтовна вартість:</div><strong id="pr">3 000 грн</strong></div>
+        <div><div style="font-size:13px;color:#94a3b8">Час ремонту:</div><b id="tm" style="font-size:18px">~40 хв</b></div>
+      </div>
+      <div class="grid">
+        <input id="cname" placeholder="Ваше ім'я" />
+        <input id="cphone" placeholder="Ваш телефон / Telegram" />
+      </div>
+      <button class="btn" onclick="sendReq()">Записатися на ремонт (-10% онлайн)</button>
+      <div class="ok" id="ok"></div>
+    </div>
+    <div class="foot">Інтерактивне демо сайту + Telegram-бота для iРемонт (Черкаси).</div>
+  </div>
+  <script>
+    function calc(){
+      const m = Number(document.getElementById('model').value);
+      const [base, tm] = document.getElementById('issue').value.split('|');
+      const val = Number(base) === 0 ? 'Безкоштовно' : (Math.round(Number(base)*m/50)*50).toLocaleString('uk-UA') + ' грн';
+      document.getElementById('pr').textContent = val;
+      document.getElementById('tm').textContent = '~' + tm;
+    }
+    function sendReq(){
+      const mod = document.getElementById('model').selectedOptions[0].text;
+      const iss = document.getElementById('issue').selectedOptions[0].text;
+      const ph = document.getElementById('cphone').value.trim() || '073 XXX XXXX';
+      const box = document.getElementById('ok');
+      box.style.display = 'block';
+      box.innerHTML = '✅ <b>Демо-заявка готова!</b> У підключеній версії майстер миттєво отримує в Telegram: <i>' + mod + ' — ' + iss + ' (' + ph + ')</i>.';
+    }
+    calc();
+  </script>
+</body>
+</html>
