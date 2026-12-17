@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibeNode Studio — Custom Kick Overlays, Websites &amp; 4K AI Reels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07090D;
+      --surface: #0F131B;
+      --surface-2: #161C28;
+      --line: rgba(255, 255, 255, 0.1);
+      --ink: #F4F7FB;
+      --muted: #94A3B8;
+      --accent: #53FC18;
+      --accent-soft: rgba(83, 252, 24, 0.12);
+      --accent-glow: rgba(83, 252, 24, 0.28);
+      --gold: #FFD166;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(83, 252, 24, 0.08), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(255, 209, 102, 0.06), transparent 32%),
+        var(--bg);
+      color: var(--ink);
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .promo-ribbon {
+      display: none;
+      background: linear-gradient(90deg, rgba(83,252,24,0.16), rgba(0,229,160,0.14));
+      border-bottom: 1px solid rgba(83,252,24,0.4);
+      padding: 10px 18px;
+      text-align: center;
+      font-size: 13px;
+      color: #E7FFE0;
+    }
+    .promo-ribbon.active { display: block; }
+    .promo-ribbon code {
+      background: rgba(0,0,0,0.45);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+      margin: 0 4px;
+    }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 18px; letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 11px; height: 11px; border-radius: 3px;
+      background: var(--accent); box-shadow: 0 0 14px var(--accent);
+    }
+    .top-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .chip-link {
+      color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--line);
+      padding: 7px 13px; border-radius: 9px;
+      transition: all .15s ease;
+    }
+    .chip-link:hover { color: var(--ink); border-color: var(--accent); }
+
+    .hero { margin-bottom: 26px; }
+    .hero h1 {
+      font-size: clamp(28px, 4.4vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 760px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      margin-top: 12px; color: var(--muted); font-size: 15.5px; max-width: 660px;
+    }
+    .trust-row {
+      margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    .trust-pill {
+      font-family: 'IBM Plex Mono', monospace; font-size: 11.5px;
+      color: #D2DCEB; background: var(--surface); border: 1px solid var(--line);
+      padding: 5px 11px; border-radius: 999px;
+    }
+
+    .grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start;
+    }
+
+    .packages { display: grid; gap: 11px; }
+    .pkg {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      transition: border-color .16s ease, background .16s ease, transform .12s ease;
+    }
+    .pkg:hover { border-color: rgba(255,255,255,0.24); }
+    .pkg.selected {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, rgba(83,252,24,0.09), var(--surface));
+      box-shadow: 0 0 24px rgba(83,252,24,0.12);
+    }
+    .pkg-tag {
+      display: inline-block; font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--gold); background: rgba(255,209,102,0.13);
+      border: 1px solid rgba(255,209,102,0.35);
+      padding: 2px 7px; border-radius: 999px; margin-bottom: 5px;
+    }
+    .pkg h3 { font-size: 16px; font-weight: 700; }
+    .pkg p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .pkg-price { text-align: right; flex-shrink: 0; }
+    .pkg-price .old {
+      font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted);
+      text-decoration: line-through; display: none;
+    }
+    .pkg-price .old.show { display: block; }
+    .pkg-price .now {
+      font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 700; color: var(--accent);
+    }
+    .pkg-price .sub { font-size: 11px; color: var(--muted); }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      position: sticky; top: 18px;
+    }
+    .form-card h2 { font-size: 19px; margin-bottom: 4px; }
+    .form-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: flex; justify-content: space-between;
+      font-size: 12px; font-weight: 600; color: #CFD8E6; margin-bottom: 5px;
+    }
+    .field label span { color: var(--accent); font-family: 'IBM Plex Mono', monospace; font-size: 11px; }
+    .field input, .field textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color .15s ease;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--accent); }
+    .field textarea { min-height: 82px; resize: vertical; }
+    .promo-input-row { display: flex; gap: 8px; }
+    .promo-input-row input { text-transform: uppercase; font-family: 'IBM Plex Mono', monospace; font-weight: 700; letter-spacing: 0.06em; }
+    .apply-btn {
+      background: var(--surface-2); color: var(--ink); border: 1px solid var(--line);
+      border-radius: 10px; padding: 0 14px; font-weight: 700; font-size: 12.5px; cursor: pointer;
+    }
+    .apply-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .summary-box {
+      background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: 11px; padding: 12px 14px; margin: 14px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px;
+    }
+    .summary-box strong { font-family: 'IBM Plex Mono', monospace; font-size: 18px; color: var(--accent); }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--accent); color: #06090C;
+      border: none; border-radius: 11px;
+      padding: 13px 16px;
+      font-size: 14.5px; font-weight: 700; cursor: pointer;
+      transition: filter .15s ease, transform .12s ease;
+    }
+    .submit-btn:hover { filter: brightness(1.07); }
+    .submit-btn:active { transform: scale(0.985); }
+    .submit-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .status-msg {
+      margin-top: 12px; font-size: 13px; border-radius: 10px; padding: 11px 13px; display: none;
+    }
+    .status-msg.ok { display: block; background: rgba(83,252,24,0.12); border: 1px solid var(--accent); color: #E8FFE0; }
+    .status-msg.err { display: block; background: rgba(255,59,92,0.12); border: 1px solid #FF3B5C; color: #FFD2DA; }
+
+    /* Partner Referral Link Generator */
+    .partner-box {
+      margin-top: 28px;
+      background: linear-gradient(135deg, rgba(255,209,102,0.08), var(--surface));
+      border: 1px solid rgba(255,209,102,0.3);
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+    .partner-box h3 { font-size: 17px; color: var(--gold); margin-bottom: 6px; }
+    .partner-box p { font-size: 13.5px; color: #D4DDE9; max-width: 720px; }
+    .partner-gen {
+      margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    }
+    .partner-gen input {
+      background: var(--surface-2); border: 1px solid var(--line); color: var(--ink);
+      border-radius: 9px; padding: 9px 12px; font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px; font-weight: 700; text-transform: uppercase; width: 170px;
+    }
+    .partner-url {
+      flex: 1; min-width: 240px;
+      background: rgba(0,0,0,0.4); border: 1px solid var(--line);
+      border-radius: 9px; padding: 9px 12px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--accent);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .copy-btn {
+      background: var(--gold); color: #090B0E; border: none; border-radius: 9px;
+      padding: 9px 15px; font-weight: 700; font-size: 12.5px; cursor: pointer;
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .form-card { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div id="promoRibbon" class="promo-ribbon">
+    Partner Promo Code <code id="ribbonCode">BEEF25</code> applied — <strong>10% OFF</strong> unlocked on any package!
+  </div>
+
+  <div class="wrap">
+    <nav class="topbar">
+      <div class="brand"><span class="brand-dot"></span> VibeNode Studio</div>
+      <div class="top-links">
+        <a class="chip-link" href="../kick_preview_template/" target="_blank" rel="noopener">Try Live OBS Preview →</a>
+        <a class="chip-link" href="../reel_villa_miami/" target="_blank" rel="noopener">4K AI Reel Sample →</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <h1>Working preview <span>before you pay a cent.</span></h1>
+      <p>Custom Kick 2026 live OBS overlays, zero-monthly-fee creator hubs, local business websites, and 4K AI showcase reels. 100% async over email — no calls, 24–48h turnaround.</p>
+      <div class="trust-row">
+        <span class="trust-pill">✓ Preview First · Pay Only If You Love It</span>
+        <span class="trust-pill">✓ Flat One-Time Price · $0/mo Hosting</span>
+        <span class="trust-pill">✓ Async Email Only · No Calls</span>
+        <span class="trust-pill">✓ USDC / USDT / PayPal</span>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div class="packages" id="packageList">
+        <div class="pkg selected" data-id="kick_bundle" data-name="Kick OBS Overlay + Creator Hub" data-price="149">
+          <div>
+            <span class="pkg-tag">Most Popular</span>
+            <h3>Kick 2026 OBS Overlay + Creator Hub</h3>
+            <p>Live Kick alerts, follower milestone bar, 7TV/Kick chat widget + standalone sponsor hub replacing Linktree.</p>
+          </div>
+          <div class="pkg-price">
+            <span class="old">$149</span>
+            <div class="now">$149</div>
+            <div class="sub">one-time · $0/mo</div>
+          </div>
+        </div>
+
+        <div class="pkg" data-id="kick_overlay" data-name="Kick 2026 OBS Overlay" data-price="99">
+          <div>
+            <h3>Kick 2026 OBS Overlay (Lite)</h3>
+            <p>Single-URL transparent 1920×1080 OBS Browser Source with custom alerts, follower goal bar &amp; sound FX.</p>
+          </div>
+          <div class="pkg-price">
+            <span class="old">$99</span>
+            <div class="now">$99</div>
+            <div class="sub">one-time · $0/mo</div>
+          </div>
+        </div>
+
+        <div class="pkg" data-id="biz_website" data-name="Custom Local Business Website" data-price="199">
+          <div>
+            <h3>Custom Local Business Website</h3>
+            <p>Mobile-first site with instant quote calculator, click-to-call/SMS booking, and free hosting forever.</p>
+          </div>
+          <div class="pkg-price">
+            <span class="old">$199</span>
+            <div class="now">$199</div>
+            <div class="sub">one-time · $0/mo</div>
+          </div>
+        </div>
+
+        <div class="pkg" data-id="ai_video" data-name="4K AI Cinema Promo / Listing Film" data-price="250">
+          <div>
+            <h3>4K AI Cinema Promo / Listing Film</h3>
+            <p>Photorealistic 9:16 + 16:9 showcase reel crafted from your photos/renders for Reels, TikTok &amp; ads.</p>
+          </div>
+          <div class="pkg-price">
+            <span class="old">$250</span>
+            <div class="now">$250</div>
+            <div class="sub">per film · 24–48h</div>
+          </div>
+        </div>
+
+        <div class="pkg" data-id="custom" data-name="Custom Bot / Automation / Tool" data-price="149">
+          <div>
+            <h3>Custom Bot / Script / Automation</h3>
+            <p>Telegram/Kick bots, scrapers, or custom creator tools scoped cleanly over email.</p>
+          </div>
+          <div class="pkg-price">
+            <span class="old">$149</span>
+            <div class="now">$149</div>
+            <div class="sub">starting flat</div>
+          </div>
+        </div>
+      </div>
+
+      <form class="form-card" id="orderForm">
+        <h2>Request Your Free Preview</h2>
+        <p class="form-sub">Drop your details below — Vlad builds your working preview within 24–48h. Zero payment upfront.</p>
+
+        <div class="field">
+          <label for="fName">Your Name or Channel</label>
+          <input id="fName" name="client_name" required placeholder="e.g. IronForgeTV or Apex Detailing" />
+        </div>
+
+        <div class="field">
+          <label for="fEmail">Email (for preview delivery)</label>
+          <input id="fEmail" name="client_email" type="email" required placeholder="you@gmail.com" />
+        </div>
+
+        <div class="field">
+          <label for="fChannel">Kick / Business Link (optional)</label>
+          <input id="fChannel" name="channel_url" placeholder="https://kick.com/yourname" />
+        </div>
+
+        <div class="field">
+          <label for="fPromo">Referral / Promo Code <span id="promoHint">10% OFF with partner code</span></label>
+          <div class="promo-input-row">
+            <input id="fPromo" name="promo_code" placeholder="e.g. BEEF25" maxlength="24" />
+            <button type="button" class="apply-btn" id="applyPromoBtn">Apply</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fDetails">Colors, Widgets &amp; Notes</label>
+          <textarea id="fDetails" name="details" placeholder="Tell us your color vibe, game/niche, goal target, or social links..."></textarea>
+        </div>
+
+        <div class="summary-box">
+          <div>
+            <div id="sumPkg" style="font-weight:700;">Kick OBS Overlay + Creator Hub</div>
+            <div id="sumNote" style="font-size:11.5px;color:var(--muted);">Pay only after you love the live preview</div>
+          </div>
+          <strong id="sumPrice">$149</strong>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Request Free Working Preview →</button>
+        <div id="statusMsg" class="status-msg"></div>
+      </form>
+    </div>
+
+    <!-- Partner Referral Link Generator -->
+    <section class="partner-box">
+      <h3>Partner Program — Earn 25% Cash / USDC Per Referral</h3>
+      <p>Send a friend your personal link or promo code below. They automatically get <strong>10% OFF</strong> any package, and the moment their order is paid, you get <strong>25% cash/USDC</strong> (e.g. $33.50 on a $134 bundle or $56.25 on a $225 video — no cap).</p>
+      <div class="partner-gen">
+        <input id="partnerCodeInput" value="BEEF25" maxlength="20" aria-label="Partner code" />
+        <div class="partner-url" id="partnerUrlBox">https://vlad61758-eng.github.io/vibenode-demos/order/?ref=BEEF25</div>
+        <button type="button" class="copy-btn" id="copyPartnerBtn">Copy My Link</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+  (() => {
+    "use strict";
+    const API_ENDPOINT = "https://13-50-13-247.sslip.io/public/referral-order";
+    const PORTAL_BASE = "https://vlad61758-eng.github.io/vibenode-demos/order/";
+
+    let selectedPkg = { id: "kick_bundle", name: "Kick OBS Overlay + Creator Hub", basePrice: 149 };
+    let activeCode = "";
+
+    const q = new URLSearchParams(window.location.search);
+    const urlRef = (q.get("ref") || q.get("code") || q.get("promo") || "").replace(/[^A-Za-z0-9_-]/g, "").toUpperCase().slice(0, 24);
+
+    const promoInput = document.getElementById("fPromo");
+    const ribbon = document.getElementById("promoRibbon");
+    const ribbonCode = document.getElementById("ribbonCode");
+    const promoHint = document.getElementById("promoHint");
+
+    function updatePrices() {
+      const hasDiscount = activeCode.length >= 3;
+      document.querySelectorAll(".pkg").forEach(card => {
+        const base = parseInt(card.dataset.price, 10);
+        const now = hasDiscount ? Math.round(base * 0.90) : base;
+        card.querySelector(".old").classList.toggle("show", hasDiscount);
+        card.querySelector(".now").textContent = `$${now}`;
+      });
+      const finalSum = hasDiscount ? Math.round(selectedPkg.basePrice * 0.90) : selectedPkg.basePrice;
+      document.getElementById("sumPkg").textContent = selectedPkg.name;
+      document.getElementById("sumPrice").textContent = `$${finalSum}`;
+      document.getElementById("sumNote").textContent = hasDiscount
+        ? `10% OFF applied via ${activeCode} · Preview before payment`
+        : "Pay only after you love the live preview";
+      ribbon.classList.toggle("active", hasDiscount);
+      if (hasDiscount) {
+        ribbonCode.textContent = activeCode;
+        promoHint.textContent = `✓ ${activeCode} active (-10%)`;
+      } else {
+        promoHint.textContent = "10% OFF with partner code";
+      }
+    }
+
+    function applyCode(val) {
+      activeCode = (val || "").replace(/[^A-Za-z0-9_-]/g, "").toUpperCase().slice(0, 24);
+      promoInput.value = activeCode;
+      updatePrices();
+    }
+
+    document.querySelectorAll(".pkg").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".pkg").forEach(c => c.classList.remove("selected"));
+        card.classList.add("selected");
+        selectedPkg = {
+          id: card.dataset.id,
+          name: card.dataset.name,
+          basePrice: parseInt(card.dataset.price, 10),
+        };
+        updatePrices();
+      });
+    });
+
+    document.getElementById("applyPromoBtn").addEventListener("click", () => applyCode(promoInput.value));
+    promoInput.addEventListener("change", () => applyCode(promoInput.value));
+
+    // Partner link generator
+    const partnerIn = document.getElementById("partnerCodeInput");
+    const partnerUrlBox = document.getElementById("partnerUrlBox");
+    function refreshPartnerUrl() {
+      const code = (partnerIn.value || "YOURCODE").replace(/[^A-Za-z0-9_-]/g, "").toUpperCase().slice(0, 20) || "YOURCODE";
+      partnerUrlBox.textContent = `${PORTAL_BASE}?ref=${code}`;
+    }
+    partnerIn.addEventListener("input", refreshPartnerUrl);
+    document.getElementById("copyPartnerBtn").addEventListener("click", async (e) => {
+      try {
+        await navigator.clipboard.writeText(partnerUrlBox.textContent);
+        e.target.textContent = "Copied!";
+        setTimeout(() => { e.target.textContent = "Copy My Link"; }, 1800);
+      } catch (_) {}
+    });
+
+    // Submit directly to AWS 24/7 server -> instant Telegram alert to Vlad with promo attribution!
+    const form = document.getElementById("orderForm");
+    const statusMsg = document.getElementById("statusMsg");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      applyCode(promoInput.value);
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending preview request...";
+      statusMsg.className = "status-msg";
+
+      const payload = {
+        package_id: selectedPkg.id,
+        promo_code: activeCode,
+        client_name: document.getElementById("fName").value.trim(),
+        client_email: document.getElementById("fEmail").value.trim(),
+        channel_url: document.getElementById("fChannel").value.trim(),
+        details: document.getElementById("fDetails").value.trim(),
+      };
+
+      try {
+        const res = await fetch(API_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.detail || "Could not submit order.");
+        statusMsg.className = "status-msg ok";
+        statusMsg.innerHTML = `<strong>Request received (${data.order_id})!</strong><br>Vlad will email your custom working preview to <strong>${payload.client_email}</strong> within 24–48h.${data.promo_applied ? ` Partner code <strong>${data.promo_applied}</strong> locked in ($${data.final_price_usd}).` : ""}`;
+        form.reset();
+        if (activeCode) promoInput.value = activeCode;
+      } catch (err) {
+        const mailBody = encodeURIComponent(
+          `Package: ${selectedPkg.name}\nPromo Code: ${activeCode || "None"}\nName: ${payload.client_name}\nChannel: ${payload.channel_url}\nNotes: ${payload.details}`
+        );
+        statusMsg.className = "status-msg err";
+        statusMsg.innerHTML = `Quick fallback: <a href="mailto:vlad61758@gmail.com?subject=${encodeURIComponent("Preview Request — " + selectedPkg.name + (activeCode ? " [" + activeCode + "]" : ""))}&body=${mailBody}" style="color:#FFD166;font-weight:700;">click here to email your request directly</a>.`;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Request Free Working Preview →";
+      }
+    });
+
+    if (urlRef) {
+      applyCode(urlRef);
+      partnerIn.value = urlRef;
+      refreshPartnerUrl();
+    } else {
+      updatePrices();
+      refreshPartnerUrl();
+    }
+  })();
+  </script>
+</body>
+</html>
