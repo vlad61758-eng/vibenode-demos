@@ -245,8 +245,9 @@
     <nav class="topbar">
       <div class="brand"><span class="brand-dot"></span> VibeNode Studio</div>
       <div class="top-links">
-        <a class="chip-link" href="../kick_preview_template/" target="_blank" rel="noopener">Try Live OBS Preview →</a>
-        <a class="chip-link" href="../reel_villa_miami/" target="_blank" rel="noopener">4K AI Reel Sample →</a>
+        <a class="chip-link" href="../kick_preview_template/" target="_blank" rel="noopener">Live OBS Preview →</a>
+        <a class="chip-link" href="../ugc_ad_showcase/" target="_blank" rel="noopener">AI UGC Ad Sample →</a>
+        <a class="chip-link" href="../reel_villa_miami/" target="_blank" rel="noopener">4K Real Estate Reel →</a>
       </div>
     </nav>
 
@@ -297,6 +298,19 @@
             <span class="old">$199</span>
             <div class="now">$199</div>
             <div class="sub">one-time · $0/mo</div>
+          </div>
+        </div>
+
+        <div class="pkg" data-id="ugc_pack" data-name="AI UGC Video Ad Pack (5 Hooks)" data-price="299">
+          <div>
+            <span class="pkg-tag">Best for Brands</span>
+            <h3>AI UGC Video Ad Pack (5 Hooks)</h3>
+            <p>5 realistic 9:16 talking-head TikTok/Reels ads for your product with native voiceover &amp; captions — $0 actor fees, 48h delivery.</p>
+          </div>
+          <div class="pkg-price">
+            <span class="old">$299</span>
+            <div class="now">$299</div>
+            <div class="sub">5 videos · 48h</div>
           </div>
         </div>
 
@@ -393,6 +407,19 @@
 
     const q = new URLSearchParams(window.location.search);
     const urlRef = (q.get("ref") || q.get("code") || q.get("promo") || "").replace(/[^A-Za-z0-9_-]/g, "").toUpperCase().slice(0, 24);
+    const urlPkg = (q.get("pkg") || "").trim().toLowerCase();
+    if (urlPkg) {
+      const targetCard = document.querySelector(`.pkg[data-id="${urlPkg}"]`);
+      if (targetCard) {
+        document.querySelectorAll(".pkg").forEach(c => c.classList.remove("selected"));
+        targetCard.classList.add("selected");
+        selectedPkg = {
+          id: targetCard.dataset.id,
+          name: targetCard.dataset.name,
+          basePrice: parseInt(targetCard.dataset.price, 10),
+        };
+      }
+    }
 
     const promoInput = document.getElementById("fPromo");
     const ribbon = document.getElementById("promoRibbon");
