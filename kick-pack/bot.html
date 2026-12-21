@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>KickForge • Stream stylist</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#303640;--muted:#abb4c4;--green:#60f83d;--ink:#f3f6fb}
+body{margin:0;color:var(--ink);background:#0d1015;font:16px/1.45 'Segoe UI',system-ui,sans-serif}
+button,input,a{font:inherit;color:inherit}
+button,a{cursor:pointer;transition:background .14s,color .14s}
+button{padding:0;border:none;background:none}
+a{text-underline-offset:4px}
+button:hover,a:hover{color:var(--green)}
+:focus-visible{outline:3px solid #7fdfff;outline-offset:3px}
+header,main,footer{width:min(1180px,92%);margin:auto}
+header,footer,.row,.fields,.bar,form,.actions,.options{display:flex;align-items:center;gap:12px}
+header,footer,.row,.bar{justify-content:space-between}
+header{padding:24px 0;border-bottom:1px solid var(--line)}
+.wordmark{display:flex;align-items:center;gap:10px;font:900 italic 21px Arial;letter-spacing:-1px;text-decoration:none}
+.wordmark svg{width:27px;fill:var(--green)}
+#lang{border:1px solid var(--line);font-weight:600;padding:6px 12px;border-radius:7px;font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(365px,1fr);align-items:stretch;gap:5%;margin:clamp(30px,6vh,76px) auto}
+h1{font-size:clamp(33px,3.6vw,54px);line-height:1.04;letter-spacing:-.048em;margin:0 0 12px}
+p{margin:0}
+.muted,footer,.note{color:var(--muted);font-size:14px}
+.fields{justify-content:space-between;margin:24px 0 12px}
+.handle,form{border:1px solid #414754;border-radius:9px;background:#11151c}
+.handle{display:flex;align-items:center;gap:6px;color:var(--muted);padding:0 12px;font:16px Consolas,monospace;max-width:51%}
+input{background:none;border:none;padding:10px 0;min-width:0;color:white;width:100%}
+.handle input{max-width:175px}
+.actions{gap:0;background:#1d222b;padding:3px;border-radius:8px}
+.actions button{padding:7px 12px;font-size:14px;font-weight:600;border-radius:6px}
+.actions button[aria-pressed=true]{background:#394251;color:white}
+#screen{position:relative;aspect-ratio:16/9;overflow:hidden;container-type:inline-size;border-radius:12px;box-shadow:0 12px 30px #0003;background:var(--bg);font:bold 1em Arial,sans-serif}
+#art{position:absolute;inset:0;width:100%;height:100%}
+.panel{position:absolute;background:var(--bg);border:1px solid color-mix(in srgb,var(--tone) 60%,transparent);border-radius:.8cqw;padding:1cqw 1.6cqw;font-size:1.55cqw;color:white}
+.call{left:2.6%;top:4%;font-size:2.4cqw;color:var(--tone);text-transform:uppercase;max-width:54%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.goal{right:2.6%;top:4%;width:29%}
+.goal div{height:.6cqw;margin-top:.5cqw;background:linear-gradient(90deg,var(--tone),var(--second) 68%,#ffffff33 68%)}
+.cam{position:absolute;left:2.6%;bottom:5%;width:25%;height:27%;border:2px solid var(--tone);border-radius:.9cqw;background:#0b122244;box-shadow:0 0 2cqw color-mix(in srgb,var(--tone) 35%,transparent);display:grid;place-items:center}
+.cam svg{width:22%;color:#fffc}
+.cam span{position:absolute;bottom:-1cqw;font-size:1.5cqw;padding:.35cqw 1cqw;border-radius:.5cqw;background:var(--tone);color:#101015;max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.social{right:2.6%;bottom:5%}
+.social b{color:var(--tone);margin-right:1cqw}
+#soon{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 12% 10%,color-mix(in srgb,var(--tone) 22%,transparent),transparent 60%),radial-gradient(ellipse at 90% 90%,color-mix(in srgb,var(--second) 20%,transparent),transparent 65%),linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px),var(--bg);background-size:auto,auto,4cqw 4cqw,4cqw 4cqw,auto}
+.title{text-align:center;padding:4cqw 7cqw;text-transform:uppercase;letter-spacing:.15em;color:var(--tone);font-size:1.7cqw;box-shadow:0 0 4cqw #0006}
+.title strong{display:block;font-size:6cqw;letter-spacing:.04em;color:white;margin:1cqw 0}
+.title time{font:bold 5cqw Consolas,monospace}
+[hidden]{display:none!important}
+.bar{margin:15px 0 8px;flex-wrap:wrap;gap:4px}
+#themes{display:flex;gap:2px}
+#themes button{width:29px;height:36px;display:grid;place-items:center;border-radius:6px}
+#themes button:before{content:'';width:19px;height:19px;background:var(--sw);border-radius:50%}
+#themes button[aria-pressed=true]:before{outline:1.5px solid var(--sw);outline-offset:3px}
+#themes button:hover{background:#333842}
+.note{font-size:13px;line-height:1.5}
+aside{min-width:0;display:flex;flex-direction:column;background:#171c24;border:1px solid var(--line);border-radius:18px}
+.row,.base{padding:17px 21px}
+.row{border-bottom:1px solid var(--line)}
+.row strong{display:flex;gap:10px;align-items:center}
+.row svg{width:28px;color:var(--green)}
+#reset{font-size:14px;color:#bdc7d3;text-decoration:underline;text-underline-offset:4px}
+#log{height:196px;flex:auto;overflow-y:auto;overscroll-behavior:contain;padding:18px 20px 5px;scrollbar-width:thin;overflow-wrap:anywhere}
+#log p{margin-bottom:12px;max-width:96%;font-size:16px;white-space:pre-line}
+#log:has(>p:only-child){max-height:max-content}
+aside:has(#log>p:only-child){align-self:start}
+#log p.me{background:#2b3546;width:fit-content;margin-left:auto;padding:7px 13px;border-radius:14px 14px 2px 14px}
+#log a{display:block;color:var(--green);margin:6px 0}
+.inputs{padding:12px 20px 18px}
+.options{flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.options button{border:1px solid #424d5e;font-size:14px;border-radius:16px;padding:6px 11px;color:#e0e8f4}
+.options button:hover{border-color:var(--green)}
+form{padding:4px 6px 4px 13px}
+form button{border-radius:7px;background:#34404e;padding:7px;display:flex;flex:none}
+form button svg{width:21px}
+.base{border-top:1px solid var(--line)}
+#buy{background:var(--green);color:#091207;display:block;text-align:center;padding:13px;font-weight:750;border-radius:9px;text-decoration:none}
+#buy:hover{background:#94ff7c}
+.base p{text-align:center;margin:8px auto 0}
+footer{border-top:1px solid var(--line);padding:18px 0 32px;flex-wrap:wrap}
+@media(max-width:900px){
+ main{grid-template-columns:minmax(0,1fr);gap:20px;margin:22px auto}header,main,footer{max-width:655px}
+ header{padding:14px 0}.fields{margin:14px 0 10px}.row,.base{padding:13px 15px}#log{height:226px;padding:13px 15px 0}
+ .inputs{padding:10px 14px}.bar{margin:8px 0 3px}.note{font-size:12px}
+}
+@media(max-width:520px){
+ h1{font-size:30px;margin-bottom:6px}.actions button{padding:7px 8px;font-size:13px}.handle{flex:1;min-width:0}
+ .bar{gap:0}#themeName{font-size:14px;width:100%}#themes{justify-content:space-between;width:100%}#themes button{height:35px}
+ .options{gap:6px}.options button{padding:6px 9px}.fields{gap:6px}.wordmark{font-size:18px}
+}
+</style>
+<header>
+ <a class="wordmark store" href="https://vlad61758-eng.github.io/vibenode-demos/kick-pack/"><svg viewBox="0 0 32 30" aria-hidden="true"><path d="M0 29 6 1h8l-2 10L23 1h9L17 15l10 14H16l-6-10-2 10Z"/></svg>KICKFORGE PRO</a>
+ <button id="lang">Українська</button>
+</header>
+<main>
+ <section>
+  <h1 id="heading">Find your stream look</h1>
+  <p class="muted" id="subtitle"></p>
+  <div class="fields">
+   <label class="handle">@<input id="nick" maxlength="25" autocomplete="off" spellcheck="false"></label>
+   <div class="actions"><button id="live" aria-pressed="true">Live HUD</button><button id="intro" aria-pressed="false">Starting Soon</button></div>
+  </div>
+  <div id="screen">
+   <div id="hud">
+    <svg id="art" viewBox="0 0 800 450" aria-hidden="true">
+     <defs>
+      <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#182455"/><stop offset=".41" stop-color="#a468b2"/><stop offset=".71" stop-color="#ffad81"/><stop offset="1" stop-color="#ffe09b"/></linearGradient>
+      <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#f9ab93"/><stop offset=".3" stop-color="#b375ab"/><stop offset="1" stop-color="#413e81"/></linearGradient>
+      <linearGradient id="light" x2="0" y2="1"><stop stop-color="#fffddd"/><stop offset="1" stop-color="#ffcf8f"/></linearGradient>
+      <path id="pine" d="M0 0 -4 -3 -4 -19 -22 -17 -11 -32 -21 -30 -7 -49 -17 -46 -6 -64 -12 -63 -3 -77 -8 -75 0 -102 8 -74 4 -77 14 -60 8 -62 19 -44 11 -47 23 -25 12 -29 23 -15 4 -18 4 0Z"/>
+     </defs>
+     <path fill="url(#sky)" d="M0 0H800V330H0Z"/>
+     <g fill="#ffdcc3" opacity=".42"><path d="M30 128h236l-68-6 15-3-88-9 27 8-122 10M462 144h338v-24l-173 5 47 6-163 6 58 2zM239 171h131l-42-3 28-2-56-2z"/></g>
+     <circle cx="473" cy="214" r="80" fill="#ffcc7c" opacity=".18"/><circle cx="473" cy="214" r="63" fill="url(#light)"/>
+     <path fill="#aa6996" d="m0 190 104-28 100 54 60-28 100 59 32-13 59 25 76-53 22 6 95-52 152 46v120H0Z"/>
+     <path fill="#65538d" d="m0 155 76 36 119-62 55 51 13-1 70 70 50 18 34 28 95-38 49-35 34 5 104-91 101 47v132H0Z"/>
+     <path fill="#e491a4" d="m195 129 55 51 13-1 70 70-79-51-20-6-17-25 4 19zM699 136l-104 91 41-21 16-19 6 7z"/>
+     <path fill="#413c77" d="M0 184 74 203 126 177 258 258 356 293 441 304 521 284 610 245 654 243 800 172V319H0Z"/>
+     <path fill="url(#lake)" d="M0 302H800V450H0Z"/>
+     <path fill="#ffecb5" opacity=".8" d="M396 305h153l-64 3 37 4-81 3 59 3-19 3 67 5-132 2 52-5-55-3 20-4-49-5 74-3zM423 334h112l-75 4zm-25 15h162l-97 4zm43 12h68l-24 4z"/>
+     <path fill="#29285b" d="m0 242 122-3 90 48 67 2 56 22-335 15zM800 249l-114 12-54 32-94 18 262 7Z"/>
+     <path fill="#151a3b" d="M0 279 190 334 255 376 363 401 509 450H0ZM800 257 744 290 692 306 671 329 577 363 800 405Z"/>
+     <g id="trees" fill="#121833"></g>
+     <path fill="#0b1125" d="M800 327 720 368 689 381 644 388 627 411 513 450H800ZM0 327 211 382 265 418 340 450H0Z"/>
+     <path stroke="#2c2249" stroke-width="2.3" fill="none" d="M352 167q8-1 11 6 3-8 13-9m6-14q6 0 8 5 3-5 8-6m-2 40q5 0 7 4 2-5 7-6"/>
+    </svg>
+    <div class="panel call" data-handle></div>
+    <div class="panel goal">FOLLOWER GOAL<div></div></div>
+    <div class="cam"><svg aria-hidden="true" viewBox="0 0 32 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="1" y="4" width="19" height="16" rx="3"/><path d="M20 10 30 5V19L20 14Z"/></svg><span data-handle></span></div>
+    <div class="panel social"><b>KICK</b>/<span data-handle></span></div>
+   </div>
+   <div id="soon" hidden><div class="panel title"><span data-handle></span> • LIVE ON KICK<strong>Starting soon</strong><time>05:00</time></div></div>
+  </div>
+  <div class="bar"><strong id="themeName"></strong><div id="themes"></div></div>
+  <p class="note" id="caption"></p>
+ </section>
+ <aside>
+  <div class="row"><strong><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M16 3v6M4 19H1m27 0h3"/><rect x="5" y="9" width="22" height="18" rx="6"/><path d="M12 15v6m8-6v6"/></svg><span id="bot"></span></strong><button id="reset"></button></div>
+  <div id="log" role="log" aria-live="polite"></div>
+  <div class="inputs"><div class="options" id="choices"></div>
+   <form><input id="query" maxlength="240" autocomplete="off" required><button id="send"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></button></form>
+  </div>
+  <div class="base"><a id="buy" rel="noreferrer" target="_blank"></a><p id="terms" class="note"></p></div>
+ </aside>
+</main>
+<footer><a class="store" id="details" href="https://vlad61758-eng.github.io/vibenode-demos/kick-pack/"></a><a id="contact" href="mailto:vlad61758@gmail.com?subject=KickForge%20PRO"></a></footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const ref = (params.get('ref') || '').toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,24);
+const suffix = ref.length >= 3 ? '?ref='+ref : '';
+const price = (suffix ? '17.10' : '19')+' USDT';
+$('buy').href = 'https://13-50-13-247.sslip.io/kickforge/'+suffix;
+document.querySelectorAll('.store').forEach(link => link.href += suffix);
+let uk = (params.get('lang') || navigator.language).startsWith('uk');
+const t = (en,ua) => uk ? ua : en;
+const looks = [
+  ['Kick Neon Pulse','#53FC18','#00E5FF','#090D0B',/kick|green|neon|неон|зелен/,'Bright green keeps your channel name visible against dark games.','Зелений колір виділяє нік у темних іграх.'],
+  ['Cyberpunk Tokyo','#FF2A85','#00F0FF','#0A0614',/cyber|tokyo|pink|synth|кіберпанк|рожев|токіо/,'Pink and cyan echo the lighting of a futuristic city.','Рожевий і блакитний нагадують вогні нічного міста.'],
+  ['Valorant / FPS Tactical','#FF4655','#ECE8E1','#0F1419',/fps|valorant|pubg|fortnite|apex|\bcs[2: ]|counter|warzone|shooter|call of duty|overwatch|шутер|кс2|валорант|пабг/,'The red camera outline is easy to spot during fast matches.','Червону рамку камери добре видно під час швидких матчів.'],
+  ['WoW Obsidian Gold','#E2B45A','#FF7B29','#0B0A08',/wow|warcraft|mmo|rpg|fantasy|gold|dota|league of legends|elden ring|золот|фентез|дота/,'Gold accents suit fantasy worlds and RPG menus.','Золоті акценти пасують до фентезі та меню RPG.'],
+  ['GTA Vice Sunset','#FF6B9D','#FFB347','#120817',/gta|vice|sunset|roleplay|racing|forza|гта|перегон/,'A warm sunset palette works well for city drives.','Теплі кольори заходу сонця пасують міським перегонам.'],
+  ['Cozy Pastel Lo-Fi','#F4A28C','#9AD1B8','#16141A',/cozy|chill|lo-?fi|stardew|minecraft|asmr|pastel|music|затиш|чил|майнкрафт|музик|пастел/,'Soft peach tones suit a relaxed stream.','М’які персикові тони пасують до спокійного ефіру.'],
+  ['Minimalist Glass Pro','#38BDF8','#A78BFA','#080B12',/irl|just chat|chatting|talk|podcast|glass|розмов|спілку|подкаст/,'Cool blue accents keep the focus on your camera.','Холодні блакитні акценти залишають камеру в центрі уваги.'],
+  ['Crimson Anime Sakuga','#FF1E3C','#FFFFFF','#0B0709',/anime|crimson|genshin|manga|аніме|ман[гґ]а/,'Crimson and white pick up the contrast of anime artwork.','Червоний і білий підкреслюють контраст графіки аніме.'],
+  ['Arctic Frost Ice','#22D3EE','#E0F2FE','#071018',/arctic|frost|ice\b|blue|winter|зим|криж|блакит|синій/,'Icy blue works well over cool, snowy backgrounds.','Крижаний блакитний пасує зимовим пейзажам.'],
+  ['Obsidian Monochrome','#FFFFFF','#A1A1AA','#070708',/mono|minimal|black|white|clean|мінімал|моно|чорн|біл/,'White edges keep the overlay neutral when your game changes.','Білі контури легко поєднати з різними іграми.']
+];
+let current = 0;
+function choose(i) {
+  current = i;
+  const [name,accent,second,bg] = looks[i];
+  $('themeName').textContent = name;
+  for (const [key,value] of Object.entries({tone:accent,second,bg})) $('screen').style.setProperty('--'+key,value);
+  Array.from($('themes').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+}
+for (const [i,[name,accent]] of looks.entries()){
+  const b = document.createElement('button');
+  b.title=name;
+  b.setAttribute('aria-label',name);
+  b.style.setProperty('--sw',accent);
+  b.onclick=()=>choose(i);
+  $('themes').append(b);
+}
+for (let i=0;i<72;i++){
+  const tree=document.createElementNS('http://www.w3.org/2000/svg','use');
+  const d=i%36, x=i<36? d*6:800-d*4;
+  tree.setAttribute('href','#pine');
+  tree.setAttribute('transform','translate('+x+' '+(300+d*(i<36?2.5:1.65))+') scale('+((1.2-d/32)*(.6+Math.sin(i*37)**2))+')');
+  $('trees').append(tree);
+}
+function scene(intro){
+  $('hud').hidden=intro;
+  $('soon').hidden=!intro;
+  $('live').setAttribute('aria-pressed',!intro);
+  $('intro').setAttribute('aria-pressed',intro);
+}
+$('intro').onclick=()=>scene(true);
+$('live').onclick=()=>scene(false);
+function channel(){
+  return $('nick').value.trim().replace(/^@/,'').replace(/[^\p{L}\p{N}_-]/gu,'').slice(0,24);
+}
+function nickname(){
+  document.querySelectorAll('[data-handle]').forEach(el=>el.textContent=channel()||'YourName');
+}
+$('nick').oninput=nickname;
+$('nick').onchange=()=>{$('nick').value=channel(); nickname()};
+function show(text,me=false,action=''){
+  const p=document.createElement('p');
+  p.textContent=text;
+  if (me) p.className='me';
+  if (action) {
+    const a=document.createElement('a');
+    const custom=action==='custom';
+    a.textContent=custom?t('Draft a custom request','Підготувати лист із запитом'):t('Email support','Написати в підтримку');
+    const body=custom?t('I’m interested in the $149 custom build.','Мене цікавить індивідуальний дизайн за $149.')+
+      '\n'+t('Channel','Канал')+' — '+channel()+'\n'+t('Favorite theme','Обрана тема')+' — '+looks[current][0]+'\n'+t('Game and requests','Гра й побажання')+' — ':'';
+    a.href=$('contact').href+(custom?'%20custom':'%20support')+'&body='+encodeURIComponent(body);
+    p.append(a);
+  }
+  $('log').append(p);
+  while($('log').children.length>30) $('log').firstChild.remove();
+  $('log').scrollTop=$('log').scrollHeight;
+}
+const prompts={
+  fps:['FPS','Шутери'], rpg:['RPG','RPG'], chill:['Cozy','Затишний'], talk:['Just Chatting','Спілкування'], gta:['GTA','GTA'],
+  pack:['What’s included?','Що в пакеті?'], cost:['Price','Ціна'], setup:['OBS setup','Як налаштувати?'],
+  custom:['Custom design','Свій дизайн'], help:['Order help','Підтримка'], chat:['Live chat?','Живий чат?'],
+  other:['Another look','Інша тема'], start:['Pick a game','Вибрати гру'], intro:['Starting Soon','Заставка']
+};
+function buttons(ids){
+  $('choices').replaceChildren();
+  for(const key of ids.split(' ')){
+    const b=document.createElement('button');
+    b.textContent=t(...prompts[key]);
+    b.dataset.key=key;
+    b.onclick=()=>reply(b.textContent,key);
+    $('choices').append(b);
+  }
+}
+function greet(){
+  show(t('What do you stream? Pick a category or type your game. I’ll suggest a theme and show it with your channel name.','Що ти стримиш? Обери категорію або напиши назву гри. Я підберу тему й покажу її з твоїм ніком.'));
+  buttons('fps rpg chill talk gta pack cost custom help');
+}
+function reply(text,key=''){
+  const q=text.toLowerCase().trim();
+  if(!q) return;
+  show(text,true);
+  const forced={fps:2,rpg:3,gta:4,chill:5,talk:6,other:(current+1)%looks.length};
+  const i=forced[key]??looks.findIndex(l=>l[4].test(q));
+  buttons('start pack setup cost custom help');
+  if(key==='start') return greet();
+  if(key==='help'||/\bpaid\b|sent (the )?(payment|usdt)|lost|missing|refund|didn.t receive|support|failed|плати[вл]|оплачено|не прий|загуб|повернен|підтрим|помилк/.test(q)){
+    document.querySelector('.base').hidden=true;
+    show(t('If you paid, reopen your private order page. Don’t pay again. If it’s missing or stuck, email support with the time and amount. Keep your private link and wallet secrets private.','Якщо оплату вже надіслано, відкрий приватну сторінку замовлення. Не плати повторно. Якщо сторінка загубилась або статус не змінюється, напиши в підтримку час і суму. Не передавай приватне посилання чи ключі.'),false,'help');
+    buttons('start pack');
+  }else if(key==='custom'||/custom (design|build|order)|done.for.you|sponsor|149|commission|індивід|на замовлення|свій дизайн/.test(q)){
+    show(t('The $149 custom build includes a branded design, a sponsor page and the full pack. Choose a theme, then open a draft email with your channel and theme. You decide when to send it.','За $149 студія створить дизайн під твій канал і сторінку для спонсорів. Пакет теж входить у ціну. Обери тему й відкрий чернетку з ніком і назвою теми. Надсилання вручну.'),false,'custom');
+  }else if(/paypal|card|visa|mastercard|карт[ок]|банк|other payment|без крипт/.test(q)){
+    show(t('The online checkout accepts USDT on TRON only. Ask the studio by email about alternatives before ordering.','Онлайн можна оплатити лише USDT у мережі TRON. Інші способи уточни в студії до замовлення.'),false,'help');
+  }else if(key==='chat'||/alert|чат(?!инг)|\bchat\b(?!ting)|сповіщ|донат|donation/.test(q)&&!/just chat|спілку/.test(q)){
+    show(t('Chat and alerts are visual templates. Live messages and events need a separate connector. It isn’t included.','Чат і сповіщення тут є шаблонами оформлення. Для живих повідомлень і подій потрібен окремий конектор. Його в пакеті немає.'));
+  }else if(key==='cost'||/price|cost|how much|pay|buy|usdt|discount|free|subscription|скільки|ціна|вартіс|купити|оплат|знижк|безкош/.test(q)){
+    show(price+t(' for all 10 themes, once. Checkout shows the exact USDT amount on TRON and any invoice discount. Network fees are extra. Save the private order page for your ZIP.',' одноразово за всі 10 тем. Точну суму в USDT у мережі TRON і знижку покаже сторінка оплати. Комісія мережі окремо. Збережи приватну сторінку замовлення для отримання ZIP.'));
+  }else if(key==='pack'||/includ|inside|pack|zip|download|пакет|входить|завантаж/.test(q)){
+    show(t('The ZIP has 10 themes, a configurator and 5 OBS sources. You get a live overlay, chat layout, Starting Soon, Be Right Back and Stream Ending. Live chat and alerts need a separate connector.','У ZIP є 10 тем, конфігуратор і 5 джерел OBS. Це накладка для ефіру, шаблон чату, заставки початку, перерви та завершення. Для живого чату й сповіщень потрібен окремий конектор.'));
+    buttons('setup chat cost custom start');
+  }else if(key==='intro'||/starting soon|intro|заставк/.test(q)){
+    scene(true);
+    show(t('Your Starting Soon preview is ready. The sample timer here is paused.','Показую заставку перед ефіром. Таймер у цьому прикладі призупинений.'));
+  }else if(key==='setup'||/setup|install|\bobs\b|налашту|встанов|обс(?![а-яіїє])/.test(q)){
+    show(t('Unzip the pack and open the configurator in Chrome. Enter your channel, select a theme and export the HTML files. In OBS, add each as a Browser source with Local file enabled at 1920 × 1080.','Розпакуй ZIP і відкрий конфігуратор у Chrome. Введи нік, вибери тему й експортуй HTML. В OBS додай кожен як джерело «Браузер», увімкни «Локальний файл» і вкажи 1920 × 1080.'));
+  }else if(i>=0){
+    choose(i);
+    show(looks[i][0]+' — '+looks[i][uk?6:5]+t(' Try another color below the preview or switch scenes.',' Обери інший колір під прикладом або перемкни сцену.'));
+    buttons('other intro pack cost custom start');
+  }else{
+    show(t('I can match a game or style, explain the pack, or help with an order. Try “Valorant” or “minimal”. For anything else, email the studio.','Я підбираю теми за грою чи стилем, пояснюю склад пакета й допомагаю із замовленнями. Спробуй «Valorant» або «мінімал». Інші питання можна надіслати студії.'),false,'help');
+  }
+}
+document.querySelector('form').onsubmit=e=>{
+  e.preventDefault();
+  const value=$('query').value.trim();
+  $('query').value='';
+  reply(value);
+};
+function render(){
+  document.documentElement.lang=uk?'uk':'en';
+  const copy={
+    heading:['Find your stream look','Підбери стиль стриму'],
+    subtitle:['Enter your channel name to preview all 10 OBS themes.','Введи нік, щоб приміряти 10 тем для OBS.'],
+    caption:['Illustrative preview. The landscape is a sample game background. Live chat and alerts require a separate connector.','Приклад оформлення. Пейзаж імітує фон гри. Для живого чату та сповіщень потрібен окремий конектор.'],
+    lang:['Українська','English'], bot:['KickForge bot','Бот KickForge'], reset:['Reset','Скинути'],
+    buy:['Get the pack · '+price,'Купити пакет · '+price],
+    terms:['One-time purchase · TRON (TRC20) · Network fees extra','Разова оплата · TRON (TRC20) · Комісія мережі окремо'],
+    contact:['Email VibeNode Studio','Написати VibeNode Studio'], details:['Back to KickForge PRO','До магазину KickForge PRO'],
+    live:['Live HUD','Ефір'], intro:['Starting Soon','Заставка']
+  };
+  for(const [id,pair] of Object.entries(copy)) $(id).textContent=t(...pair);
+  $('nick').placeholder=t('Channel name','Нік каналу');
+  $('query').placeholder=t('Game, style or question…','Гра, стиль або питання…');
+  for(const id of ['query','nick']) $(id).setAttribute('aria-label',$(id).placeholder);
+  $('send').setAttribute('aria-label',t('Send','Надіслати'));
+  $('log').replaceChildren();
+  $('query').value='';
+  nickname();
+  greet();
+}
+$('reset').onclick=()=>{$('nick').value=''; document.querySelector('.base').hidden=false; choose(0); scene(false); render()};
+$('lang').onclick=()=>{uk=!uk; render()};
+choose(0);
+render();
+
+</script>
+</html>
