@@ -3,7 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>KickForge • Stream stylist</title>
+<title>Free OBS Starting Soon screen with your name | KickForge</title>
+<meta name="description" content="Create a free 1920 × 1080 Starting Soon PNG with your channel name. Preview 10 KickForge stream overlay themes for OBS and ask about installation.">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--line:#303640;--muted:#abb4c4;--green:#60f83d;--ink:#f3f6fb}
@@ -90,6 +91,20 @@ footer{border-top:1px solid var(--line);padding:18px 0 32px;flex-wrap:wrap}
  .bar{gap:0}#themeName{font-size:14px;width:100%}#themes{justify-content:space-between;width:100%}#themes button{height:35px}
  .options{gap:6px}.options button{padding:6px 9px}.fields{gap:6px}.wordmark{font-size:18px}
 }
+.free{margin-top:18px;padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line)}
+.free strong{font-size:16px}
+.free button,.get-png{display:inline-flex;align-items:center;gap:9px;border:1px solid #667389;border-radius:9px;padding:10px 14px;font-size:15px;text-decoration:none;font-weight:600}
+.free button:hover{border-color:var(--green)}
+dialog{width:min(740px,94vw);background:#171c24;color:inherit;border:1px solid var(--line);border-radius:15px;padding:18px}
+dialog::backdrop{background:#040611da}
+dialog img{width:100%;border-radius:8px;display:block;margin:14px 0}
+dialog .row{padding:0;border:0}
+dialog .note{margin:10px 0}
+#dismiss{font-size:25px;padding:0 8px}
+.get-png{background:var(--green);color:#0d1015}
+.get-png:hover{background:#98ff83;color:#0d1015}
+#error{color:#ffb8ab}
+@media(max-width:520px){.free{margin-top:9px;padding:10px 0 0}.free button{padding:7px 10px;font-size:14px}.free strong{font-size:14px}}
 </style>
 <header>
  <a class="wordmark store" href="https://vlad61758-eng.github.io/vibenode-demos/kick-pack/"><svg viewBox="0 0 32 30" aria-hidden="true"><path d="M0 29 6 1h8l-2 10L23 1h9L17 15l10 14H16l-6-10-2 10Z"/></svg>KICKFORGE PRO</a>
@@ -136,6 +151,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 32px;flex-wrap:wrap}
   </div>
   <div class="bar"><strong id="themeName"></strong><div id="themes"></div></div>
   <p class="note" id="caption"></p>
+  <div class="free"><div><strong id="freeTitle"></strong><p class="note">PNG · 1920 × 1080</p></div><button id="make"></button></div>
+  <p role="status" id="error"></p>
  </section>
  <aside>
   <div class="row"><strong><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M16 3v6M4 19H1m27 0h3"/><rect x="5" y="9" width="22" height="18" rx="6"/><path d="M12 15v6m8-6v6"/></svg><span id="bot"></span></strong><button id="reset"></button></div>
@@ -147,6 +164,12 @@ footer{border-top:1px solid var(--line);padding:18px 0 32px;flex-wrap:wrap}
  </aside>
 </main>
 <footer><a class="store" id="details" href="https://vlad61758-eng.github.io/vibenode-demos/kick-pack/"></a><a id="contact" href="mailto:vlad61758@gmail.com?subject=KickForge%20PRO"></a></footer>
+<dialog id="sample" aria-labelledby="freeLabel">
+ <div class="row"><strong id="freeLabel"></strong><button id="dismiss" aria-label="Close">×</button></div>
+ <img id="picture" alt="Starting Soon">
+ <p class="note" id="instructions"></p>
+ <a class="get-png" id="save"></a>
+</dialog>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -298,7 +321,12 @@ function render(){
     buy:['Get the pack · '+price,'Купити пакет · '+price],
     terms:['One-time purchase · TRON (TRC20) · Network fees extra','Разова оплата · TRON (TRC20) · Комісія мережі окремо'],
     contact:['Email VibeNode Studio','Написати VibeNode Studio'], details:['Back to KickForge PRO','До магазину KickForge PRO'],
-    live:['Live HUD','Ефір'], intro:['Starting Soon','Заставка']
+    live:['Live HUD','Ефір'], intro:['Starting Soon','Заставка'],
+    freeTitle:['Free Starting Soon screen','Безкоштовна заставка'],
+    make:['Create my PNG','Створити PNG'],
+    freeLabel:['Your free OBS screen','Твоя заставка для OBS'],
+    save:['Download PNG ↓','Завантажити PNG ↓'],
+    instructions:['In OBS, add an Image source and select this PNG. The free screen is static. The full pack adds 10 themes and 5 customizable browser sources.','В OBS додай джерело «Зображення» та вибери цей PNG. Безкоштовна заставка статична. Повний пакет містить 10 тем і 5 джерел для браузера з налаштуваннями.']
   };
   for(const [id,pair] of Object.entries(copy)) $(id).textContent=t(...pair);
   $('nick').placeholder=t('Channel name','Нік каналу');
@@ -312,7 +340,61 @@ function render(){
 }
 $('reset').onclick=()=>{$('nick').value=''; document.querySelector('.base').hidden=false; choose(0); scene(false); render()};
 $('lang').onclick=()=>{uk=!uk; render()};
-choose(0);
+async function makeSample(){
+  const nick=channel();
+  if(!nick){
+    $('nick').focus();
+    $('error').textContent=t('Enter your channel name first.','Спочатку введи нік каналу.');
+    return;
+  }
+  $('error').textContent='';
+  $('make').disabled=true;
+  const svg=$('art').cloneNode(true);
+  svg.setAttribute('width','1920');
+  svg.setAttribute('height','1080');
+  const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));
+  try{
+    const bg=new Image();
+    bg.src=url;
+    await bg.decode();
+    const canvas=document.createElement('canvas');
+    canvas.width=1920;
+    canvas.height=1080;
+    const ctx=canvas.getContext('2d');
+    ctx.drawImage(bg,0,0);
+    const veil=ctx.createLinearGradient(0,0,0,1080);
+    veil.addColorStop(0,'#0d133944');
+    veil.addColorStop(.42,'#0d133900');
+    veil.addColorStop(1,'#070c2f99');
+    ctx.fillStyle=veil;
+    ctx.fillRect(0,0,1920,1080);
+    ctx.textAlign='center';
+    ctx.fillStyle='#fffaf2';
+    ctx.shadowColor='#16113577';
+    ctx.shadowBlur=24;
+    ctx.shadowOffsetY=7;
+    ctx.font='bold 54px Arial, sans-serif';
+    ctx.fillText('@'+nick,960,149,1540);
+    ctx.font='900 150px "Arial Black", Arial, sans-serif';
+    ctx.fillText('STARTING SOON',960,335,1600);
+    const src=canvas.toDataURL('image/png');
+    $('picture').src=src;
+    $('save').download='KickForge-'+nick+'.png';
+    $('save').href=src;
+    $('sample').showModal();
+  }catch{
+    $('error').textContent=t('Could not render the image. Try a current desktop browser.','Не вдалося створити зображення. Спробуй актуальний браузер на комп’ютері.');
+  }finally{
+    URL.revokeObjectURL(url);
+    $('make').disabled=false;
+  }
+}
+$('make').onclick=makeSample;
+$('dismiss').onclick=()=>$('sample').close();
+$('nick').addEventListener('input',()=>{$('error').textContent=''});
+$('reset').addEventListener('click',()=>{$('error').textContent=''});
+const selected=Number(params.get('look'));
+choose(Number.isInteger(selected)&&looks[selected]?selected:0);
 render();
 
 </script>
