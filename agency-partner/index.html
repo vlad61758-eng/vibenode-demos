@@ -4,6 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>VibeNode Studio — White-Label 24–48h Overflow Partner for Digital Agencies</title>
+<link rel="canonical" href="https://vlad61758-eng.github.io/vibenode-demos/agency-partner/">
+<meta property="og:title" content="VibeNode Studio — White-Label 24–48h Overflow Partner for Digital Agencies">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Outsource a landing page, Telegram bot or short product video to VibeNode Studio. Compare scopes and request a project estimate.">
+<meta property="og:url" content="https://vlad61758-eng.github.io/vibenode-demos/agency-partner/">
+<meta property="og:image" content="https://vlad61758-eng.github.io/vibenode-demos/assets/portfolio_collage_v2.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Outsource a landing page, Telegram bot or short product video to VibeNode Studio. Compare scopes and request a project estimate.">
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
@@ -466,10 +474,23 @@
       </div>
     </section>
 
-    <footer>
+    <footer><a id="studioEnquiry" href="https://t.me/vlad256bak?text=Hi%20Vlad%21%20Agency" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Agency project · Telegram ↗</a>
       <div><strong>VibeNode Studio</strong> — Async White-Label Production Partner</div>
       <div>Email: <a href="mailto:vlad61758@gmail.com">vlad61758@gmail.com</a> • <a href="https://vlad61758-eng.github.io/vibenode-demos/">Full Demo Index</a></div>
     </footer>
   </div>
+<script>
+(function(){
+ const a=document.getElementById('studioEnquiry');
+ const src=(new URLSearchParams(location.search).get('utm_source')||'direct').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,50);
+ const render=()=>{
+ const ua=false;
+ a.textContent=(ua?'Замовити оформлення OBS':'Agency project')+' · Telegram ↗';
+ const msg=ua?'Вітаю! Цікавить оформлення OBS для каналу ':'Hi Vlad! I would like a quote for Agency project. ';
+ a.href='https://t.me/vlad256bak?text='+encodeURIComponent(msg+'[Agency / '+src+']');
+ };
+ render();new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
 </body>
 </html>
