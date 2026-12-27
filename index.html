@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VibeNode Studio — Fixed-Price Telegram Bots, Mini Apps, Web & Scrapers</title>
+<link rel="canonical" href="https://vlad61758-eng.github.io/vibenode-demos/">
+<meta property="og:title" content="VibeNode Studio — Fixed-Price Telegram Bots, Mini Apps, Web & Scrapers">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Productized solo studio: 8 live interactive demos. Telegram Mini Apps, AI business bots, conversion websites, and Python scrapers delivered in 24–72 hours.">
+<meta property="og:url" content="https://vlad61758-eng.github.io/vibenode-demos/">
+<meta property="og:image" content="https://vlad61758-eng.github.io/vibenode-demos/assets/portfolio_collage_v2.png">
+<meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="Productized solo studio: 8 live interactive demos. Telegram Mini Apps, AI business bots, conversion websites, and Python scrapers delivered in 24–72 hours." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -618,7 +625,7 @@
       const dl = document.getElementById('bTime').value;
       const note = document.getElementById('bNote').value.trim();
       const msg = `Hi Vlad! Saw your portfolio (vibenode-demos).\nNeed: ${t}\nTimeline: ${dl}${note ? '\nDetails: ' + note : ''}`;
-      document.getElementById('tgBriefBtn').href = `https://t.me/vlad256bak?text=${encodeURIComponent(msg)}`;
+      document.getElementById('tgBriefBtn').href = `https://t.me/vlad256bak?text=${encodeURIComponent(msg + ' [Portfolio / ' + (new URLSearchParams(location.search).get('utm_source')||'direct').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,50) + ']')}`;
     }
 
     const dict = {
