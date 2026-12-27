@@ -4,6 +4,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Free OBS Starting Soon screen with your name | KickForge</title>
+<link rel="canonical" href="https://vlad61758-eng.github.io/vibenode-demos/kick-pack/bot.html">
+<meta property="og:title" content="Free OBS Starting Soon screen with your name | KickForge">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Create a free 1920 × 1080 Starting Soon PNG with your channel name. Preview 10 KickForge stream overlay themes for OBS and ask about installation.">
+<meta property="og:url" content="https://vlad61758-eng.github.io/vibenode-demos/kick-pack/bot.html">
+<meta property="og:image" content="https://vlad61758-eng.github.io/vibenode-demos/kick-pack/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Create a free 1920 × 1080 Starting Soon PNG with your channel name. Preview 10 KickForge stream overlay themes for OBS and ask about installation.">
 <style>
 *{box-sizing:border-box}
@@ -163,7 +170,7 @@ dialog .note{margin:10px 0}
   <div class="base"><a id="buy" rel="noreferrer" target="_blank"></a><p id="terms" class="note"></p></div>
  </aside>
 </main>
-<footer><a class="store" id="details" href="https://vlad61758-eng.github.io/vibenode-demos/kick-pack/"></a><a id="contact" href="mailto:vlad61758@gmail.com?subject=KickForge%20PRO"></a></footer>
+<footer><a id="studioEnquiry" href="https://t.me/vlad256bak?text=Hi%20Vlad%21%20KickForge" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">Custom OBS graphics · Telegram ↗</a><a class="store" id="details" href="https://vlad61758-eng.github.io/vibenode-demos/kick-pack/"></a><a id="contact" href="mailto:vlad61758@gmail.com?subject=KickForge%20PRO"></a></footer>
 <dialog id="sample" aria-labelledby="freeLabel">
  <div class="row"><strong id="freeLabel"></strong><button id="dismiss" aria-label="Close">×</button></div>
  <img id="picture" alt="Starting Soon">
@@ -399,3 +406,17 @@ render();
 
 </script>
 </html>
+
+<script>
+(function(){
+ const a=document.getElementById('studioEnquiry');
+ const src=(new URLSearchParams(location.search).get('utm_source')||'direct').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,50);
+ const render=()=>{
+ const ua=document.documentElement.lang==='uk';
+ a.textContent=(ua?'Замовити оформлення OBS':'Custom OBS graphics')+' · Telegram ↗';
+ const msg=ua?'Вітаю! Цікавить оформлення OBS для каналу ':'Hi Vlad! I would like a quote for Custom OBS graphics. ';
+ a.href='https://t.me/vlad256bak?text='+encodeURIComponent(msg+'[KickForge / '+src+']');
+ };
+ render();new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
