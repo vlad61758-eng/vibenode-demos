@@ -184,7 +184,7 @@ const params = new URLSearchParams(location.search);
 const ref = (params.get('ref') || '').toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,24);
 const suffix = ref.length >= 3 ? '?ref='+ref : '';
 const price = (suffix ? '17.10' : '19')+' USDT';
-$('buy').href = 'https://13-50-13-247.sslip.io/kickforge/'+suffix;
+$('buy').href = 'https://16-192-170-144.sslip.io/kickforge/'+suffix;
 document.querySelectorAll('.store').forEach(link => link.href += suffix);
 let uk = (params.get('lang') || navigator.language).startsWith('uk');
 const t = (en,ua) => uk ? ua : en;
